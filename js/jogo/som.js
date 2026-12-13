@@ -53,6 +53,8 @@ export const som = {
     let t = 0;
     seq.forEach(([f, d]) => { nota(f, t, d * 0.95); nota(f / 2, t, d * 0.95, { onda: 'triangle', vol: 0.5 }); t += d; });
   },
+  // relé: dois estalos secos (a bobina puxa e o contato fecha), para os interruptores da oficina
+  rele: () => { nota(140, 0, 0.018, { onda: 'square', vol: 0.45 }); nota(2400, 0.022, 0.012, { onda: 'square', vol: 0.25 }); nota(95, 0.03, 0.025, { onda: 'triangle', vol: 0.5 }); },
   conquista: () => [N.E6, N.G6, N.E6, N.G6].forEach((f, i) => nota(f, i * 0.05, 0.06, { vol: 0.5 })),
 };
 
