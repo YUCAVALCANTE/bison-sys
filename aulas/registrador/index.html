@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
 <title>Registrador: como o processador guarda números (aula grátis) · Bison.sys</title>
 <meta name="description" content="Monte um registrador de 4 bits com flip-flops D e um sinal de carregar, guarde um número, mantenha-o enquanto as entradas mudam e entenda a memória do processador.">
 <link rel="canonical" href="https://yucavalcante.com/bison-sys/aulas/registrador/">
@@ -77,6 +77,7 @@
  }
 ]
 </script>
+<script src="/code-fauna/js/medicao.js" defer></script>
 </head>
 <body>
 <a class="pular" href="#aula">Pular para o conteúdo</a>

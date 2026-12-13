@@ -110,7 +110,7 @@ def pagina(d, missoes):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
 <title>{e(titulo)} · Bison.sys</title>
 <meta name="description" content="{e(plano(s["descricao"]["pt"]))}">
 <link rel="canonical" href="{url}">
@@ -129,6 +129,7 @@ def pagina(d, missoes):
 <script type="application/ld+json">
 {json_ld(d)}
 </script>
+<script src="/code-fauna/js/medicao.js" defer></script>
 </head>
 <body>
 <a class="pular" href="#aula">Pular para o conteúdo</a>

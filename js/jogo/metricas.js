@@ -21,6 +21,8 @@ let fila = [], timer = null;
 // licao = id da missão; exercicio = "<missão>.<etapa>" (T = transferência); detalhe = motivo do erro, nunca o que foi digitado
 export function ev(tipo, dados = {}) {
   if (!metricasPermitidas()) return;
+  // contagem de visitas da Code Fauna (GoatCounter): só os passos da jornada, com o id da missão
+  if (/^(licao_inicio|licao_fim|desafio_ok)$/.test(tipo)) globalThis.CodeFaunaMedicao?.evento('bison-sys', tipo, dados.licao);
   fila.push({ jogo: 'sys', tipo, idioma: getLang() === 'en' ? 'en' : 'pt',
     licao: corta(dados.licao, 20), exercicio: corta(dados.exercicio, 20), acertou: dados.acertou, detalhe: corta(dados.detalhe, 300) });
   clearTimeout(timer);
