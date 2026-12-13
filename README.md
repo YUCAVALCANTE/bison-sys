@@ -1,26 +1,51 @@
 # Bison.sys
 
 **Understand the machine.**
-Jogo educacional gratuito e open source da [Code Fauna](https://yucavalcante.com/code-fauna/): arquitetura de computadores e sistemas digitais, em português e inglês.
+Jogo educacional gratuito e open source da [Code Fauna](https://yucavalcante.com/code-fauna/): arquitetura de computadores e sistemas digitais, do bit à CPU, em português e inglês.
 
-> **Situação:** só o GDD conceitual (v1.0, dezembro de 2026). O jogo ainda não está em desenvolvimento e não tem página. Este repositório reserva o nome e já nasce com as licenças da coleção.
+**Jogar:** <https://yucavalcante.com/bison-sys/> · **Ementa:** <https://yucavalcante.com/bison-sys/ementa/>
 
-## O jogo
+A Oficina Sílex guarda uma máquina desmontada, a Sílex-8. Com o bisão Bison, a aprendiz Faísca e o mentor Quartzo, você a reconstrói peça por peça: lâmpadas que contam, portas que decidem, fios que somam e luzes que lembram. Pixel art 16-bit, sons de 8 bits (desligáveis) e nada para instalar.
 
-A oficina Sílex guarda uma máquina desmontada. Bison ajuda o jogador a reconstruí-la desde sinais binários até uma CPU didática capaz de executar instruções.
+## O que já dá para jogar
 
-| Campo | Proposta do GDD |
+Os mundos 01 a 04 (o MVP do GDD), com 12 missões:
+
+| Mundo | Missões |
 | --- | --- |
-| Categoria | Core Learning Games — formação computacional |
-| Mascote e cenário | Bisão · Oficina Sílex |
-| Mundos (12) | Bits, Logic, Arithmetic, Memory, ALU, Instructions, CPU, Assembly, Hierarchy, IO, Parallel, Machine |
+| 01 · Bits | Acenda o número · A placa da oficina · Letras em lâmpadas |
+| 02 · Logic | Interruptores em fila e lado a lado · A porta do contra · Monte o alarme |
+| 03 · Arithmetic | Somar como na escola · O meio somador · O contador que voltou a zero |
+| 04 · Memory | A luz que lembra · O tique do relógio · Guardar um número |
 
-A referência oficial é o GDD conceitual, no hub da Code Fauna: [docs/gdd/bison-sys.md](https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/bison-sys.md).
+Cada missão tem uma lição curta (ideia, palavras, exemplo resolvido e uma pergunta de conferência), três etapas e um caso novo. Antes de mexer na bancada a pessoa faz uma previsão e diz o quanto tem certeza. As pistas vêm em três degraus, e o último é um exemplo resolvido. Há XP, níveis, sequência de dias, meta semanal opcional, revisão espaçada, insígnias, diário da oficina e certificado com código de validação. O teste "Já sei um pouco" libera os mundos que a pessoa já domina. Os mundos 05 a 12 aparecem na trilha como "em breve". O detalhamento dos 12 mundos e a pesquisa por trás das dinâmicas estão em [docs/mundos.md](docs/mundos.md).
+
+## Como está organizado
+
+- `index.html`: o jogo (a raiz abre a oficina). Código em `js/jogo/`, estilos em `css/jogo.css`.
+- `ementa/index.html`: a ementa, **gerada** por `ferramentas/gerar_pagina.py` a partir de `ferramentas/conteudo.py`.
+- `conteudo/`: as missões em JSON, **geradas** por `ferramentas/gerar_missoes.py` a partir de `ferramentas/missoes_*.py`.
+- `aulas/<slug>/`: uma aula estática por missão, para busca, **gerada** por `ferramentas/gerar_aulas.py`.
+- `img/pixel.svg`, `img/glifos.svg`, `img/icone.svg`: pixel art **gerada** por `ferramentas/pixel.py`.
+- `supabase/esquema.sql`: tabela de progresso, certificado e métricas anônimas (projeto Supabase da Code Fauna).
+
+## Rodar e testar
+
+```sh
+python3 -m http.server 8765
+npm i --no-save playwright axe-core
+node testes/e2e.js http://localhost:8765/            # páginas estáticas (ementa, aulas, SEO)
+node testes/jogo.mjs http://localhost:8765/          # joga as 12 missões do começo ao fim
+node testes/acessibilidade.mjs http://localhost:8765/  # axe (WCAG 2.2 AA), reflow, alvos de toque, teclado, reduzir movimento
+```
+
+Os geradores têm `--conferir`, usado no CI para garantir que os arquivos gerados estão em dia.
 
 ## Licenças
 
 - Código: [GNU AGPL-3.0](LICENSE).
 - Conteúdo, textos e arte: [CC BY-NC-SA 4.0](LICENSE-CONTEUDO).
+- Fontes Pixelify Sans, Atkinson Hyperlegible e IBM Plex Mono: SIL Open Font License (em `fontes/`).
 - Nomes e logos da Code Fauna seguem a [política de marca](https://github.com/YUCAVALCANTE/code-fauna/blob/main/MARCA.md).
 
-Decisões da coleção: [0009 (licenças)](https://github.com/YUCAVALCANTE/code-fauna/blob/main/decisoes/0009-licencas-da-colecao.md) e [0012 (31 jogos)](https://github.com/YUCAVALCANTE/code-fauna/blob/main/decisoes/0012-colecao-planejada-com-31-jogos.md).
+A referência oficial é o GDD conceitual, no hub da Code Fauna: [docs/gdd/bison-sys.md](https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/bison-sys.md).

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Portas lógicas E (AND) e OU (OR): aula grátis com interruptores · Bison.sys</title>
+<meta name="description" content="Entenda as portas lógicas E e OU com interruptores e lâmpadas, monte a tabela verdade testando cada combinação e aprenda quando usar cada uma.">
+<link rel="canonical" href="https://yucavalcante.com/bison-sys/aulas/portas-logicas-and-or/">
+<meta name="theme-color" content="#3B2416">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Portas lógicas E (AND) e OU (OR): aula grátis com interruptores">
+<meta property="og:description" content="Entenda as portas lógicas E e OU com interruptores e lâmpadas, monte a tabela verdade testando cada combinação e aprenda quando usar cada uma.">
+<meta property="og:url" content="https://yucavalcante.com/bison-sys/aulas/portas-logicas-and-or/">
+<meta property="og:image" content="https://yucavalcante.com/bison-sys/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Portas lógicas E (AND) e OU (OR): aula grátis com interruptores",
+  "description": "Entenda as portas lógicas E e OU com interruptores e lâmpadas, monte a tabela verdade testando cada combinação e aprenda quando usar cada uma.",
+  "url": "https://yucavalcante.com/bison-sys/aulas/portas-logicas-and-or/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Porta lógica",
+   "E (AND)",
+   "OU (OR)",
+   "Tabela verdade"
+  ],
+  "image": "https://yucavalcante.com/bison-sys/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de arquitetura de computadores grátis · Bison.sys",
+   "url": "https://yucavalcante.com/bison-sys/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Bison.sys",
+    "item": "https://yucavalcante.com/bison-sys/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Portas lógicas E (AND) e OU (OR)",
+    "item": "https://yucavalcante.com/bison-sys/aulas/portas-logicas-and-or/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Bison<em>.sys</em></span></a>
+    <a class="b-jogar" href="../../#/missao/interruptores">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Bison.sys</a> › <a href="../../ementa/#ementa">Mundo 02 · <span lang="en">Logic</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 02 · Portas que decidem</p>
+    <h1>Portas lógicas E (AND) e OU (OR): aula grátis com interruptores</h1>
+    <p class="lead">Entenda as portas lógicas E e OU com interruptores e lâmpadas, monte a tabela verdade testando cada combinação e aprenda quando usar cada uma.</p>
+    <p><a class="cta" href="../../#/missao/interruptores">Praticar esta aula jogando: “Interruptores em fila e lado a lado”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Ligue dois interruptores <strong>em fila</strong> (um depois do outro): a corrente só passa se <strong>os dois</strong> estiverem ligados. Isso é a porta <strong>E</strong> (em inglês, <strong>AND</strong>).</p>
+      <p>Ligue os dois <strong>lado a lado</strong> (em paralelo): basta <strong>um</strong> deles ligado para a corrente passar. Isso é a porta <strong>OU</strong> (<strong>OR</strong>). A <strong>tabela verdade</strong> lista todas as combinações de entradas e a saída de cada uma.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Porta lógica</dt><dd><p>Um circuito que recebe bits e devolve um bit seguindo uma regra fixa.</p><p class="ex"><span>No dia a dia:</span> A campainha que só toca se alguém apertar.</p><p class="ex"><span>Na Sílex-8:</span> As portas da Sílex-8 são feitas de transistores, que funcionam como interruptores.</p></dd></div>
+        <div class="termo"><dt>E (AND)</dt><dd><p>Saída 1 só quando todas as entradas são 1.</p><p class="ex"><span>No dia a dia:</span> A furadeira só liga com a trava solta E o gatilho apertado.</p></dd></div>
+        <div class="termo"><dt>OU (OR)</dt><dd><p>Saída 1 quando pelo menos uma entrada é 1 (inclusive as duas).</p><p class="ex"><span>No dia a dia:</span> A luz do carro acende se a porta do motorista OU a do passageiro abrir.</p></dd></div>
+        <div class="termo"><dt>Tabela verdade</dt><dd><p>Lista de todas as combinações de entradas com a saída de cada uma.</p><p class="ex"><span>Na Sílex-8:</span> Com 2 entradas são 4 linhas: 00, 01, 10, 11.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Tabela verdade da porta <strong>E</strong> com entradas A e B.</p>
+      <ol>
+        <li>A = 0, B = 0 → 0 (nenhum ligado).</li>
+        <li>A = 0, B = 1 → 0 (falta o A).</li>
+        <li>A = 1, B = 0 → 0 (falta o B).</li>
+        <li>A = 1, B = 1 → <strong>1</strong> (os dois).</li>
+      </ol>
+      <p class="conclusao">A porta E só acende em uma das quatro linhas. A porta OU apaga em uma só: quando as duas entradas são 0.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">E (AND): 1 só se todas as entradas forem 1 (interruptores em fila). OU (OR): 1 se pelo menos uma for 1 (lado a lado). A tabela verdade lista todas as 2ⁿ combinações: teste todas antes de concluir.</p>
+      <ul>
+        <li>E (AND): só dá 1 quando todas as entradas são 1. Em fila.</li>
+        <li>OU (OR): dá 1 quando pelo menos uma entrada é 1. Lado a lado.</li>
+        <li>“Só se todas” → E. “Basta uma” → OU.</li>
+        <li>Com n entradas, a tabela tem 2ⁿ linhas; a porta E acende em uma só.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de mexer na bancada você faz uma previsão e diz o quanto tem certeza. Depois acende lâmpadas, encaixa portas ou soma coluna por coluna, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/missao/interruptores">Jogar “Interruptores em fila e lado a lado”</a> <a class="cta fantasma" href="../../">Abrir a oficina do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: AND and OR logic gates: free lesson with switches</summary>
+      <div>
+        <p>Understand AND and OR logic gates with switches and lamps, build the truth table by testing each combination and learn when to use each.</p>
+        <p>Wire two switches <strong>in a row</strong> (one after the other): current only flows if <strong>both</strong> are on. That&#x27;s the <strong>AND</strong> gate.</p>
+        <p>Wire them <strong>side by side</strong> (in parallel): <strong>either one</strong> on is enough for current to flow. That&#x27;s the <strong>OR</strong> gate. The <strong>truth table</strong> lists every combination of inputs and the output for each.</p>
+        <p class="regra">AND: 1 only if all inputs are 1 (switches in a row). OR: 1 if at least one is 1 (side by side). The truth table lists all 2ⁿ combinations: test them all before concluding.</p>
+        <p><a href="../../?lang=en#/missao/interruptores">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Bison.sys</h2>
+      <ol>
+        <li><a href="../numeros-binarios/">Mundo 01 · Números binários</a></li>
+        <li><a href="../binario-decimal-hexadecimal/">Mundo 01 · Converter binário, decimal e hexadecimal</a></li>
+        <li><a href="../tabela-ascii/">Mundo 01 · Tabela ASCII</a></li>
+        <li aria-current="page"><span>Mundo 02 · Portas lógicas E (AND) e OU (OR)</span></li>
+        <li><a href="../porta-not-nand-xor/">Mundo 02 · Portas lógicas NOT, NAND e XOR</a></li>
+        <li><a href="../circuitos-logicos/">Mundo 02 · Circuitos lógicos combinacionais</a></li>
+        <li><a href="../soma-binaria/">Mundo 03 · Soma binária com vai-um</a></li>
+        <li><a href="../meio-somador-somador-completo/">Mundo 03 · Meio-somador e somador completo</a></li>
+        <li><a href="../overflow-complemento-de-dois/">Mundo 03 · Overflow e complemento de dois</a></li>
+        <li><a href="../latch-sr/">Mundo 04 · Latch SR</a></li>
+        <li><a href="../flip-flop-d-clock/">Mundo 04 · Flip-flop D e clock</a></li>
+        <li><a href="../registrador/">Mundo 04 · Registrador</a></li>
+      </ol>
+      <p><a href="../../ementa/">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Bison.sys faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A Sílex-8 é um modelo simplificado, feito para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

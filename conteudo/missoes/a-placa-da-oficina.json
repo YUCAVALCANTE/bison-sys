@@ -1,0 +1,458 @@
+{
+ "id": "a-placa-da-oficina",
+ "mundo": "01",
+ "quem": "faisca",
+ "titulo": {
+  "pt": "A placa da oficina",
+  "en": "The workshop sign"
+ },
+ "seo": {
+  "slug": "binario-decimal-hexadecimal",
+  "titulo": {
+   "pt": "Converter binário, decimal e hexadecimal: aula grátis com exercícios",
+   "en": "Converting binary, decimal and hexadecimal: free lesson with exercises"
+  },
+  "descricao": {
+   "pt": "Aprenda a converter de binário para decimal, de decimal para binário e a usar o hexadecimal como apelido de 4 bits (0 a F), com um painel de lâmpadas interativo.",
+   "en": "Learn to convert binary to decimal, decimal to binary and to use hexadecimal as a nickname for 4 bits (0 to F), with an interactive lamp panel."
+  }
+ },
+ "abertura": {
+  "pt": "Na porta da oficina, uma placa enferrujada mostra números em lâmpadas. A Faísca anota tudo num caderno, mas os números ficam compridos demais. O Bison mostra um atalho que os engenheiros usam há décadas.",
+  "en": "On the workshop door, a rusty sign shows numbers in lamps. Faísca writes everything down in a notebook, but the numbers get too long. Bison shows a shortcut engineers have used for decades."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Ler binário você já sabe: some os pesos dos 1. Escrever também: comece pelo maior peso que cabe. Agora, um problema: **11010110** é difícil de ler e fácil de errar.",
+    "en": "You already know how to read binary: add the weights of the 1s. And to write it: start with the largest weight that fits. Now, a problem: **11010110** is hard to read and easy to get wrong."
+   },
+   {
+    "pt": "O **hexadecimal** resolve isso: cada grupo de **4 bits** vira **um símbolo**. Como 4 bits vão de 0 a 15, o hexadecimal usa 0 a 9 e depois **A = 10, B = 11, C = 12, D = 13, E = 14, F = 15**. Não é um sistema novo para decorar: é um apelido curto para 4 bits.",
+    "en": "**Hexadecimal** solves this: each group of **4 bits** becomes **one symbol**. Since 4 bits go from 0 to 15, hexadecimal uses 0 to 9 and then **A = 10, B = 11, C = 12, D = 13, E = 14, F = 15**. It's not a new system to memorise: it's a short nickname for 4 bits."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Decimal",
+     "en": "Decimal"
+    },
+    "def": {
+     "pt": "O jeito de sempre de escrever números, com dez algarismos (0 a 9).",
+     "en": "The usual way of writing numbers, with ten digits (0 to 9)."
+    },
+    "dia": {
+     "pt": "O preço 12 reais.",
+     "en": "A price of 12 dollars."
+    },
+    "maquina": {
+     "pt": "O que aparece no visor quando a Faísca soma os pesos.",
+     "en": "What shows on the display when Faísca adds the weights."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Hexadecimal",
+     "en": "Hexadecimal"
+    },
+    "def": {
+     "pt": "Base 16: um símbolo (0 a 9, A a F) para cada grupo de 4 bits.",
+     "en": "Base 16: one symbol (0 to 9, A to F) for each group of 4 bits."
+    },
+    "dia": {
+     "pt": "Cores da web, como #FF0000 (vermelho).",
+     "en": "Web colours, like #FF0000 (red)."
+    },
+    "maquina": {
+     "pt": "1111 é F; 1010 é A.",
+     "en": "1111 is F; 1010 is A."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Byte",
+     "en": "Byte"
+    },
+    "def": {
+     "pt": "Um grupo de 8 bits. Cabe em dois símbolos hexadecimais.",
+     "en": "A group of 8 bits. It fits in two hexadecimal symbols."
+    },
+    "dia": {
+     "pt": "Tamanhos de arquivo: kilobytes, megabytes.",
+     "en": "File sizes: kilobytes, megabytes."
+    },
+    "maquina": {
+     "pt": "1101 0110 = D6.",
+     "en": "1101 0110 = D6."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Como escrever **1101 0110** em hexadecimal?",
+    "en": "How do you write **1101 0110** in hexadecimal?"
+   },
+   "passos": [
+    {
+     "pt": "Separe em grupos de 4, a partir da direita: **1101** e **0110**.",
+     "en": "Split into groups of 4, from the right: **1101** and **0110**."
+    },
+    {
+     "pt": "1101 = 8 + 4 + 1 = 13 = **D**.",
+     "en": "1101 = 8 + 4 + 1 = 13 = **D**."
+    },
+    {
+     "pt": "0110 = 4 + 2 = 6 = **6**.",
+     "en": "0110 = 4 + 2 = 6 = **6**."
+    },
+    {
+     "pt": "Junte os símbolos: **D6**.",
+     "en": "Join the symbols: **D6**."
+    }
+   ],
+   "conclusao": {
+    "pt": "Oito lâmpadas viraram dois símbolos. Por isso programadores leem endereços e cores em hexadecimal.",
+    "en": "Eight lamps became two symbols. That's why programmers read addresses and colours in hexadecimal."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Qual o hexadecimal de **1011**?",
+    "en": "What is the hexadecimal for **1011**?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "B",
+      "en": "B"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "8 + 2 + 1 = 11, que em hexadecimal é B.",
+      "en": "8 + 2 + 1 = 11, which in hexadecimal is B."
+     }
+    },
+    {
+     "texto": {
+      "pt": "11",
+      "en": "11"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "11 é o valor em decimal. Em hexadecimal, 11 vira uma letra.",
+      "en": "11 is the decimal value. In hexadecimal, 11 becomes a letter."
+     }
+    },
+    {
+     "texto": {
+      "pt": "1011",
+      "en": "1011"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Esse é o binário. O hexadecimal é um símbolo só para os 4 bits.",
+      "en": "That's the binary. Hexadecimal is a single symbol for the 4 bits."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "A primeira linha da placa está acesa assim. **Que número é?** Os pesos estão escritos em cima de cada lâmpada.",
+     "en": "The first line of the sign is lit like this. **What number is it?** The weights are written above each lamp."
+    }
+   ],
+   "bancada": {
+    "tipo": "bits",
+    "n": 4,
+    "inicial": 10,
+    "fixo": true,
+    "mostrar": [
+     "bin"
+    ],
+    "titulo": {
+     "pt": "Primeira linha da placa",
+     "en": "First line of the sign"
+    }
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 10,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 1010,
+      "fb": {
+       "pt": "Esse é o número escrito em binário. Some os pesos das lâmpadas acesas.",
+       "en": "That's the number written in binary. Add the weights of the lit lamps."
+      }
+     },
+     {
+      "valor": 5,
+      "fb": {
+       "pt": "5 seria 0101. Repare: as acesas são as do 8 e do 2.",
+       "en": "5 would be 0101. Notice: the lit ones are the 8 and the 2."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quais lâmpadas estão acesas?",
+     "en": "Which lamps are on?"
+    },
+    {
+     "pt": "As do 8 e do 2. Some.",
+     "en": "The 8 and the 2. Add them."
+    },
+    {
+     "pt": "Exemplo resolvido: 1010 = 8 + 2 = **10**.",
+     "en": "Worked example: 1010 = 8 + 2 = **10**."
+    }
+   ],
+   "regra": {
+    "pt": "Binário para decimal: some os pesos dos 1.",
+    "en": "Binary to decimal: add the weights of the 1s."
+   }
+  },
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "Agora o contrário. A segunda linha precisa mostrar **13**. Escreva 13 em binário, com 4 bits. Use o painel como rascunho, se quiser.",
+     "en": "Now the other way round. The second line needs to show **13**. Write 13 in binary, with 4 bits. Use the panel as scrap paper if you like."
+    }
+   ],
+   "bancada": {
+    "tipo": "bits",
+    "n": 4,
+    "mostrar": [
+     "soma",
+     "dec"
+    ],
+    "titulo": {
+     "pt": "Rascunho",
+     "en": "Scrap panel"
+    }
+   },
+   "resposta": {
+    "tipo": "texto",
+    "aceitas": [
+     "1101"
+    ],
+    "erros": [
+     {
+      "valor": "1011",
+      "fb": {
+       "pt": "1011 é 13 lido de trás para frente (vale 11). O peso 8 fica na esquerda.",
+       "en": "1011 is 13 read backwards (it's worth 11). The 8 weight goes on the left."
+      }
+     },
+     {
+      "valor": "13",
+      "fb": {
+       "pt": "Esse é o decimal. Escreva com 0 e 1.",
+       "en": "That's the decimal. Write it with 0s and 1s."
+      }
+     }
+    ],
+    "pergunta": {
+     "pt": "13 em binário (4 bits):",
+     "en": "13 in binary (4 bits):"
+    },
+    "formato": "bits"
+   },
+   "pistas": [
+    {
+     "pt": "O 8 cabe em 13? Quanto sobra?",
+     "en": "Does 8 fit in 13? What's left?"
+    },
+    {
+     "pt": "Sobra 5, e 5 = 4 + 1. Quais lâmpadas ficam acesas?",
+     "en": "5 is left, and 5 = 4 + 1. Which lamps are on?"
+    },
+    {
+     "pt": "Exemplo resolvido: 13 = 8 + 4 + 1 → 8 sim, 4 sim, 2 não, 1 sim → **1101**.",
+     "en": "Worked example: 13 = 8 + 4 + 1 → 8 yes, 4 yes, 2 no, 1 yes → **1101**."
+    }
+   ],
+   "regra": {
+    "pt": "Decimal para binário: do maior peso para o menor, escreva 1 se o peso cabe no que falta e 0 se não cabe.",
+    "en": "Decimal to binary: from the largest weight to the smallest, write 1 if the weight fits in what's left and 0 if it doesn't."
+   }
+  },
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "A terceira linha da placa usa letras. Ligue o painel e veja o hexadecimal mudar. Acenda **10**, depois **12**, depois **15**.",
+     "en": "The third line of the sign uses letters. Switch on the panel and watch the hexadecimal change. Light up **10**, then **12**, then **15**."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Depois do 9, que símbolo o hexadecimal usa para o 10?",
+     "en": "After 9, what symbol does hexadecimal use for 10?"
+    },
+    "opcoes": [
+     {
+      "pt": "10",
+      "en": "10"
+     },
+     {
+      "pt": "A",
+      "en": "A"
+     },
+     {
+      "pt": "0",
+      "en": "0"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Em hexadecimal, cada símbolo vale de 0 a 15. Como só temos algarismos até 9, o 10 vira A, o 11 vira B… até o 15, que é F.",
+     "en": "In hexadecimal, each symbol is worth 0 to 15. Since digits only go up to 9, 10 becomes A, 11 becomes B… up to 15, which is F."
+    }
+   },
+   "bancada": {
+    "tipo": "bits",
+    "n": 4,
+    "metas": [
+     10,
+     12,
+     15
+    ],
+    "mostrar": [
+     "bin",
+     "dec",
+     "hex"
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "10 = 8 + 2.",
+     "en": "10 = 8 + 2."
+    },
+    {
+     "pt": "12 = 8 + 4; 15 = todas acesas.",
+     "en": "12 = 8 + 4; 15 = all lit."
+    },
+    {
+     "pt": "Exemplo resolvido: 1010 = A, 1100 = C, 1111 = F.",
+     "en": "Worked example: 1010 = A, 1100 = C, 1111 = F."
+    }
+   ],
+   "regra": {
+    "pt": "Hexadecimal: um símbolo por grupo de 4 bits. 0 a 9, depois A (10) a F (15).",
+    "en": "Hexadecimal: one symbol per group of 4 bits. 0 to 9, then A (10) to F (15)."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "quartzo",
+  "pergunta": [
+   {
+    "pt": "No manual da Sílex-8, um byte aparece como **2F**. Quanto ele vale em decimal?",
+    "en": "In the Sílex-8 manual, a byte appears as **2F**. What is it worth in decimal?"
+   }
+  ],
+  "resposta": {
+   "tipo": "numero",
+   "valor": 47,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 215,
+     "fb": {
+      "pt": "2 e F não se juntam como algarismos. Cada símbolo é um grupo de 4 bits: o da esquerda vale 16 vezes mais.",
+      "en": "2 and F aren't joined like digits. Each symbol is a group of 4 bits: the left one is worth 16 times more."
+     }
+    },
+    {
+     "valor": 17,
+     "fb": {
+      "pt": "F vale 15, não 1… e o 2 da esquerda vale 2 × 16.",
+      "en": "F is worth 15, not 1… and the 2 on the left is worth 2 × 16."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Escreva cada símbolo em 4 bits: 2 = 0010 e F = 1111.",
+    "en": "Write each symbol in 4 bits: 2 = 0010 and F = 1111."
+   },
+   {
+    "pt": "O byte é 0010 1111. Os pesos de 8 bits são 128, 64, 32, 16, 8, 4, 2, 1. Ou: o símbolo da esquerda vale 16 vezes o seu valor.",
+    "en": "The byte is 0010 1111. The 8-bit weights are 128, 64, 32, 16, 8, 4, 2, 1. Or: the left symbol is worth 16 times its value."
+   },
+   {
+    "pt": "Exemplo resolvido: 2F = 2 × 16 + 15 = 32 + 15 = **47** (0010 1111 = 32 + 8 + 4 + 2 + 1).",
+    "en": "Worked example: 2F = 2 × 16 + 15 = 32 + 15 = **47** (0010 1111 = 32 + 8 + 4 + 2 + 1)."
+   }
+  ],
+  "regra": {
+   "pt": "Num byte em hexadecimal, o símbolo da esquerda vale 16 vezes o seu valor: 2F = 2 × 16 + 15.",
+   "en": "In a hexadecimal byte, the left symbol is worth 16 times its value: 2F = 2 × 16 + 15."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "bison",
+   "pergunta": {
+    "pt": "Qual o hexadecimal de **1110 0001**?",
+    "en": "What is the hexadecimal for **1110 0001**?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "E1",
+       "en": "E1"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "1110 = 14 = E; 0001 = 1.",
+       "en": "1110 = 14 = E; 0001 = 1."
+      }
+     },
+     {
+      "texto": {
+       "pt": "225",
+       "en": "225"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "225 é o valor em decimal. O hexadecimal tem um símbolo por grupo de 4 bits.",
+       "en": "225 is the decimal value. Hexadecimal has one symbol per group of 4 bits."
+      }
+     },
+     {
+      "texto": {
+       "pt": "141",
+       "en": "141"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Cada grupo de 4 bits vira um só símbolo: 14 vira E.",
+       "en": "Each group of 4 bits becomes a single symbol: 14 becomes E."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Binário → decimal: some os pesos dos 1. Decimal → binário: do maior peso para o menor, 1 se cabe, 0 se não. Hexadecimal: um símbolo (0 a 9, A a F) para cada 4 bits; num byte, o da esquerda vale 16 vezes mais.",
+  "en": "Binary → decimal: add the weights of the 1s. Decimal → binary: from largest weight to smallest, 1 if it fits, 0 if not. Hexadecimal: one symbol (0 to 9, A to F) for every 4 bits; in a byte, the left one is worth 16 times more."
+ }
+}

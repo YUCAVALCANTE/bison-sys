@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Meio-somador e somador completo: como o computador soma com portas lógicas · Bison.sys</title>
+<meta name="description" content="Monte um meio-somador com as portas XOR e E, entenda o somador completo com três entradas e veja como somadores em cadeia fazem a conta de vários bits.">
+<link rel="canonical" href="https://yucavalcante.com/bison-sys/aulas/meio-somador-somador-completo/">
+<meta name="theme-color" content="#3B2416">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Meio-somador e somador completo: como o computador soma com portas lógicas">
+<meta property="og:description" content="Monte um meio-somador com as portas XOR e E, entenda o somador completo com três entradas e veja como somadores em cadeia fazem a conta de vários bits.">
+<meta property="og:url" content="https://yucavalcante.com/bison-sys/aulas/meio-somador-somador-completo/">
+<meta property="og:image" content="https://yucavalcante.com/bison-sys/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Meio-somador e somador completo: como o computador soma com portas lógicas",
+  "description": "Monte um meio-somador com as portas XOR e E, entenda o somador completo com três entradas e veja como somadores em cadeia fazem a conta de vários bits.",
+  "url": "https://yucavalcante.com/bison-sys/aulas/meio-somador-somador-completo/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Meio-somador",
+   "Somador completo"
+  ],
+  "image": "https://yucavalcante.com/bison-sys/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de arquitetura de computadores grátis · Bison.sys",
+   "url": "https://yucavalcante.com/bison-sys/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Bison.sys",
+    "item": "https://yucavalcante.com/bison-sys/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Meio-somador e somador completo",
+    "item": "https://yucavalcante.com/bison-sys/aulas/meio-somador-somador-completo/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Bison<em>.sys</em></span></a>
+    <a class="b-jogar" href="../../#/missao/o-meio-somador">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Bison.sys</a> › <a href="../../ementa/#ementa">Mundo 03 · <span lang="en">Arithmetic</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 03 · Somar com fios</p>
+    <h1>Meio-somador e somador completo: como o computador soma com portas lógicas</h1>
+    <p class="lead">Monte um meio-somador com as portas XOR e E, entenda o somador completo com três entradas e veja como somadores em cadeia fazem a conta de vários bits.</p>
+    <p><a class="cta" href="../../#/missao/o-meio-somador">Praticar esta aula jogando: “O meio-somador”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Somar dois bits dá duas saídas: a <strong>soma</strong> da coluna e o <strong>vai-um</strong>. Olhe a tabela: a coluna soma é 0, 1, 1, 0, e a coluna vai-um é 0, 0, 0, 1. Você já viu essas duas tabelas no Mundo 02.</p>
+      <p>Um circuito com essas duas portas é o <strong>meio-somador</strong>. Ele soma só dois bits. Para as colunas do meio, que também recebem o vai-um da vizinha, é preciso o <strong>somador completo</strong>, com três entradas.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Meio-somador</dt><dd><p>Circuito que soma dois bits: soma = A XOR B; vai-um = A E B.</p><p class="ex"><span>Na Sílex-8:</span> Fica na coluna da direita, onde não chega vai-um.</p></dd></div>
+        <div class="termo"><dt>Somador completo</dt><dd><p>Circuito que soma três bits: A, B e o vai-um que chega. Dá a soma e o vai-um que sai.</p><p class="ex"><span>Na Sílex-8:</span> Quatro deles em fila formam o somador de 4 bits.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>A tabela de somar 1 bit + 1 bit.</p>
+      <ol>
+        <li>Coluna <strong>soma</strong>: 0, 1, 1, 0. É 1 quando A e B são diferentes: <strong>XOR</strong>.</li>
+        <li>Coluna <strong>vai-um</strong>: 0, 0, 0, 1. É 1 só quando os dois são 1: <strong>E</strong>.</li>
+      </ol>
+      <p class="conclusao">Duas portas que você já conhece fazem a conta mais básica de um computador.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Meio-somador: soma = A XOR B, vai-um = A E B. Somador completo: três entradas (A, B, vai-um que chega); soma = A XOR B XOR vai-um. Vários somadores completos em fila somam números de vários bits.</p>
+      <ul>
+        <li>A soma de dois bits é o XOR deles.</li>
+        <li>Meio-somador: soma = A XOR B; vai-um = A E B.</li>
+        <li>Coluna da direita: meio-somador (2 entradas). Colunas seguintes: somador completo (3 entradas).</li>
+        <li>Soma do somador completo = A XOR B XOR vai-um: dá 1 com uma quantidade ímpar de 1.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de mexer na bancada você faz uma previsão e diz o quanto tem certeza. Depois acende lâmpadas, encaixa portas ou soma coluna por coluna, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/missao/o-meio-somador">Jogar “O meio-somador”</a> <a class="cta fantasma" href="../../">Abrir a oficina do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Half adder and full adder: how a computer adds with logic gates</summary>
+      <div>
+        <p>Build a half adder with XOR and AND gates, understand the full adder with three inputs and see how chained adders do multi-bit sums.</p>
+        <p>Adding two bits gives two outputs: the column&#x27;s <strong>sum</strong> and the <strong>carry</strong>. Look at the table: the sum column is 0, 1, 1, 0, and the carry column is 0, 0, 0, 1. You&#x27;ve already seen both of those tables in World 02.</p>
+        <p>A circuit with those two gates is the <strong>half adder</strong>. It adds just two bits. For the middle columns, which also receive the carry from next door, you need the <strong>full adder</strong>, with three inputs.</p>
+        <p class="regra">Half adder: sum = A XOR B, carry = A AND B. Full adder: three inputs (A, B, incoming carry); sum = A XOR B XOR carry. Several full adders in a row add multi-bit numbers.</p>
+        <p><a href="../../?lang=en#/missao/o-meio-somador">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Bison.sys</h2>
+      <ol>
+        <li><a href="../numeros-binarios/">Mundo 01 · Números binários</a></li>
+        <li><a href="../binario-decimal-hexadecimal/">Mundo 01 · Converter binário, decimal e hexadecimal</a></li>
+        <li><a href="../tabela-ascii/">Mundo 01 · Tabela ASCII</a></li>
+        <li><a href="../portas-logicas-and-or/">Mundo 02 · Portas lógicas E (AND) e OU (OR)</a></li>
+        <li><a href="../porta-not-nand-xor/">Mundo 02 · Portas lógicas NOT, NAND e XOR</a></li>
+        <li><a href="../circuitos-logicos/">Mundo 02 · Circuitos lógicos combinacionais</a></li>
+        <li><a href="../soma-binaria/">Mundo 03 · Soma binária com vai-um</a></li>
+        <li aria-current="page"><span>Mundo 03 · Meio-somador e somador completo</span></li>
+        <li><a href="../overflow-complemento-de-dois/">Mundo 03 · Overflow e complemento de dois</a></li>
+        <li><a href="../latch-sr/">Mundo 04 · Latch SR</a></li>
+        <li><a href="../flip-flop-d-clock/">Mundo 04 · Flip-flop D e clock</a></li>
+        <li><a href="../registrador/">Mundo 04 · Registrador</a></li>
+      </ol>
+      <p><a href="../../ementa/">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Bison.sys faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A Sílex-8 é um modelo simplificado, feito para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

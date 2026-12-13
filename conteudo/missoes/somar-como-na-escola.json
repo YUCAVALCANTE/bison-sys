@@ -1,0 +1,375 @@
+{
+ "id": "somar-como-na-escola",
+ "mundo": "03",
+ "quem": "bison",
+ "titulo": {
+  "pt": "Somar como na escola",
+  "en": "Adding like at school"
+ },
+ "seo": {
+  "slug": "soma-binaria",
+  "titulo": {
+   "pt": "Soma binária com vai-um: aula grátis passo a passo",
+   "en": "Binary addition with carry: free step-by-step lesson"
+  },
+  "descricao": {
+   "pt": "Aprenda a somar números binários coluna por coluna, da direita para a esquerda, com o vai-um, do mesmo jeito que se soma na escola. Exercícios interativos com conta armada.",
+   "en": "Learn to add binary numbers column by column, right to left, with the carry, just like adding at school. Interactive exercises with column addition."
+  }
+ },
+ "abertura": {
+  "pt": "A Sílex-8 já mostra números e já decide. Falta **calcular**. O Bison desenha uma conta armada no quadro, como as da escola, e avisa: “Em binário é mais fácil. Só existem quatro casos.”",
+  "en": "The Sílex-8 can already show numbers and decide. What's missing is **calculating**. Bison draws a column addition on the board, like the ones at school, and says: “It's easier in binary. There are only four cases.”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Na escola, 7 + 5 = 12: fica 2 e **vai um** para a casa da esquerda. Em binário é igual, só que a casa “estoura” mais cedo: **1 + 1 = 10** (fica 0, vai 1), porque 2 em binário é 10.",
+    "en": "At school, 7 + 5 = 12: write 2 and **carry one** to the column on the left. Binary is the same, except a column “overflows” sooner: **1 + 1 = 10** (write 0, carry 1), because 2 in binary is 10."
+   },
+   {
+    "pt": "São só quatro casos por coluna: 0 + 0 = 0; 0 + 1 = 1; 1 + 1 = 0 e vai 1; e, com o vai-um que chega, **1 + 1 + 1 = 1 e vai 1**. Some da **direita para a esquerda**.",
+    "en": "There are only four cases per column: 0 + 0 = 0; 0 + 1 = 1; 1 + 1 = 0 carry 1; and, with an incoming carry, **1 + 1 + 1 = 1 carry 1**. Add from **right to left**."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Vai-um (carry)",
+     "en": "Carry"
+    },
+    "def": {
+     "pt": "O 1 que passa para a coluna da esquerda quando a soma de uma coluna não cabe nela.",
+     "en": "The 1 that moves to the column on the left when a column's sum doesn't fit in it."
+    },
+    "dia": {
+     "pt": "7 + 5 = 12: fica 2, vai 1.",
+     "en": "7 + 5 = 12: write 2, carry 1."
+    },
+    "maquina": {
+     "pt": "1 + 1 = 10: fica 0, vai 1.",
+     "en": "1 + 1 = 10: write 0, carry 1."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Conta armada",
+     "en": "Column addition"
+    },
+    "def": {
+     "pt": "Números um embaixo do outro, alinhados pela direita, somados coluna por coluna.",
+     "en": "Numbers written one under the other, aligned on the right, added column by column."
+    },
+    "maquina": {
+     "pt": "Cada coluna da Sílex-8 tem um peso: 8, 4, 2, 1.",
+     "en": "Each Sílex-8 column has a weight: 8, 4, 2, 1."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "**0110 + 0011** (6 + 3).",
+    "en": "**0110 + 0011** (6 + 3)."
+   },
+   "passos": [
+    {
+     "pt": "Coluna do 1: 0 + 1 = 1. Fica 1.",
+     "en": "1 column: 0 + 1 = 1. Write 1."
+    },
+    {
+     "pt": "Coluna do 2: 1 + 1 = 10. Fica 0, vai 1.",
+     "en": "2 column: 1 + 1 = 10. Write 0, carry 1."
+    },
+    {
+     "pt": "Coluna do 4: 1 + 0 + 1 (o vai-um) = 10. Fica 0, vai 1.",
+     "en": "4 column: 1 + 0 + 1 (the carry) = 10. Write 0, carry 1."
+    },
+    {
+     "pt": "Coluna do 8: 0 + 0 + 1 = 1. Resultado: **1001** = 9. Confere: 6 + 3 = 9.",
+     "en": "8 column: 0 + 0 + 1 = 1. Result: **1001** = 9. Check: 6 + 3 = 9."
+    }
+   ],
+   "conclusao": {
+    "pt": "Sempre dá para conferir convertendo para decimal.",
+    "en": "You can always check by converting to decimal."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Numa coluna chegam 1 + 1 e mais um vai-um. Quanto fica e quanto vai?",
+    "en": "A column gets 1 + 1 plus an incoming carry. What do you write and what do you carry?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Fica 1, vai 1",
+      "en": "Write 1, carry 1"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "1 + 1 + 1 = 3 = 11 em binário.",
+      "en": "1 + 1 + 1 = 3 = 11 in binary."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Fica 0, vai 1",
+      "en": "Write 0, carry 1"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso é 1 + 1 = 10. Com o vai-um são três: 11.",
+      "en": "That's 1 + 1 = 10. With the carry there are three: 11."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Fica 3",
+      "en": "Write 3"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Em binário não existe o algarismo 3: 3 se escreve 11.",
+      "en": "There is no digit 3 in binary: 3 is written 11."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "Para aquecer: quanto é **1 + 1** em binário?",
+     "en": "To warm up: what is **1 + 1** in binary?"
+    }
+   ],
+   "resposta": {
+    "tipo": "texto",
+    "aceitas": [
+     "10"
+    ],
+    "erros": [
+     {
+      "valor": "2",
+      "fb": {
+       "pt": "2 é o resultado em decimal. Escreva em binário, com 0 e 1.",
+       "en": "2 is the decimal result. Write it in binary, with 0s and 1s."
+      }
+     },
+     {
+      "valor": "11",
+      "fb": {
+       "pt": "11 em binário vale 3. 1 + 1 vale 2.",
+       "en": "11 in binary is worth 3. 1 + 1 is worth 2."
+      }
+     },
+     {
+      "valor": "0",
+      "fb": {
+       "pt": "Fica 0, mas o vai-um não pode sumir: ele vira a casa da esquerda.",
+       "en": "You write 0, but the carry can't vanish: it becomes the column on the left."
+      }
+     }
+    ],
+    "formato": "bits"
+   },
+   "pistas": [
+    {
+     "pt": "1 + 1 = 2. Como se escreve 2 em binário?",
+     "en": "1 + 1 = 2. How do you write 2 in binary?"
+    },
+    {
+     "pt": "2 é a lâmpada do 2 acesa e a do 1 apagada.",
+     "en": "2 is the 2 lamp on and the 1 lamp off."
+    },
+    {
+     "pt": "Exemplo resolvido: 1 + 1 = 2 = **10** (fica 0, vai 1).",
+     "en": "Worked example: 1 + 1 = 2 = **10** (write 0, carry 1)."
+    }
+   ],
+   "regra": {
+    "pt": "1 + 1 = 10 em binário: fica 0, vai 1.",
+    "en": "1 + 1 = 10 in binary: write 0, carry 1."
+   }
+  },
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "A Faísca quer somar **4 + 2** na Sílex-8. Preencha a linha da soma. Nesta conta não há vai-um.",
+     "en": "Faísca wants to add **4 + 2** on the Sílex-8. Fill in the sum row. There's no carry in this one."
+    }
+   ],
+   "bancada": {
+    "tipo": "somador",
+    "a": 4,
+    "b": 2,
+    "n": 4,
+    "vaiUmSaida": false
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Comece pela coluna do 1: 0 + 0.",
+     "en": "Start with the 1 column: 0 + 0."
+    },
+    {
+     "pt": "Em nenhuma coluna há 1 + 1, então nenhum vai-um.",
+     "en": "No column has 1 + 1, so no carries."
+    },
+    {
+     "pt": "Exemplo resolvido: 0100 + 0010 = **0110** (6).",
+     "en": "Worked example: 0100 + 0010 = **0110** (6)."
+    }
+   ],
+   "regra": {
+    "pt": "Sem 1 + 1 em nenhuma coluna, a soma binária é só juntar os 1.",
+    "en": "With no 1 + 1 in any column, binary addition is just combining the 1s."
+   }
+  },
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "Agora uma de verdade: **5 + 3**. Marque a soma **e** os vai-uns que chegam em cada coluna.",
+     "en": "Now a real one: **5 + 3**. Mark the sum **and** the carries arriving in each column."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Quantos vai-uns vão aparecer nesta conta?",
+     "en": "How many carries will appear in this sum?"
+    },
+    "opcoes": [
+     {
+      "pt": "Nenhum",
+      "en": "None"
+     },
+     {
+      "pt": "Um",
+      "en": "One"
+     },
+     {
+      "pt": "Três, um puxando o outro",
+      "en": "Three, one pulling the next"
+     }
+    ],
+    "certa": 2,
+    "explica": {
+     "pt": "0101 + 0011: a coluna do 1 dá 1 + 1, e o vai-um cai numa coluna que já tem 1, e assim por diante, como dominós.",
+     "en": "0101 + 0011: the 1 column gives 1 + 1, and the carry lands in a column that already has a 1, and so on, like dominoes."
+    }
+   },
+   "bancada": {
+    "tipo": "somador",
+    "a": 5,
+    "b": 3,
+    "n": 4,
+    "vaiUmSaida": false
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Coluna do 1: 1 + 1. Fica quanto e vai quanto?",
+     "en": "1 column: 1 + 1. What do you write and carry?"
+    },
+    {
+     "pt": "Coluna do 2: 0 + 1 + o vai-um. Coluna do 4: 1 + 0 + o vai-um.",
+     "en": "2 column: 0 + 1 + the carry. 4 column: 1 + 0 + the carry."
+    },
+    {
+     "pt": "Exemplo resolvido: vai-uns chegando nas colunas do 2, do 4 e do 8; soma **1000** (8).",
+     "en": "Worked example: carries arriving in the 2, 4 and 8 columns; sum **1000** (8)."
+    }
+   ],
+   "concluir": {
+    "pt": "Um vai-um pode puxar outro, em cadeia. No circuito de verdade, isso leva um tempinho para atravessar todas as colunas.",
+    "en": "One carry can pull the next, in a chain. In a real circuit, that takes a moment to ripple through every column."
+   },
+   "regra": {
+    "pt": "Some da direita para a esquerda e leve o vai-um para a próxima coluna: ele pode causar outro.",
+    "en": "Add from right to left and take the carry to the next column: it can cause another."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "quartzo",
+  "pergunta": [
+   {
+    "pt": "O Quartzo pede **6 + 7**. Sem exemplo, desta vez.",
+    "en": "Quartzo asks for **6 + 7**. No example this time."
+   }
+  ],
+  "bancada": {
+   "tipo": "somador",
+   "a": 6,
+   "b": 7,
+   "n": 4,
+   "vaiUmSaida": false
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "0110 + 0111. Comece pela direita.",
+    "en": "0110 + 0111. Start on the right."
+   },
+   {
+    "pt": "Coluna do 2: 1 + 1 → fica 0, vai 1. Coluna do 4: 1 + 1 + 1 → ?",
+    "en": "2 column: 1 + 1 → write 0, carry 1. 4 column: 1 + 1 + 1 → ?"
+   },
+   {
+    "pt": "Exemplo resolvido: vai-uns chegando no 4 e no 8; soma **1101** (13).",
+    "en": "Worked example: carries arriving in the 4 and the 8; sum **1101** (13)."
+   }
+  ],
+  "regra": {
+   "pt": "1 + 1 + 1 = 11: fica 1, vai 1.",
+   "en": "1 + 1 + 1 = 11: write 1, carry 1."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "bison",
+   "pergunta": {
+    "pt": "Quanto é **0011 + 0001**?",
+    "en": "What is **0011 + 0001**?"
+   },
+   "resposta": {
+    "tipo": "texto",
+    "aceitas": [
+     "0100",
+     "100"
+    ],
+    "erros": [
+     {
+      "valor": "0012",
+      "fb": {
+       "pt": "Não existe 2 em binário: 1 + 1 = 10.",
+       "en": "There's no 2 in binary: 1 + 1 = 10."
+      }
+     },
+     {
+      "valor": "0010",
+      "fb": {
+       "pt": "O vai-um da coluna do 1 cai na coluna do 2, que já tem 1: ele segue para a do 4.",
+       "en": "The carry from the 1 column lands in the 2 column, which already has a 1: it moves on to the 4."
+      }
+     }
+    ],
+    "formato": "bits"
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Soma binária: da direita para a esquerda. 0 + 0 = 0; 0 + 1 = 1; 1 + 1 = 0 e vai 1; 1 + 1 + 1 = 1 e vai 1. Um vai-um pode puxar outro. Confira convertendo para decimal.",
+  "en": "Binary addition: right to left. 0 + 0 = 0; 0 + 1 = 1; 1 + 1 = 0 carry 1; 1 + 1 + 1 = 1 carry 1. One carry can pull another. Check by converting to decimal."
+ }
+}

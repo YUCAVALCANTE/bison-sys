@@ -1,0 +1,455 @@
+{
+ "id": "interruptores",
+ "mundo": "02",
+ "quem": "bison",
+ "titulo": {
+  "pt": "Interruptores em fila e lado a lado",
+  "en": "Switches in a row and side by side"
+ },
+ "seo": {
+  "slug": "portas-logicas-and-or",
+  "titulo": {
+   "pt": "Portas lógicas E (AND) e OU (OR): aula grátis com interruptores",
+   "en": "AND and OR logic gates: free lesson with switches"
+  },
+  "descricao": {
+   "pt": "Entenda as portas lógicas E e OU com interruptores e lâmpadas, monte a tabela verdade testando cada combinação e aprenda quando usar cada uma.",
+   "en": "Understand AND and OR logic gates with switches and lamps, build the truth table by testing each combination and learn when to use each."
+  }
+ },
+ "abertura": {
+  "pt": "O painel acende, mas a Sílex-8 ainda não sabe **decidir** nada. O Bison tira da caixa dois interruptores, uma pilha e uma lâmpada: “Toda decisão de um computador começa com fios assim.”",
+  "en": "The panel lights up, but the Sílex-8 still can't **decide** anything. Bison takes two switches, a battery and a lamp out of a box: “Every decision a computer makes starts with wires like these.”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Ligue dois interruptores **em fila** (um depois do outro): a corrente só passa se **os dois** estiverem ligados. Isso é a porta **E** (em inglês, **AND**).",
+    "en": "Wire two switches **in a row** (one after the other): current only flows if **both** are on. That's the **AND** gate."
+   },
+   {
+    "pt": "Ligue os dois **lado a lado** (em paralelo): basta **um** deles ligado para a corrente passar. Isso é a porta **OU** (**OR**). A **tabela verdade** lista todas as combinações de entradas e a saída de cada uma.",
+    "en": "Wire them **side by side** (in parallel): **either one** on is enough for current to flow. That's the **OR** gate. The **truth table** lists every combination of inputs and the output for each."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Porta lógica",
+     "en": "Logic gate"
+    },
+    "def": {
+     "pt": "Um circuito que recebe bits e devolve um bit seguindo uma regra fixa.",
+     "en": "A circuit that takes bits and returns a bit following a fixed rule."
+    },
+    "dia": {
+     "pt": "A campainha que só toca se alguém apertar.",
+     "en": "A doorbell that only rings when someone presses it."
+    },
+    "maquina": {
+     "pt": "As portas da Sílex-8 são feitas de transistores, que funcionam como interruptores.",
+     "en": "The Sílex-8's gates are made of transistors, which work like switches."
+    }
+   },
+   {
+    "termo": {
+     "pt": "E (AND)",
+     "en": "AND"
+    },
+    "def": {
+     "pt": "Saída 1 só quando todas as entradas são 1.",
+     "en": "Output 1 only when all inputs are 1."
+    },
+    "dia": {
+     "pt": "A furadeira só liga com a trava solta E o gatilho apertado.",
+     "en": "The drill only runs with the safety off AND the trigger pressed."
+    }
+   },
+   {
+    "termo": {
+     "pt": "OU (OR)",
+     "en": "OR"
+    },
+    "def": {
+     "pt": "Saída 1 quando pelo menos uma entrada é 1 (inclusive as duas).",
+     "en": "Output 1 when at least one input is 1 (including both)."
+    },
+    "dia": {
+     "pt": "A luz do carro acende se a porta do motorista OU a do passageiro abrir.",
+     "en": "The car light comes on if the driver's door OR the passenger's door opens."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Tabela verdade",
+     "en": "Truth table"
+    },
+    "def": {
+     "pt": "Lista de todas as combinações de entradas com a saída de cada uma.",
+     "en": "A list of every combination of inputs with the output for each."
+    },
+    "maquina": {
+     "pt": "Com 2 entradas são 4 linhas: 00, 01, 10, 11.",
+     "en": "With 2 inputs there are 4 rows: 00, 01, 10, 11."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Tabela verdade da porta **E** com entradas A e B.",
+    "en": "Truth table of the **AND** gate with inputs A and B."
+   },
+   "passos": [
+    {
+     "pt": "A = 0, B = 0 → 0 (nenhum ligado).",
+     "en": "A = 0, B = 0 → 0 (neither on)."
+    },
+    {
+     "pt": "A = 0, B = 1 → 0 (falta o A).",
+     "en": "A = 0, B = 1 → 0 (A is missing)."
+    },
+    {
+     "pt": "A = 1, B = 0 → 0 (falta o B).",
+     "en": "A = 1, B = 0 → 0 (B is missing)."
+    },
+    {
+     "pt": "A = 1, B = 1 → **1** (os dois).",
+     "en": "A = 1, B = 1 → **1** (both)."
+    }
+   ],
+   "conclusao": {
+    "pt": "A porta E só acende em uma das quatro linhas. A porta OU apaga em uma só: quando as duas entradas são 0.",
+    "en": "The AND gate lights in only one of the four rows. The OR gate is off in only one: when both inputs are 0."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Porta OU com A = 1 e B = 1. A saída é…",
+    "en": "OR gate with A = 1 and B = 1. The output is…"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "1",
+      "en": "1"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "OU aceita os dois ligados: basta pelo menos um.",
+      "en": "OR accepts both on: at least one is enough."
+     }
+    },
+    {
+     "texto": {
+      "pt": "0",
+      "en": "0"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Esse é o “ou um ou outro, nunca os dois”, que é outra porta (XOR). OU comum aceita os dois.",
+      "en": "That's “one or the other, never both”, which is a different gate (XOR). Plain OR accepts both."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "Dois interruptores **em fila**. Teste as quatro combinações e veja a tabela se preencher.",
+     "en": "Two switches **in a row**. Test all four combinations and watch the table fill in."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Com A ligado e B desligado, a lâmpada…",
+     "en": "With A on and B off, the lamp…"
+    },
+    "opcoes": [
+     {
+      "pt": "acende",
+      "en": "lights up"
+     },
+     {
+      "pt": "fica apagada",
+      "en": "stays off"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Em fila, a corrente precisa atravessar os dois. Com B aberto, o caminho está cortado.",
+     "en": "In a row, current has to pass through both. With B open, the path is cut."
+    }
+   },
+   "bancada": {
+    "tipo": "porta",
+    "porta": "AND",
+    "metafora": "interruptor",
+    "meta": "tabela",
+    "titulo": {
+     "pt": "Em fila (porta E)",
+     "en": "In a row (AND gate)"
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Ligue e desligue A e B até passar pelas quatro combinações: 00, 01, 10 e 11.",
+     "en": "Switch A and B on and off until you've gone through all four combinations: 00, 01, 10 and 11."
+    },
+    {
+     "pt": "A tabela marca as linhas que você já testou.",
+     "en": "The table marks the rows you've already tested."
+    },
+    {
+     "pt": "Exemplo resolvido: tudo desligado; só B; só A (desligue B); os dois. A lâmpada só acende no último.",
+     "en": "Worked example: all off; only B; only A (turn B off); both. The lamp only lights in the last one."
+    }
+   ],
+   "regra": {
+    "pt": "E (AND): só dá 1 quando todas as entradas são 1. Em fila.",
+    "en": "AND: gives 1 only when every input is 1. In a row."
+   }
+  },
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "Agora os interruptores estão **lado a lado**. Teste as quatro combinações de novo.",
+     "en": "Now the switches are **side by side**. Test all four combinations again."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Em quantas das 4 combinações a lâmpada vai acender?",
+     "en": "In how many of the 4 combinations will the lamp light?"
+    },
+    "opcoes": [
+     {
+      "pt": "1",
+      "en": "1"
+     },
+     {
+      "pt": "2",
+      "en": "2"
+     },
+     {
+      "pt": "3",
+      "en": "3"
+     }
+    ],
+    "certa": 2,
+    "explica": {
+     "pt": "Lado a lado, qualquer caminho fechado basta: só apaga quando os dois estão desligados. Acende em 3 das 4.",
+     "en": "Side by side, any closed path is enough: it's only off when both are off. It lights in 3 of 4."
+    }
+   },
+   "bancada": {
+    "tipo": "porta",
+    "porta": "OR",
+    "metafora": "interruptor",
+    "meta": "tabela",
+    "titulo": {
+     "pt": "Lado a lado (porta OU)",
+     "en": "Side by side (OR gate)"
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Passe pelas quatro combinações de A e B.",
+     "en": "Go through all four combinations of A and B."
+    },
+    {
+     "pt": "Repare em qual combinação a lâmpada apaga.",
+     "en": "Notice which combination makes the lamp go off."
+    },
+    {
+     "pt": "Exemplo resolvido: 00 → 0; 01 → 1; 10 → 1; 11 → 1.",
+     "en": "Worked example: 00 → 0; 01 → 1; 10 → 1; 11 → 1."
+    }
+   ],
+   "regra": {
+    "pt": "OU (OR): dá 1 quando pelo menos uma entrada é 1. Lado a lado.",
+    "en": "OR: gives 1 when at least one input is 1. Side by side."
+   }
+  },
+  {
+   "quem": "quartzo",
+   "pergunta": [
+    {
+     "pt": "A furadeira da oficina deve ligar **só** com a trava de segurança solta **e** o gatilho apertado. Que porta faz essa regra?",
+     "en": "The workshop drill should run **only** with the safety catch released **and** the trigger pressed. Which gate does this?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "E (AND)",
+       "en": "AND"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Os dois precisam ser 1 ao mesmo tempo.",
+       "en": "Both have to be 1 at the same time."
+      }
+     },
+     {
+      "texto": {
+       "pt": "OU (OR)",
+       "en": "OR"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Com OU, apertar o gatilho com a trava presa já ligaria a furadeira. Perigoso!",
+       "en": "With OR, pressing the trigger with the catch on would start the drill. Dangerous!"
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "A furadeira pode ligar com só uma das duas condições?",
+     "en": "Can the drill start with only one of the two conditions?"
+    },
+    {
+     "pt": "“Só se as duas” é qual porta?",
+     "en": "“Only if both” is which gate?"
+    },
+    {
+     "pt": "Exemplo resolvido: trava solta (1) E gatilho (1) → liga (1). Qualquer 0 → desliga. Porta E.",
+     "en": "Worked example: catch released (1) AND trigger (1) → runs (1). Any 0 → off. AND gate."
+    }
+   ],
+   "regra": {
+    "pt": "“Só se todas” → E. “Basta uma” → OU.",
+    "en": "“Only if all” → AND. “Any one will do” → OR."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "bison",
+  "pergunta": [
+   {
+    "pt": "O cofre da oficina tem **três** botões, e a porta E também aceita três entradas. Teste as combinações e preencha a tabela inteira.",
+    "en": "The workshop safe has **three** buttons, and the AND gate also takes three inputs. Test the combinations and fill in the whole table."
+   }
+  ],
+  "bancada": {
+   "tipo": "porta",
+   "porta": "AND",
+   "entradas": 3,
+   "metafora": "porta",
+   "meta": "tabela"
+  },
+  "esperarMeta": true,
+  "resposta": {
+   "tipo": "escolha",
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "1 linha",
+      "en": "1 row"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Só 111: as três entradas em 1.",
+      "en": "Only 111: all three inputs at 1."
+     }
+    },
+    {
+     "texto": {
+      "pt": "3 linhas",
+      "en": "3 rows"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Com E, qualquer 0 apaga. Quantas linhas não têm nenhum 0?",
+      "en": "With AND, any 0 turns it off. How many rows have no 0?"
+     }
+    },
+    {
+     "texto": {
+      "pt": "7 linhas",
+      "en": "7 rows"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso seria a porta OU de três entradas (só 000 apaga).",
+      "en": "That would be the three-input OR gate (only 000 is off)."
+     }
+    }
+   ],
+   "pergunta": {
+    "pt": "Em quantas das 8 linhas a saída foi 1?",
+    "en": "In how many of the 8 rows was the output 1?"
+   }
+  },
+  "pistas": [
+   {
+    "pt": "Com 3 entradas são 8 combinações: de 000 a 111.",
+    "en": "With 3 inputs there are 8 combinations: 000 to 111."
+   },
+   {
+    "pt": "Para a porta E, uma entrada em 0 já basta para a saída ser 0.",
+    "en": "For AND, one input at 0 is enough for the output to be 0."
+   },
+   {
+    "pt": "Exemplo resolvido: só a linha 111 dá 1. As outras 7 têm pelo menos um 0.",
+    "en": "Worked example: only row 111 gives 1. The other 7 have at least one 0."
+   }
+  ],
+  "regra": {
+   "pt": "Com n entradas, a tabela tem 2ⁿ linhas; a porta E acende em uma só.",
+   "en": "With n inputs, the table has 2ⁿ rows; AND lights in only one."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "faisca",
+   "pergunta": {
+    "pt": "O alarme deve tocar se a janela **ou** a porta abrir (ou as duas). Que porta?",
+    "en": "The alarm should go off if the window **or** the door opens (or both). Which gate?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "OU (OR)",
+       "en": "OR"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Basta uma das duas.",
+       "en": "Either one is enough."
+      }
+     },
+     {
+      "texto": {
+       "pt": "E (AND)",
+       "en": "AND"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Com E, o ladrão que abrisse só a janela não dispararia o alarme.",
+       "en": "With AND, a burglar opening only the window wouldn't set off the alarm."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "E (AND): 1 só se todas as entradas forem 1 (interruptores em fila). OU (OR): 1 se pelo menos uma for 1 (lado a lado). A tabela verdade lista todas as 2ⁿ combinações: teste todas antes de concluir.",
+  "en": "AND: 1 only if all inputs are 1 (switches in a row). OR: 1 if at least one is 1 (side by side). The truth table lists all 2ⁿ combinations: test them all before concluding."
+ }
+}

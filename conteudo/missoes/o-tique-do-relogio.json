@@ -1,0 +1,419 @@
+{
+ "id": "o-tique-do-relogio",
+ "mundo": "04",
+ "quem": "quartzo",
+ "titulo": {
+  "pt": "O tique do relógio",
+  "en": "The tick of the clock"
+ },
+ "seo": {
+  "slug": "flip-flop-d-clock",
+  "titulo": {
+   "pt": "Flip-flop D e clock: por que o computador tem um relógio (aula grátis)",
+   "en": "D flip-flop and clock: why a computer has a clock (free lesson)"
+  },
+  "descricao": {
+   "pt": "Entenda o flip-flop D, que só copia a entrada no tique do relógio, veja a forma de onda passo a passo e descubra por que todo processador tem um clock.",
+   "en": "Understand the D flip-flop, which only copies its input on the clock tick, watch the waveform step by step and find out why every processor has a clock."
+  }
+ },
+ "abertura": {
+  "pt": "O latch funciona, mas a Faísca vive esbarrando no S e no R ao mesmo tempo. O Quartzo traz um metrônomo: “Na Sílex-8, ninguém muda de estado quando quer. Muda no tique.”",
+  "en": "The latch works, but Faísca keeps bumping S and R at the same time. Quartzo brings a metronome: “In the Sílex-8, nobody changes state whenever they like. They change on the tick.”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "O **flip-flop D** tem uma entrada de dado, **D**, e uma de **relógio**. Mexer em D **não muda nada** sozinho. Só no **tique** do relógio (a borda de subida) a saída Q **copia** o valor de D naquele instante.",
+    "en": "The **D flip-flop** has a data input, **D**, and a **clock** input. Changing D **does nothing** by itself. Only on the clock **tick** (the rising edge) does output Q **copy** the value of D at that instant."
+   },
+   {
+    "pt": "Com isso, todos os circuitos da máquina mudam **juntos**, no mesmo tique, e há tempo para os fios se acalmarem entre um tique e outro. E a combinação proibida some: só existe D.",
+    "en": "This way, every circuit in the machine changes **together**, on the same tick, and there's time for the wires to settle between ticks. And the forbidden combination is gone: there's only D."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Flip-flop D",
+     "en": "D flip-flop"
+    },
+    "def": {
+     "pt": "Memória de 1 bit que copia D para Q só no tique do relógio.",
+     "en": "A 1-bit memory that copies D to Q only on the clock tick."
+    },
+    "dia": {
+     "pt": "Uma foto: registra a cena só no clique.",
+     "en": "A photo: it records the scene only at the click."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Relógio (clock)",
+     "en": "Clock"
+    },
+    "def": {
+     "pt": "Sinal que alterna 0 e 1 sem parar, marcando o ritmo da máquina.",
+     "en": "A signal that alternates 0 and 1 non-stop, setting the machine's rhythm."
+    },
+    "dia": {
+     "pt": "O maestro que marca o tempo da orquestra.",
+     "en": "The conductor who keeps time for the orchestra."
+    },
+    "maquina": {
+     "pt": "Um processador de 3 GHz dá 3 bilhões de tiques por segundo.",
+     "en": "A 3 GHz processor ticks 3 billion times a second."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Borda de subida",
+     "en": "Rising edge"
+    },
+    "def": {
+     "pt": "O instante em que o relógio passa de 0 para 1: é aí que o flip-flop olha D.",
+     "en": "The instant the clock goes from 0 to 1: that's when the flip-flop looks at D."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Q começa em 0.",
+    "en": "Q starts at 0."
+   },
+   "passos": [
+    {
+     "pt": "D = 1, sem tique → Q continua 0.",
+     "en": "D = 1, no tick → Q stays 0."
+    },
+    {
+     "pt": "Tique → Q copia D: **Q = 1**.",
+     "en": "Tick → Q copies D: **Q = 1**."
+    },
+    {
+     "pt": "D = 0, sem tique → Q continua 1.",
+     "en": "D = 0, no tick → Q stays 1."
+    },
+    {
+     "pt": "Tique → Q = 0.",
+     "en": "Tick → Q = 0."
+    }
+   ],
+   "conclusao": {
+    "pt": "Entre um tique e outro, D pode mudar à vontade: Q não liga.",
+    "en": "Between ticks, D can change as much as it likes: Q doesn't care."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Q = 0. Você muda D para 1 e não dá tique. Q fica…",
+    "en": "Q = 0. You change D to 1 and don't tick. Q stays…"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "0",
+      "en": "0"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Sem tique, Q não muda.",
+      "en": "No tick, Q doesn't change."
+     }
+    },
+    {
+     "texto": {
+      "pt": "1",
+      "en": "1"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso só acontece no próximo tique.",
+      "en": "That only happens on the next tick."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "quartzo",
+   "pergunta": [
+    {
+     "pt": "Faça **Q virar 1** e depois **voltar a 0**. Use o interruptor D e o botão do relógio.",
+     "en": "Make **Q become 1** and then **go back to 0**. Use the D switch and the clock button."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Você liga D, mas não dá tique. Q…",
+     "en": "You switch D on, but don't tick. Q…"
+    },
+    "opcoes": [
+     {
+      "pt": "vira 1 na hora",
+      "en": "becomes 1 straight away"
+     },
+     {
+      "pt": "continua 0 até o tique",
+      "en": "stays 0 until the tick"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "O flip-flop só olha D no tique. Repare na forma de onda: Q só muda nas colunas com tique.",
+     "en": "The flip-flop only looks at D on the tick. Look at the waveform: Q only changes in columns with a tick."
+    }
+   },
+   "bancada": {
+    "tipo": "memoria",
+    "tipo_mem": "d",
+    "metas": [
+     {
+      "texto": {
+       "pt": "Q = 1 depois de um tique",
+       "en": "Q = 1 after a tick"
+      },
+      "q": 1,
+      "aposTique": true
+     },
+     {
+      "texto": {
+       "pt": "Q = 0 depois de um tique",
+       "en": "Q = 0 after a tick"
+      },
+      "q": 0,
+      "aposTique": true
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Ligue D e dê um tique.",
+     "en": "Switch D on and tick."
+    },
+    {
+     "pt": "Depois desligue D e dê outro tique.",
+     "en": "Then switch D off and tick again."
+    },
+    {
+     "pt": "Exemplo resolvido: D = 1 → tique (Q = 1); D = 0 → tique (Q = 0).",
+     "en": "Worked example: D = 1 → tick (Q = 1); D = 0 → tick (Q = 0)."
+    }
+   ],
+   "regra": {
+    "pt": "Flip-flop D: no tique, Q copia D; fora do tique, Q não muda.",
+    "en": "D flip-flop: on the tick, Q copies D; between ticks, Q doesn't change."
+   }
+  },
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "A Faísca anotou uma sequência. Q começa em **0**. Passos: D = 1 (sem tique) → **tique** → D = 0 (sem tique) → D = 1 (sem tique). **Quanto vale Q no fim?**",
+     "en": "Faísca wrote down a sequence. Q starts at **0**. Steps: D = 1 (no tick) → **tick** → D = 0 (no tick) → D = 1 (no tick). **What is Q at the end?**"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 1,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 0,
+      "fb": {
+       "pt": "Depois do tique, Q virou 1. As mudanças de D sem tique não mexem em Q.",
+       "en": "After the tick, Q became 1. Changes to D without a tick don't touch Q."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Só existe um tique na sequência. O que D valia naquele momento?",
+     "en": "There's only one tick in the sequence. What was D at that moment?"
+    },
+    {
+     "pt": "No tique, D = 1. Depois, nenhum tique.",
+     "en": "On the tick, D = 1. After that, no ticks."
+    },
+    {
+     "pt": "Exemplo resolvido: no tique, Q copia D = 1. O resto não tem tique: Q termina em **1**.",
+     "en": "Worked example: on the tick, Q copies D = 1. The rest has no tick: Q ends at **1**."
+    }
+   ],
+   "regra": {
+    "pt": "Para prever Q, olhe só o valor de D em cada tique.",
+    "en": "To predict Q, look only at D's value on each tick."
+   }
+  },
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "Por que um computador tem relógio, se ele não precisa saber as horas?",
+     "en": "Why does a computer have a clock, if it doesn't need to know the time?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Para todos os registradores mudarem juntos, no mesmo instante, depois que os fios se acalmaram",
+       "en": "So that every register changes together, at the same instant, after the wires have settled"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: o relógio dá o ritmo, não as horas.",
+       "en": "Right: the clock sets the rhythm, not the time."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Para mostrar a hora na tela",
+       "en": "To show the time on screen"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A hora da tela vem de outro circuito. O clock é o ritmo do processador.",
+       "en": "The on-screen time comes from another circuit. The clock is the processor's rhythm."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Para gastar menos energia",
+       "en": "To use less energy"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Cada tique, aliás, gasta energia. Ele existe para sincronizar.",
+       "en": "Each tick actually uses energy. It exists to synchronise."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que aconteceria se cada parte mudasse na hora que quisesse?",
+     "en": "What would happen if each part changed whenever it liked?"
+    },
+    {
+     "pt": "Pense numa orquestra sem maestro.",
+     "en": "Think of an orchestra without a conductor."
+    },
+    {
+     "pt": "Exemplo resolvido: o relógio sincroniza: tudo muda no tique, e entre tiques os circuitos combinacionais têm tempo de calcular.",
+     "en": "Worked example: the clock synchronises: everything changes on the tick, and between ticks the combinational circuits have time to compute."
+    }
+   ],
+   "regra": {
+    "pt": "O relógio sincroniza a máquina: todos mudam no mesmo tique.",
+    "en": "The clock synchronises the machine: everything changes on the same tick."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "quartzo",
+  "pergunta": [
+   {
+    "pt": "Faça Q mostrar **1**, depois **1** de novo, depois **0**, um valor a cada tique.",
+    "en": "Make Q show **1**, then **1** again, then **0**, one value per tick."
+   }
+  ],
+  "bancada": {
+   "tipo": "memoria",
+   "tipo_mem": "d",
+   "metas": [
+    {
+     "texto": {
+      "pt": "Tique 1: Q = 1",
+      "en": "Tick 1: Q = 1"
+     },
+     "q": 1,
+     "aposTique": true
+    },
+    {
+     "texto": {
+      "pt": "Tique 2: Q = 1",
+      "en": "Tick 2: Q = 1"
+     },
+     "q": 1,
+     "aposTique": true
+    },
+    {
+     "texto": {
+      "pt": "Tique 3: Q = 0",
+      "en": "Tick 3: Q = 0"
+     },
+     "q": 0,
+     "aposTique": true
+    }
+   ]
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "Antes de cada tique, deixe D com o valor que Q deve mostrar.",
+    "en": "Before each tick, set D to the value Q should show."
+   },
+   {
+    "pt": "Para repetir 1, basta deixar D em 1 e dar outro tique.",
+    "en": "To repeat 1, just leave D at 1 and tick again."
+   },
+   {
+    "pt": "Exemplo resolvido: D = 1, tique; tique; D = 0, tique.",
+    "en": "Worked example: D = 1, tick; tick; D = 0, tick."
+   }
+  ],
+  "regra": {
+   "pt": "Planeje D antes do tique: o tique é a hora da foto.",
+   "en": "Set D before the tick: the tick is when the photo is taken."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "faisca",
+   "pergunta": {
+    "pt": "No flip-flop D, quando Q pode mudar?",
+    "en": "In the D flip-flop, when can Q change?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Só no tique do relógio",
+       "en": "Only on the clock tick"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Na borda de subida.",
+       "en": "On the rising edge."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Sempre que D muda",
+       "en": "Whenever D changes"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Isso seria um fio comum. O flip-flop espera o tique.",
+       "en": "That would be a plain wire. The flip-flop waits for the tick."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Flip-flop D: no tique (borda de subida do relógio), Q copia D; entre tiques, Q não muda. O relógio sincroniza a máquina: todos mudam juntos. Mais tiques por segundo não garantem, sozinhos, mais desempenho.",
+  "en": "D flip-flop: on the tick (clock rising edge), Q copies D; between ticks, Q doesn't change. The clock synchronises the machine: everything changes together. More ticks per second don't, on their own, guarantee more performance."
+ }
+}

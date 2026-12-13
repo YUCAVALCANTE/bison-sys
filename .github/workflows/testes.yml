@@ -1,0 +1,50 @@
+name: Testes
+
+# Roda a cada envio e a cada pull request: confere se os arquivos gerados (ementa, missões, aulas e pixel art)
+# estão em dia, a sintaxe do JavaScript, testa as páginas estáticas no Chromium, joga as 12 missões do jogo
+# de ponta a ponta e faz a auditoria de acessibilidade (axe WCAG 2.2 AA, teclado, reflow, alvos de toque e
+# reduzir movimento), no computador e no celular, no mesmo molde do Silk.web.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  conteudo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Ementa e pixel art geradas a partir do conteúdo
+        run: |
+          python3 ferramentas/gerar_pagina.py --conferir
+          python3 ferramentas/pixel.py --conferir
+      - name: Missões e páginas de aula geradas a partir do conteúdo
+        run: |
+          python3 ferramentas/gerar_missoes.py --conferir
+          python3 ferramentas/gerar_aulas.py --conferir
+      - name: Sintaxe do JavaScript
+        run: for f in js/*.js js/jogo/*.js testes/*.js testes/*.mjs ferramentas/*.js; do node --check "$f"; done
+      - name: Manifest e ruleset são JSON válido
+        run: |
+          python3 -m json.tool manifest.webmanifest > /dev/null
+          python3 -m json.tool docs/github/ruleset-bison-sys.json > /dev/null
+      - name: Instalar Playwright e axe-core
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.66.0 axe-core@4
+          npx playwright install --with-deps chromium
+      - name: Páginas estáticas e jogo de ponta a ponta
+        run: |
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 1
+          node testes/e2e.js http://localhost:8765/
+          node testes/jogo.mjs http://localhost:8765/
+      - name: Acessibilidade
+        run: |
+          python3 -m http.server 8766 >/dev/null 2>&1 &
+          sleep 1
+          node testes/acessibilidade.mjs http://localhost:8766/

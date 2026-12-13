@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Converter binário, decimal e hexadecimal: aula grátis com exercícios · Bison.sys</title>
+<meta name="description" content="Aprenda a converter de binário para decimal, de decimal para binário e a usar o hexadecimal como apelido de 4 bits (0 a F), com um painel de lâmpadas interativo.">
+<link rel="canonical" href="https://yucavalcante.com/bison-sys/aulas/binario-decimal-hexadecimal/">
+<meta name="theme-color" content="#3B2416">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Converter binário, decimal e hexadecimal: aula grátis com exercícios">
+<meta property="og:description" content="Aprenda a converter de binário para decimal, de decimal para binário e a usar o hexadecimal como apelido de 4 bits (0 a F), com um painel de lâmpadas interativo.">
+<meta property="og:url" content="https://yucavalcante.com/bison-sys/aulas/binario-decimal-hexadecimal/">
+<meta property="og:image" content="https://yucavalcante.com/bison-sys/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Converter binário, decimal e hexadecimal: aula grátis com exercícios",
+  "description": "Aprenda a converter de binário para decimal, de decimal para binário e a usar o hexadecimal como apelido de 4 bits (0 a F), com um painel de lâmpadas interativo.",
+  "url": "https://yucavalcante.com/bison-sys/aulas/binario-decimal-hexadecimal/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Decimal",
+   "Hexadecimal",
+   "Byte"
+  ],
+  "image": "https://yucavalcante.com/bison-sys/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de arquitetura de computadores grátis · Bison.sys",
+   "url": "https://yucavalcante.com/bison-sys/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Bison.sys",
+    "item": "https://yucavalcante.com/bison-sys/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Converter binário, decimal e hexadecimal",
+    "item": "https://yucavalcante.com/bison-sys/aulas/binario-decimal-hexadecimal/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Bison<em>.sys</em></span></a>
+    <a class="b-jogar" href="../../#/missao/a-placa-da-oficina">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Bison.sys</a> › <a href="../../ementa/#ementa">Mundo 01 · <span lang="en">Bits</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 01 · Lâmpadas que contam</p>
+    <h1>Converter binário, decimal e hexadecimal: aula grátis com exercícios</h1>
+    <p class="lead">Aprenda a converter de binário para decimal, de decimal para binário e a usar o hexadecimal como apelido de 4 bits (0 a F), com um painel de lâmpadas interativo.</p>
+    <p><a class="cta" href="../../#/missao/a-placa-da-oficina">Praticar esta aula jogando: “A placa da oficina”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Ler binário você já sabe: some os pesos dos 1. Escrever também: comece pelo maior peso que cabe. Agora, um problema: <strong>11010110</strong> é difícil de ler e fácil de errar.</p>
+      <p>O <strong>hexadecimal</strong> resolve isso: cada grupo de <strong>4 bits</strong> vira <strong>um símbolo</strong>. Como 4 bits vão de 0 a 15, o hexadecimal usa 0 a 9 e depois <strong>A = 10, B = 11, C = 12, D = 13, E = 14, F = 15</strong>. Não é um sistema novo para decorar: é um apelido curto para 4 bits.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Decimal</dt><dd><p>O jeito de sempre de escrever números, com dez algarismos (0 a 9).</p><p class="ex"><span>No dia a dia:</span> O preço 12 reais.</p><p class="ex"><span>Na Sílex-8:</span> O que aparece no visor quando a Faísca soma os pesos.</p></dd></div>
+        <div class="termo"><dt>Hexadecimal</dt><dd><p>Base 16: um símbolo (0 a 9, A a F) para cada grupo de 4 bits.</p><p class="ex"><span>No dia a dia:</span> Cores da web, como #FF0000 (vermelho).</p><p class="ex"><span>Na Sílex-8:</span> 1111 é F; 1010 é A.</p></dd></div>
+        <div class="termo"><dt>Byte</dt><dd><p>Um grupo de 8 bits. Cabe em dois símbolos hexadecimais.</p><p class="ex"><span>No dia a dia:</span> Tamanhos de arquivo: kilobytes, megabytes.</p><p class="ex"><span>Na Sílex-8:</span> 1101 0110 = D6.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Como escrever <strong>1101 0110</strong> em hexadecimal?</p>
+      <ol>
+        <li>Separe em grupos de 4, a partir da direita: <strong>1101</strong> e <strong>0110</strong>.</li>
+        <li>1101 = 8 + 4 + 1 = 13 = <strong>D</strong>.</li>
+        <li>0110 = 4 + 2 = 6 = <strong>6</strong>.</li>
+        <li>Junte os símbolos: <strong>D6</strong>.</li>
+      </ol>
+      <p class="conclusao">Oito lâmpadas viraram dois símbolos. Por isso programadores leem endereços e cores em hexadecimal.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Binário → decimal: some os pesos dos 1. Decimal → binário: do maior peso para o menor, 1 se cabe, 0 se não. Hexadecimal: um símbolo (0 a 9, A a F) para cada 4 bits; num byte, o da esquerda vale 16 vezes mais.</p>
+      <ul>
+        <li>Binário para decimal: some os pesos dos 1.</li>
+        <li>Decimal para binário: do maior peso para o menor, escreva 1 se o peso cabe no que falta e 0 se não cabe.</li>
+        <li>Hexadecimal: um símbolo por grupo de 4 bits. 0 a 9, depois A (10) a F (15).</li>
+        <li>Num byte em hexadecimal, o símbolo da esquerda vale 16 vezes o seu valor: 2F = 2 × 16 + 15.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de mexer na bancada você faz uma previsão e diz o quanto tem certeza. Depois acende lâmpadas, encaixa portas ou soma coluna por coluna, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/missao/a-placa-da-oficina">Jogar “A placa da oficina”</a> <a class="cta fantasma" href="../../">Abrir a oficina do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Converting binary, decimal and hexadecimal: free lesson with exercises</summary>
+      <div>
+        <p>Learn to convert binary to decimal, decimal to binary and to use hexadecimal as a nickname for 4 bits (0 to F), with an interactive lamp panel.</p>
+        <p>You already know how to read binary: add the weights of the 1s. And to write it: start with the largest weight that fits. Now, a problem: <strong>11010110</strong> is hard to read and easy to get wrong.</p>
+        <p><strong>Hexadecimal</strong> solves this: each group of <strong>4 bits</strong> becomes <strong>one symbol</strong>. Since 4 bits go from 0 to 15, hexadecimal uses 0 to 9 and then <strong>A = 10, B = 11, C = 12, D = 13, E = 14, F = 15</strong>. It&#x27;s not a new system to memorise: it&#x27;s a short nickname for 4 bits.</p>
+        <p class="regra">Binary → decimal: add the weights of the 1s. Decimal → binary: from largest weight to smallest, 1 if it fits, 0 if not. Hexadecimal: one symbol (0 to 9, A to F) for every 4 bits; in a byte, the left one is worth 16 times more.</p>
+        <p><a href="../../?lang=en#/missao/a-placa-da-oficina">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Bison.sys</h2>
+      <ol>
+        <li><a href="../numeros-binarios/">Mundo 01 · Números binários</a></li>
+        <li aria-current="page"><span>Mundo 01 · Converter binário, decimal e hexadecimal</span></li>
+        <li><a href="../tabela-ascii/">Mundo 01 · Tabela ASCII</a></li>
+        <li><a href="../portas-logicas-and-or/">Mundo 02 · Portas lógicas E (AND) e OU (OR)</a></li>
+        <li><a href="../porta-not-nand-xor/">Mundo 02 · Portas lógicas NOT, NAND e XOR</a></li>
+        <li><a href="../circuitos-logicos/">Mundo 02 · Circuitos lógicos combinacionais</a></li>
+        <li><a href="../soma-binaria/">Mundo 03 · Soma binária com vai-um</a></li>
+        <li><a href="../meio-somador-somador-completo/">Mundo 03 · Meio-somador e somador completo</a></li>
+        <li><a href="../overflow-complemento-de-dois/">Mundo 03 · Overflow e complemento de dois</a></li>
+        <li><a href="../latch-sr/">Mundo 04 · Latch SR</a></li>
+        <li><a href="../flip-flop-d-clock/">Mundo 04 · Flip-flop D e clock</a></li>
+        <li><a href="../registrador/">Mundo 04 · Registrador</a></li>
+      </ol>
+      <p><a href="../../ementa/">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Bison.sys faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A Sílex-8 é um modelo simplificado, feito para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

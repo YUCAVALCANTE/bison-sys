@@ -1,0 +1,341 @@
+{
+ "versao": 1,
+ "mundos": [
+  {
+   "numero": "01",
+   "nome": "Bits",
+   "ato": 1,
+   "peca": {
+    "pt": "painel de lâmpadas",
+    "en": "lamp panel"
+   },
+   "tema": {
+    "pt": "Lâmpadas que contam",
+    "en": "Lamps that count"
+   },
+   "resumo": {
+    "pt": "Bit, binário, hexadecimal e letras guardadas como números.",
+    "en": "Bits, binary, hexadecimal and letters stored as numbers."
+   },
+   "missoes": [
+    "acenda-o-numero",
+    "a-placa-da-oficina",
+    "letras-em-lampadas"
+   ]
+  },
+  {
+   "numero": "02",
+   "nome": "Logic",
+   "ato": 1,
+   "peca": {
+    "pt": "caixa de portas",
+    "en": "gate box"
+   },
+   "tema": {
+    "pt": "Portas que decidem",
+    "en": "Gates that decide"
+   },
+   "resumo": {
+    "pt": "E, OU, NÃO, NÃO-E e XOR; tabelas verdade e circuitos.",
+    "en": "AND, OR, NOT, NAND and XOR; truth tables and circuits."
+   },
+   "missoes": [
+    "interruptores",
+    "a-porta-do-contra",
+    "monte-o-alarme"
+   ]
+  },
+  {
+   "numero": "03",
+   "nome": "Arithmetic",
+   "ato": 1,
+   "peca": {
+    "pt": "somador de 4 bits",
+    "en": "4-bit adder"
+   },
+   "tema": {
+    "pt": "Somar com fios",
+    "en": "Adding with wires"
+   },
+   "resumo": {
+    "pt": "Soma binária, meio-somador, estouro e complemento de dois.",
+    "en": "Binary addition, half adder, overflow and two's complement."
+   },
+   "missoes": [
+    "somar-como-na-escola",
+    "o-meio-somador",
+    "o-contador-que-voltou-a-zero"
+   ]
+  },
+  {
+   "numero": "04",
+   "nome": "Memory",
+   "ato": 1,
+   "peca": {
+    "pt": "registrador",
+    "en": "register"
+   },
+   "tema": {
+    "pt": "A luz que lembra",
+    "en": "The light that remembers"
+   },
+   "resumo": {
+    "pt": "Realimentação, latch SR, flip-flop D, relógio e registrador.",
+    "en": "Feedback, SR latch, D flip-flop, clock and register."
+   },
+   "missoes": [
+    "a-luz-que-lembra",
+    "o-tique-do-relogio",
+    "guardar-um-numero"
+   ]
+  },
+  {
+   "numero": "05",
+   "nome": "ALU",
+   "ato": 2,
+   "peca": {
+    "pt": "ALU",
+    "en": "ALU"
+   },
+   "tema": {
+    "pt": "A bancada de operações",
+    "en": "The operations bench"
+   },
+   "resumo": {
+    "pt": "Multiplexador, subtração por complemento de dois e sinalizadores.",
+    "en": "Multiplexer, subtraction by two's complement and flags."
+   },
+   "missoes": [],
+   "planejadas": [
+    {
+     "pt": "O seletor de caminhos",
+     "en": "The path selector"
+    },
+    {
+     "pt": "Subtrair somando",
+     "en": "Subtracting by adding"
+    },
+    {
+     "pt": "As bandeiras",
+     "en": "The flags"
+    }
+   ]
+  },
+  {
+   "numero": "06",
+   "nome": "Instructions",
+   "ato": 2,
+   "peca": {
+    "pt": "decodificador",
+    "en": "decoder"
+   },
+   "tema": {
+    "pt": "O idioma da máquina",
+    "en": "The machine's language"
+   },
+   "resumo": {
+    "pt": "Conjunto de instruções, opcode e operando, programa armazenado.",
+    "en": "Instruction set, opcode and operand, stored program."
+   },
+   "missoes": [],
+   "planejadas": [
+    {
+     "pt": "Ler uma instrução",
+     "en": "Reading an instruction"
+    },
+    {
+     "pt": "A tabela de opcodes",
+     "en": "The opcode table"
+    },
+    {
+     "pt": "Programa é dado",
+     "en": "Programs are data"
+    }
+   ]
+  },
+  {
+   "numero": "07",
+   "nome": "CPU",
+   "ato": 2,
+   "peca": {
+    "pt": "unidade de controle",
+    "en": "control unit"
+   },
+   "tema": {
+    "pt": "O ciclo da máquina",
+    "en": "The machine cycle"
+   },
+   "resumo": {
+    "pt": "Contador de programa, busca, decodificação e execução.",
+    "en": "Program counter, fetch, decode and execute."
+   },
+   "missoes": [],
+   "planejadas": [
+    {
+     "pt": "Um passo de cada vez",
+     "en": "One step at a time"
+    },
+    {
+     "pt": "Onde está o PC?",
+     "en": "Where is the PC?"
+    },
+    {
+     "pt": "O primeiro programa",
+     "en": "The first program"
+    }
+   ]
+  },
+  {
+   "numero": "08",
+   "nome": "Assembly",
+   "ato": 2,
+   "peca": {
+    "pt": "montador",
+    "en": "assembler"
+   },
+   "tema": {
+    "pt": "Escrever para a máquina",
+    "en": "Writing for the machine"
+   },
+   "resumo": {
+    "pt": "Rótulos, saltos, laços e pilha.",
+    "en": "Labels, jumps, loops and the stack."
+   },
+   "missoes": [],
+   "planejadas": [
+    {
+     "pt": "Contagem regressiva",
+     "en": "Countdown"
+    },
+    {
+     "pt": "Multiplicar somando",
+     "en": "Multiplying by adding"
+    },
+    {
+     "pt": "Guardar para depois",
+     "en": "Saving for later"
+    }
+   ]
+  },
+  {
+   "numero": "09",
+   "nome": "Hierarchy",
+   "ato": 3,
+   "peca": {
+    "pt": "cache",
+    "en": "cache"
+   },
+   "tema": {
+    "pt": "Perto e longe",
+    "en": "Near and far"
+   },
+   "resumo": {
+    "pt": "Registradores, cache, RAM, latência e localidade.",
+    "en": "Registers, cache, RAM, latency and locality."
+   },
+   "missoes": [],
+   "planejadas": [
+    {
+     "pt": "A mesa e o armário",
+     "en": "The desk and the cupboard"
+    },
+    {
+     "pt": "Em linha ou em coluna",
+     "en": "By row or by column"
+    },
+    {
+     "pt": "A taxa de acerto",
+     "en": "The hit rate"
+    }
+   ]
+  },
+  {
+   "numero": "10",
+   "nome": "IO",
+   "ato": 3,
+   "peca": {
+    "pt": "barramento",
+    "en": "bus"
+   },
+   "tema": {
+    "pt": "Conversar com o mundo",
+    "en": "Talking to the world"
+   },
+   "resumo": {
+    "pt": "Barramentos, interrupções e periféricos.",
+    "en": "Buses, interrupts and peripherals."
+   },
+   "missoes": [],
+   "planejadas": [
+    {
+     "pt": "O teclado que chama",
+     "en": "The keyboard that calls"
+    },
+    {
+     "pt": "Perguntar o tempo todo",
+     "en": "Asking all the time"
+    },
+    {
+     "pt": "Endereço que é aparelho",
+     "en": "An address that's a device"
+    }
+   ]
+  },
+  {
+   "numero": "11",
+   "nome": "Parallel",
+   "ato": 3,
+   "peca": {
+    "pt": "pipeline",
+    "en": "pipeline"
+   },
+   "tema": {
+    "pt": "Várias mãos",
+    "en": "Many hands"
+   },
+   "resumo": {
+    "pt": "Pipeline, conflitos e vários núcleos.",
+    "en": "Pipeline, hazards and multiple cores."
+   },
+   "missoes": [],
+   "planejadas": [
+    {
+     "pt": "A linha de montagem",
+     "en": "The assembly line"
+    },
+    {
+     "pt": "Esperar o resultado",
+     "en": "Waiting for the result"
+    },
+    {
+     "pt": "Dois núcleos não dobram tudo",
+     "en": "Two cores don't double everything"
+    }
+   ]
+  },
+  {
+   "numero": "12",
+   "nome": "Machine",
+   "ato": 4,
+   "peca": {
+    "pt": "Sílex-8 completa",
+    "en": "complete Sílex-8"
+   },
+   "tema": {
+    "pt": "A Sílex-8 completa",
+    "en": "The complete Sílex-8"
+   },
+   "resumo": {
+    "pt": "Integrar tudo, rodar um programa e explicar os limites.",
+    "en": "Put it all together, run a program and explain the limits."
+   },
+   "missoes": [],
+   "planejadas": [
+    {
+     "pt": "Projeto final: a máquina roda",
+     "en": "Final project: the machine runs"
+    }
+   ]
+  }
+ ]
+}

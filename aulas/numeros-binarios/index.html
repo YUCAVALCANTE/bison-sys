@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Números binários: aula grátis para iniciantes, com lâmpadas · Bison.sys</title>
+<meta name="description" content="Entenda o que é um bit e como o computador conta só com 0 e 1: acenda lâmpadas que valem 8, 4, 2 e 1 e forme qualquer número de 0 a 15. Aula grátis com exercícios interativos.">
+<link rel="canonical" href="https://yucavalcante.com/bison-sys/aulas/numeros-binarios/">
+<meta name="theme-color" content="#3B2416">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Números binários: aula grátis para iniciantes, com lâmpadas">
+<meta property="og:description" content="Entenda o que é um bit e como o computador conta só com 0 e 1: acenda lâmpadas que valem 8, 4, 2 e 1 e forme qualquer número de 0 a 15. Aula grátis com exercícios interativos.">
+<meta property="og:url" content="https://yucavalcante.com/bison-sys/aulas/numeros-binarios/">
+<meta property="og:image" content="https://yucavalcante.com/bison-sys/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Números binários: aula grátis para iniciantes, com lâmpadas",
+  "description": "Entenda o que é um bit e como o computador conta só com 0 e 1: acenda lâmpadas que valem 8, 4, 2 e 1 e forme qualquer número de 0 a 15. Aula grátis com exercícios interativos.",
+  "url": "https://yucavalcante.com/bison-sys/aulas/numeros-binarios/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Bit",
+   "Peso (valor posicional)",
+   "Binário"
+  ],
+  "image": "https://yucavalcante.com/bison-sys/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de arquitetura de computadores grátis · Bison.sys",
+   "url": "https://yucavalcante.com/bison-sys/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Bison.sys",
+    "item": "https://yucavalcante.com/bison-sys/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Números binários",
+    "item": "https://yucavalcante.com/bison-sys/aulas/numeros-binarios/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Bison<em>.sys</em></span></a>
+    <a class="b-jogar" href="../../#/missao/acenda-o-numero">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Bison.sys</a> › <a href="../../ementa/#ementa">Mundo 01 · <span lang="en">Bits</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 01 · Lâmpadas que contam</p>
+    <h1>Números binários: aula grátis para iniciantes, com lâmpadas</h1>
+    <p class="lead">Entenda o que é um bit e como o computador conta só com 0 e 1: acenda lâmpadas que valem 8, 4, 2 e 1 e forme qualquer número de 0 a 15. Aula grátis com exercícios interativos.</p>
+    <p><a class="cta" href="../../#/missao/acenda-o-numero">Praticar esta aula jogando: “Acenda o número”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Uma lâmpada que só fica <strong>acesa ou apagada</strong> guarda a menor informação possível: um <strong>bit</strong>. Apagada vale 0, acesa vale 1.</p>
+      <p>O truque é dar um <strong>peso</strong> a cada lâmpada: da direita para a esquerda, 1, 2, 4, 8. Cada peso é o dobro do anterior. Para ler o número, some os pesos das lâmpadas acesas.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Bit</dt><dd><p>A menor informação que existe: 0 ou 1, apagado ou aceso.</p><p class="ex"><span>No dia a dia:</span> Um interruptor de luz: ligado ou desligado.</p><p class="ex"><span>Na Sílex-8:</span> Cada lâmpada do painel é um bit.</p></dd></div>
+        <div class="termo"><dt>Peso (valor posicional)</dt><dd><p>Quanto um bit vale por causa da posição em que está. Em binário, os pesos dobram: 1, 2, 4, 8, 16…</p><p class="ex"><span>No dia a dia:</span> No número 352, o 3 vale 300 por estar na casa das centenas.</p><p class="ex"><span>Na Sílex-8:</span> A lâmpada da esquerda vale 8; a da direita vale 1.</p></dd></div>
+        <div class="termo"><dt>Binário</dt><dd><p>Jeito de escrever números usando só 0 e 1. É o mesmo número de sempre, escrito de outro jeito.</p><p class="ex"><span>No dia a dia:</span> 5 em binário se escreve 101.</p><p class="ex"><span>Na Sílex-8:</span> O painel acende 0101 para mostrar 5.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Como acender o número <strong>6</strong>?</p>
+      <ol>
+        <li>Comece pela lâmpada mais pesada que cabe: 8 é demais (8 &gt; 6), então ela fica apagada.</li>
+        <li>4 cabe. Acenda. Faltam 6 − 4 = 2.</li>
+        <li>2 cabe exatamente. Acenda. Faltam 0.</li>
+        <li>A lâmpada do 1 fica apagada. O painel mostra <strong>0110</strong>: 4 + 2 = 6.</li>
+      </ol>
+      <p class="conclusao">Todo número de 0 a 15 tem um jeito único de acender as quatro lâmpadas.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Um bit é 0 ou 1. Em binário, cada posição vale o dobro da anterior (1, 2, 4, 8…). Para ler, some os pesos dos 1. Para escrever, comece pelo maior peso que cabe. n bits guardam 2ⁿ valores.</p>
+      <ul>
+        <li>Para ler um número binário, some os pesos das lâmpadas acesas (8, 4, 2, 1).</li>
+        <li>Comece pela lâmpada mais pesada que cabe e vá descontando: assim se escreve qualquer número em binário.</li>
+        <li>Com n bits cabem 2ⁿ valores: de 0 até 2ⁿ − 1. Quatro bits: 16 valores, de 0 a 15.</li>
+        <li>Mais lâmpadas, mesmos passos: a mais pesada que cabe, depois a próxima.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de mexer na bancada você faz uma previsão e diz o quanto tem certeza. Depois acende lâmpadas, encaixa portas ou soma coluna por coluna, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/missao/acenda-o-numero">Jogar “Acenda o número”</a> <a class="cta fantasma" href="../../">Abrir a oficina do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Binary numbers: free beginner lesson, with lamps</summary>
+      <div>
+        <p>Understand what a bit is and how a computer counts with only 0 and 1: light lamps worth 8, 4, 2 and 1 and make any number from 0 to 15. Free lesson with interactive exercises.</p>
+        <p>A lamp that can only be <strong>on or off</strong> holds the smallest possible piece of information: a <strong>bit</strong>. Off is 0, on is 1.</p>
+        <p>The trick is to give each lamp a <strong>weight</strong>: from right to left, 1, 2, 4, 8. Each weight is double the previous one. To read the number, add up the weights of the lit lamps.</p>
+        <p class="regra">A bit is 0 or 1. In binary, each position is worth double the previous one (1, 2, 4, 8…). To read, add the weights of the 1s. To write, start with the largest weight that fits. n bits hold 2ⁿ values.</p>
+        <p><a href="../../?lang=en#/missao/acenda-o-numero">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Bison.sys</h2>
+      <ol>
+        <li aria-current="page"><span>Mundo 01 · Números binários</span></li>
+        <li><a href="../binario-decimal-hexadecimal/">Mundo 01 · Converter binário, decimal e hexadecimal</a></li>
+        <li><a href="../tabela-ascii/">Mundo 01 · Tabela ASCII</a></li>
+        <li><a href="../portas-logicas-and-or/">Mundo 02 · Portas lógicas E (AND) e OU (OR)</a></li>
+        <li><a href="../porta-not-nand-xor/">Mundo 02 · Portas lógicas NOT, NAND e XOR</a></li>
+        <li><a href="../circuitos-logicos/">Mundo 02 · Circuitos lógicos combinacionais</a></li>
+        <li><a href="../soma-binaria/">Mundo 03 · Soma binária com vai-um</a></li>
+        <li><a href="../meio-somador-somador-completo/">Mundo 03 · Meio-somador e somador completo</a></li>
+        <li><a href="../overflow-complemento-de-dois/">Mundo 03 · Overflow e complemento de dois</a></li>
+        <li><a href="../latch-sr/">Mundo 04 · Latch SR</a></li>
+        <li><a href="../flip-flop-d-clock/">Mundo 04 · Flip-flop D e clock</a></li>
+        <li><a href="../registrador/">Mundo 04 · Registrador</a></li>
+      </ol>
+      <p><a href="../../ementa/">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Bison.sys faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A Sílex-8 é um modelo simplificado, feito para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

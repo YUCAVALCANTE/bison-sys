@@ -1,0 +1,462 @@
+{
+ "id": "o-contador-que-voltou-a-zero",
+ "mundo": "03",
+ "quem": "faisca",
+ "titulo": {
+  "pt": "O contador que voltou a zero",
+  "en": "The counter that went back to zero"
+ },
+ "seo": {
+  "slug": "overflow-complemento-de-dois",
+  "titulo": {
+   "pt": "Overflow e complemento de dois: aula grátis sobre números negativos em binário",
+   "en": "Overflow and two's complement: free lesson on negative numbers in binary"
+  },
+  "descricao": {
+   "pt": "Entenda por que 1111 + 1 vira 0000 num registrador de 4 bits, o que é estouro (overflow) e como o complemento de dois representa números negativos.",
+   "en": "Understand why 1111 + 1 becomes 0000 in a 4-bit register, what overflow is and how two's complement represents negative numbers."
+  }
+ },
+ "abertura": {
+  "pt": "A Faísca deixou a Sílex-8 contando visitantes na porta: 13, 14, 15… e, de repente, **0**. “Quebrou!”, ela grita. O Bison olha o painel e sorri: “Não quebrou. Ela fez exatamente o que quatro lâmpadas conseguem fazer.”",
+  "en": "Faísca left the Sílex-8 counting visitors at the door: 13, 14, 15… and suddenly **0**. “It broke!”, she shouts. Bison looks at the panel and smiles: “It didn't break. It did exactly what four lamps can do.”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Um registrador tem **largura fixa**: 4 bits guardam de 0 a 15. Se a soma passa disso, o vai-um da última coluna **não tem onde ficar**. Isso é o **estouro** (overflow): o que fica guardado é só o que cabe.",
+    "en": "A register has a **fixed width**: 4 bits hold 0 to 15. If a sum goes beyond that, the carry from the last column **has nowhere to go**. That's **overflow**: what gets stored is only what fits."
+   },
+   {
+    "pt": "E os números negativos? No **complemento de dois**, o bit da esquerda passa a valer **−8** (em 4 bits). Então 1111 = −8 + 4 + 2 + 1 = **−1**, e 1000 = **−8**. Os mesmos bits, outra leitura.",
+    "en": "And negative numbers? In **two's complement**, the leftmost bit is worth **−8** (in 4 bits). So 1111 = −8 + 4 + 2 + 1 = **−1**, and 1000 = **−8**. The same bits, read another way."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Largura (em bits)",
+     "en": "Width (in bits)"
+    },
+    "def": {
+     "pt": "Quantos bits um registrador tem. Define o que cabe nele.",
+     "en": "How many bits a register has. It sets what fits in it."
+    },
+    "dia": {
+     "pt": "Um hodômetro de 4 dígitos volta a 0000 depois de 9999.",
+     "en": "A 4-digit odometer goes back to 0000 after 9999."
+    },
+    "maquina": {
+     "pt": "O painel da Sílex-8 tem 4 bits.",
+     "en": "The Sílex-8 panel has 4 bits."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Estouro (overflow)",
+     "en": "Overflow"
+    },
+    "def": {
+     "pt": "Quando o resultado não cabe na largura: o que sobra se perde e o valor guardado fica errado.",
+     "en": "When the result doesn't fit in the width: the excess is lost and the stored value is wrong."
+    },
+    "dia": {
+     "pt": "O contador do visitante voltando a zero.",
+     "en": "The visitor counter going back to zero."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Complemento de dois",
+     "en": "Two's complement"
+    },
+    "def": {
+     "pt": "Jeito de guardar negativos: o bit da esquerda vale negativo (−8 em 4 bits). Vai de −8 a 7.",
+     "en": "A way of storing negatives: the leftmost bit has a negative weight (−8 in 4 bits). Ranges from −8 to 7."
+    },
+    "maquina": {
+     "pt": "1111 lido assim vale −1.",
+     "en": "1111 read this way is −1."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Ler **1110** de dois jeitos.",
+    "en": "Reading **1110** two ways."
+   },
+   "passos": [
+    {
+     "pt": "**Sem sinal:** 8 + 4 + 2 = 14.",
+     "en": "**Unsigned:** 8 + 4 + 2 = 14."
+    },
+    {
+     "pt": "**Complemento de dois:** o bit da esquerda vale −8: −8 + 4 + 2 = **−2**.",
+     "en": "**Two's complement:** the leftmost bit is worth −8: −8 + 4 + 2 = **−2**."
+    }
+   ],
+   "conclusao": {
+    "pt": "A máquina não sabe se o número é negativo: quem decide como ler é o programa.",
+    "en": "The machine doesn't know whether the number is negative: the program decides how to read it."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Em 4 bits sem sinal, qual é o maior número?",
+    "en": "In 4 unsigned bits, what's the largest number?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "15",
+      "en": "15"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "1111 = 15. Somar 1 estoura.",
+      "en": "1111 = 15. Adding 1 overflows."
+     }
+    },
+    {
+     "texto": {
+      "pt": "16",
+      "en": "16"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "16 precisaria de uma quinta lâmpada (10000).",
+      "en": "16 would need a fifth lamp (10000)."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não tem limite",
+      "en": "There's no limit"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Quatro lâmpadas têm só 16 combinações.",
+      "en": "Four lamps have only 16 combinations."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "Missão do manual: o registrador de 4 bits sem sinal tem **1111**. A instrução soma **0001**, mantendo 4 bits. Faça a conta e marque o vai-um de saída.",
+     "en": "Manual mission: the unsigned 4-bit register holds **1111**. The instruction adds **0001**, keeping 4 bits. Do the sum and mark the carry out."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "O que fica guardado nos 4 bits?",
+     "en": "What gets stored in the 4 bits?"
+    },
+    "opcoes": [
+     {
+      "pt": "10000",
+      "en": "10000"
+     },
+     {
+      "pt": "0000",
+      "en": "0000"
+     },
+     {
+      "pt": "1111 (não muda)",
+      "en": "1111 (unchanged)"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "15 + 1 = 16 = 10000, que tem 5 bits. O registrador guarda só os 4 da direita: 0000. O 1 sai como vai-um de saída.",
+     "en": "15 + 1 = 16 = 10000, which has 5 bits. The register keeps only the 4 on the right: 0000. The 1 leaves as the carry out."
+    }
+   },
+   "bancada": {
+    "tipo": "somador",
+    "a": 15,
+    "b": 1,
+    "n": 4,
+    "vaiUmSaida": true
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Coluna do 1: 1 + 1. E depois cada coluna recebe 1 + 0 + vai-um.",
+     "en": "1 column: 1 + 1. Then every column gets 1 + 0 + carry."
+    },
+    {
+     "pt": "O vai-um atravessa as quatro colunas e sobra na casa “saída”.",
+     "en": "The carry ripples through all four columns and is left over in the “out” cell."
+    },
+    {
+     "pt": "Exemplo resolvido: soma **0000**, vai-uns em todas as colunas e vai-um de saída **1**.",
+     "en": "Worked example: sum **0000**, carries into every column and carry out **1**."
+    }
+   ],
+   "concluir": {
+    "pt": "Critério do manual: guardado 0000, vai-um de saída 1. 15 + 1 = 16 não cabe em 4 bits sem sinal.",
+    "en": "Manual criterion: stored 0000, carry out 1. 15 + 1 = 16 doesn't fit in 4 unsigned bits."
+   },
+   "regra": {
+    "pt": "Estouro sem sinal: o vai-um de saída é 1. O valor guardado é o resultado menos 2ⁿ.",
+    "en": "Unsigned overflow: the carry out is 1. The stored value is the result minus 2ⁿ."
+   }
+  },
+  {
+   "quem": "quartzo",
+   "pergunta": [
+    {
+     "pt": "O painel mostra 0000 e a luz de vai-um acesa. A Faísca escreve no relatório: “15 + 1 = 0”. **O que o Quartzo corrige?**",
+     "en": "The panel shows 0000 and the carry light is on. Faísca writes in the report: “15 + 1 = 0”. **What does Quartzo correct?**"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "15 + 1 = 16, mas 16 não cabe em 4 bits: houve estouro e o registrador guardou 0000",
+       "en": "15 + 1 = 16, but 16 doesn't fit in 4 bits: there was overflow and the register stored 0000"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: diferenciar o valor guardado da matemática.",
+       "en": "Right: telling the stored value apart from the maths."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nada: 15 + 1 = 0 em binário",
+       "en": "Nothing: 15 + 1 = 0 in binary"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Em binário 15 + 1 continua sendo 16 (10000). O 0 é o que sobrou nos 4 bits.",
+       "en": "In binary 15 + 1 is still 16 (10000). The 0 is what was left in the 4 bits."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A máquina está com defeito",
+       "en": "The machine is faulty"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ela fez certinho o que 4 bits permitem.",
+       "en": "It did exactly what 4 bits allow."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "A matemática mudou ou foi o espaço que acabou?",
+     "en": "Did the maths change, or did the space run out?"
+    },
+    {
+     "pt": "Quantos bits 16 precisa?",
+     "en": "How many bits does 16 need?"
+    },
+    {
+     "pt": "Exemplo resolvido: 16 = 10000 (5 bits). Com 4 bits, guarda 0000 e avisa pelo vai-um de saída.",
+     "en": "Worked example: 16 = 10000 (5 bits). With 4 bits, it stores 0000 and signals through the carry out."
+    }
+   ],
+   "regra": {
+    "pt": "Valor guardado não é o mesmo que o resultado matemático quando há estouro.",
+    "en": "The stored value isn't the mathematical result when there's overflow."
+   }
+  },
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "Para não estourar tão cedo, a Sílex-8 vai ter registradores de **8 bits**. Qual é o maior número sem sinal que cabe neles?",
+     "en": "To avoid overflowing so soon, the Sílex-8 will have **8-bit** registers. What's the largest unsigned number that fits?"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 255,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 256,
+      "fb": {
+       "pt": "256 é quantos valores cabem (0 a 255). O maior é um a menos.",
+       "en": "256 is how many values fit (0 to 255). The largest is one less."
+      }
+     },
+     {
+      "valor": 128,
+      "fb": {
+       "pt": "128 é o peso da lâmpada da esquerda. Some todas acesas.",
+       "en": "128 is the weight of the leftmost lamp. Add them all up lit."
+      }
+     },
+     {
+      "valor": 16,
+      "fb": {
+       "pt": "Isso seria com 4 bits. Com 8: 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1.",
+       "en": "That's with 4 bits. With 8: 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O maior número é com todas as lâmpadas acesas.",
+     "en": "The largest number is with every lamp on."
+    },
+    {
+     "pt": "8 bits → 2⁸ = 256 valores, começando no 0.",
+     "en": "8 bits → 2⁸ = 256 values, starting from 0."
+    },
+    {
+     "pt": "Exemplo resolvido: 1111 1111 = **255**.",
+     "en": "Worked example: 1111 1111 = **255**."
+    }
+   ],
+   "regra": {
+    "pt": "n bits sem sinal: de 0 a 2ⁿ − 1. 8 bits: 0 a 255.",
+    "en": "n unsigned bits: 0 to 2ⁿ − 1. 8 bits: 0 to 255."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "quartzo",
+  "pergunta": [
+   {
+    "pt": "Agora com sinal: em **complemento de dois**, some **0111 + 0001** (7 + 1) em 4 bits.",
+    "en": "Now signed: in **two's complement**, add **0111 + 0001** (7 + 1) in 4 bits."
+   }
+  ],
+  "bancada": {
+   "tipo": "somador",
+   "a": 7,
+   "b": 1,
+   "n": 4,
+   "modo": "com-sinal",
+   "vaiUmSaida": true
+  },
+  "esperarMeta": true,
+  "resposta": {
+   "tipo": "escolha",
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "−8: houve estouro com sinal, porque 8 não cabe entre −8 e 7",
+      "en": "−8: there was signed overflow, because 8 doesn't fit between −8 and 7"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Sem vai-um de saída, mas dois positivos deram um negativo: é o sinal de estouro com sinal.",
+      "en": "Right. No carry out, but two positives gave a negative: that's the sign of signed overflow."
+     }
+    },
+    {
+     "texto": {
+      "pt": "8, sem problema",
+      "en": "8, no problem"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Em complemento de dois, 1000 vale −8. O maior positivo em 4 bits é 7.",
+      "en": "In two's complement, 1000 is −8. The largest positive in 4 bits is 7."
+     }
+    },
+    {
+     "texto": {
+      "pt": "0, como no exemplo do 1111",
+      "en": "0, like the 1111 example"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Aqui não há vai-um de saída. O resultado guardado é 1000.",
+      "en": "There's no carry out here. The stored result is 1000."
+     }
+    }
+   ],
+   "pergunta": {
+    "pt": "Lido em complemento de dois, quanto deu e o que aconteceu?",
+    "en": "Read as two's complement, what did it give and what happened?"
+   }
+  },
+  "pistas": [
+   {
+    "pt": "Faça a conta normalmente: os bits são somados do mesmo jeito.",
+    "en": "Do the sum as usual: the bits are added the same way."
+   },
+   {
+    "pt": "O resultado é 1000. Em complemento de dois, o bit da esquerda vale −8.",
+    "en": "The result is 1000. In two's complement, the leftmost bit is worth −8."
+   },
+   {
+    "pt": "Exemplo resolvido: 0111 + 0001 = 1000 = −8. Positivo + positivo deu negativo → estouro com sinal.",
+    "en": "Worked example: 0111 + 0001 = 1000 = −8. Positive + positive gave negative → signed overflow."
+   }
+  ],
+  "regra": {
+   "pt": "Com sinal, o estouro aparece quando dois números de mesmo sinal dão um resultado de sinal trocado.",
+   "en": "With signed numbers, overflow shows up when two numbers of the same sign give a result of the opposite sign."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "faisca",
+   "pergunta": {
+    "pt": "Em 4 bits com complemento de dois, quanto vale **1111**?",
+    "en": "In 4-bit two's complement, what is **1111** worth?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "−1",
+       "en": "−1"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "−8 + 4 + 2 + 1 = −1.",
+       "en": "−8 + 4 + 2 + 1 = −1."
+      }
+     },
+     {
+      "texto": {
+       "pt": "15",
+       "en": "15"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "15 é a leitura sem sinal.",
+       "en": "15 is the unsigned reading."
+      }
+     },
+     {
+      "texto": {
+       "pt": "−15",
+       "en": "−15"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Só o bit da esquerda é negativo: −8 + 7.",
+       "en": "Only the leftmost bit is negative: −8 + 7."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Registrador tem largura fixa. Sem sinal, n bits vão de 0 a 2ⁿ − 1; passou disso, o vai-um de saída acende (estouro) e o valor guardado perde o que não coube. Complemento de dois: o bit da esquerda vale negativo (−8 em 4 bits); dois de mesmo sinal dando sinal trocado = estouro com sinal.",
+  "en": "A register has a fixed width. Unsigned, n bits go from 0 to 2ⁿ − 1; beyond that, the carry out lights (overflow) and the stored value loses what didn't fit. Two's complement: the leftmost bit has a negative weight (−8 in 4 bits); two of the same sign giving the opposite sign = signed overflow."
+ }
+}

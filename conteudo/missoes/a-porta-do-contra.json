@@ -1,0 +1,464 @@
+{
+ "id": "a-porta-do-contra",
+ "mundo": "02",
+ "quem": "faisca",
+ "titulo": {
+  "pt": "A porta do contra",
+  "en": "The contrary gate"
+ },
+ "seo": {
+  "slug": "porta-not-nand-xor",
+  "titulo": {
+   "pt": "Portas lógicas NOT, NAND e XOR: aula grátis com exemplos",
+   "en": "NOT, NAND and XOR logic gates: free lesson with examples"
+  },
+  "descricao": {
+   "pt": "Aprenda a porta NÃO (NOT), que inverte o bit, a NÃO-E (NAND), que sozinha constrói qualquer circuito, e o OU exclusivo (XOR) do interruptor de escada, montando circuitos interativos.",
+   "en": "Learn the NOT gate, which flips the bit, NAND, which on its own can build any circuit, and the exclusive OR (XOR) of the two-way stair switch, by building interactive circuits."
+  }
+ },
+ "abertura": {
+  "pt": "A Faísca encontrou uma porta estranha na caixa: ligada, ela apaga; desligada, ela acende. “Essa porta está com defeito!”, diz. O Bison ri: “Não. Ela é do contra de propósito, e é das mais úteis.”",
+  "en": "Faísca found a strange gate in the box: switched on, it goes off; switched off, it lights up. “This gate is broken!”, she says. Bison laughs: “No. It's contrary on purpose, and it's one of the most useful.”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "A porta **NÃO** (**NOT**) tem uma entrada só e **inverte**: entra 1, sai 0; entra 0, sai 1. Juntando um E com um NÃO depois, nasce a **NÃO-E** (**NAND**): é o E de cabeça para baixo.",
+    "en": "The **NOT** gate has a single input and **flips** it: 1 in, 0 out; 0 in, 1 out. Put a NOT after an AND and you get **NAND**: AND upside down."
+   },
+   {
+    "pt": "E há o **OU exclusivo** (**XOR**): dá 1 quando as entradas são **diferentes**. É o interruptor de escada: dá para acender e apagar a luz de baixo ou de cima, e qualquer um dos dois muda o estado.",
+    "en": "And there's **exclusive OR** (**XOR**): it gives 1 when the inputs are **different**. It's the two-way stair switch: you can turn the light on and off from downstairs or upstairs, and either one changes it."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "NÃO (NOT)",
+     "en": "NOT"
+    },
+    "def": {
+     "pt": "Inverte o bit: 1 vira 0, 0 vira 1.",
+     "en": "Flips the bit: 1 becomes 0, 0 becomes 1."
+    },
+    "dia": {
+     "pt": "Luz de “porta destrancada”: acende quando a tranca NÃO está fechada.",
+     "en": "An “unlocked” light: on when the lock is NOT closed."
+    },
+    "maquina": {
+     "pt": "Desenhada como triângulo com uma bolinha.",
+     "en": "Drawn as a triangle with a small circle."
+    }
+   },
+   {
+    "termo": {
+     "pt": "NÃO-E (NAND)",
+     "en": "NAND"
+    },
+    "def": {
+     "pt": "O contrário do E: dá 0 só quando todas as entradas são 1.",
+     "en": "The opposite of AND: gives 0 only when all inputs are 1."
+    },
+    "maquina": {
+     "pt": "Com portas NAND dá para montar todas as outras; muitos chips são feitos só delas.",
+     "en": "With NAND gates you can build all the others; many chips are made of nothing else."
+    }
+   },
+   {
+    "termo": {
+     "pt": "OU exclusivo (XOR)",
+     "en": "Exclusive OR (XOR)"
+    },
+    "def": {
+     "pt": "Dá 1 quando as entradas são diferentes; 0 quando são iguais.",
+     "en": "Gives 1 when the inputs are different; 0 when they're the same."
+    },
+    "dia": {
+     "pt": "O interruptor de escada.",
+     "en": "The two-way stair switch."
+    },
+    "maquina": {
+     "pt": "Vai ser a peça principal do somador, no Mundo 03.",
+     "en": "It will be the main part of the adder, in World 03."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "A porta **XOR** com as quatro combinações.",
+    "en": "The **XOR** gate with all four combinations."
+   },
+   "passos": [
+    {
+     "pt": "0 e 0 são iguais → 0.",
+     "en": "0 and 0 are the same → 0."
+    },
+    {
+     "pt": "0 e 1 são diferentes → 1.",
+     "en": "0 and 1 are different → 1."
+    },
+    {
+     "pt": "1 e 0 são diferentes → 1.",
+     "en": "1 and 0 are different → 1."
+    },
+    {
+     "pt": "1 e 1 são iguais → **0**. É aqui que XOR difere de OU.",
+     "en": "1 and 1 are the same → **0**. This is where XOR differs from OR."
+    }
+   ],
+   "bancada": {
+    "tipo": "porta",
+    "porta": "XOR",
+    "metafora": "porta"
+   },
+   "conclusao": {
+    "pt": "Experimente os interruptores acima: a lâmpada acende quando A e B discordam.",
+    "en": "Try the switches above: the lamp lights when A and B disagree."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Porta NÃO com entrada 1. A saída é…",
+    "en": "NOT gate with input 1. The output is…"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "0",
+      "en": "0"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "NÃO inverte: 1 vira 0.",
+      "en": "NOT flips: 1 becomes 0."
+     }
+    },
+    {
+     "texto": {
+      "pt": "1",
+      "en": "1"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso seria um fio comum. A porta NÃO inverte.",
+      "en": "That would be a plain wire. NOT flips it."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "Teste a porta “do contra” da Faísca nas duas posições do interruptor.",
+     "en": "Test Faísca's “contrary” gate in both switch positions."
+    }
+   ],
+   "bancada": {
+    "tipo": "porta",
+    "porta": "NOT",
+    "metafora": "porta",
+    "meta": "tabela",
+    "titulo": {
+     "pt": "Porta NÃO",
+     "en": "NOT gate"
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Ligue e desligue o interruptor A.",
+     "en": "Turn switch A on and off."
+    },
+    {
+     "pt": "São só duas linhas: 0 e 1.",
+     "en": "There are only two rows: 0 and 1."
+    },
+    {
+     "pt": "Exemplo resolvido: entra 0 → sai 1; entra 1 → sai 0.",
+     "en": "Worked example: 0 in → 1 out; 1 in → 0 out."
+    }
+   ],
+   "regra": {
+    "pt": "NÃO (NOT) inverte o bit.",
+    "en": "NOT flips the bit."
+   }
+  },
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "A escada da oficina tem um interruptor embaixo (A) e um em cima (B). A luz deve acender quando **um** estiver ligado e apagar quando **os dois** estiverem na mesma posição. Escolha a porta e teste.",
+     "en": "The workshop stairs have a switch downstairs (A) and one upstairs (B). The light should come on when **one** is on and go off when **both** are in the same position. Choose the gate and test."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "A porta OU serve para a luz da escada?",
+     "en": "Does the OR gate work for the stair light?"
+    },
+    "opcoes": [
+     {
+      "pt": "Sim, OU basta",
+      "en": "Yes, OR is enough"
+     },
+     {
+      "pt": "Não, falha numa linha",
+      "en": "No, it fails in one row"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Com OU, os dois ligados (1 e 1) deixariam a luz acesa. Na escada, mexer no segundo interruptor deve apagar.",
+     "en": "With OR, both on (1 and 1) would leave the light on. On the stairs, flipping the second switch should turn it off."
+    }
+   },
+   "bancada": {
+    "tipo": "circuito",
+    "entradas": [
+     "A",
+     "B"
+    ],
+    "nomes": {
+     "A": {
+      "pt": "Embaixo",
+      "en": "Down"
+     },
+     "B": {
+      "pt": "Em cima",
+      "en": "Up"
+     }
+    },
+    "slots": [
+     {
+      "id": "p1",
+      "de": [
+       "A",
+       "B"
+      ],
+      "opcoes": [
+       "AND",
+       "OR",
+       "XOR",
+       "NAND"
+      ]
+     }
+    ],
+    "saida": "p1",
+    "alvo": [
+     0,
+     1,
+     1,
+     0
+    ],
+    "solucao": {
+     "p1": "XOR"
+    },
+    "rotuloSaida": {
+     "pt": "Luz da escada",
+     "en": "Stair light"
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Olhe a coluna “Deveria”: em que linhas a luz acende?",
+     "en": "Look at the “Expected” column: in which rows does the light come on?"
+    },
+    {
+     "pt": "Acende quando A e B são diferentes. Qual porta faz isso?",
+     "en": "It lights when A and B differ. Which gate does that?"
+    },
+    {
+     "pt": "Exemplo resolvido: o alvo é 0, 1, 1, 0 → porta XOR.",
+     "en": "Worked example: the target is 0, 1, 1, 0 → XOR gate."
+    }
+   ],
+   "regra": {
+    "pt": "XOR dá 1 quando as entradas são diferentes. É o interruptor de escada.",
+    "en": "XOR gives 1 when the inputs differ. It's the stair switch."
+   }
+  },
+  {
+   "quem": "quartzo",
+   "pergunta": [
+    {
+     "pt": "O Quartzo desafia: monte uma **NÃO-E** usando duas peças, uma porta de duas entradas e, depois dela, uma de uma entrada.",
+     "en": "Quartzo challenges you: build a **NAND** from two parts, a two-input gate followed by a one-input gate."
+    }
+   ],
+   "bancada": {
+    "tipo": "circuito",
+    "entradas": [
+     "A",
+     "B"
+    ],
+    "slots": [
+     {
+      "id": "p1",
+      "de": [
+       "A",
+       "B"
+      ],
+      "opcoes": [
+       "AND",
+       "OR",
+       "XOR"
+      ]
+     },
+     {
+      "id": "p2",
+      "de": [
+       "p1"
+      ],
+      "opcoes": [
+       "NOT"
+      ]
+     }
+    ],
+    "saida": "p2",
+    "alvo": [
+     1,
+     1,
+     1,
+     0
+    ],
+    "solucao": {
+     "p1": "AND",
+     "p2": "NOT"
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "NÃO-E é “não E”. Qual porta vem primeiro?",
+     "en": "NAND is “not AND”. Which gate comes first?"
+    },
+    {
+     "pt": "Primeiro E; depois inverta a saída.",
+     "en": "First AND; then flip the output."
+    },
+    {
+     "pt": "Exemplo resolvido: porta 1 = E, porta 2 = NÃO. O alvo 1, 1, 1, 0 é o E (0, 0, 0, 1) invertido.",
+     "en": "Worked example: gate 1 = AND, gate 2 = NOT. The target 1, 1, 1, 0 is AND (0, 0, 0, 1) flipped."
+    }
+   ],
+   "regra": {
+    "pt": "NÃO-E (NAND) = E seguido de NÃO. Só dá 0 quando todas as entradas são 1.",
+    "en": "NAND = AND followed by NOT. It gives 0 only when every input is 1."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "bison",
+  "pergunta": [
+   {
+    "pt": "O Bison achou uma tabela solta no manual. **Que porta faz esta tabela?** Escolha e teste.",
+    "en": "Bison found a loose table in the manual. **Which gate makes this table?** Choose and test."
+   }
+  ],
+  "bancada": {
+   "tipo": "circuito",
+   "entradas": [
+    "A",
+    "B"
+   ],
+   "slots": [
+    {
+     "id": "p1",
+     "de": [
+      "A",
+      "B"
+     ],
+     "opcoes": [
+      "AND",
+      "OR",
+      "NAND",
+      "NOR",
+      "XOR"
+     ]
+    }
+   ],
+   "saida": "p1",
+   "alvo": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "solucao": {
+    "p1": "NOR"
+   }
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "Em que única linha a saída é 1?",
+    "en": "In which single row is the output 1?"
+   },
+   {
+    "pt": "Só quando as duas entradas são 0. É o contrário de qual porta?",
+    "en": "Only when both inputs are 0. It's the opposite of which gate?"
+   },
+   {
+    "pt": "Exemplo resolvido: OU dá 0, 1, 1, 1; invertido dá 1, 0, 0, 0 → NÃO-OU (NOR).",
+    "en": "Worked example: OR gives 0, 1, 1, 1; flipped it gives 1, 0, 0, 0 → NOR."
+   }
+  ],
+  "regra": {
+   "pt": "Para descobrir a porta, compare a coluna de saída com as tabelas que você conhece, e com elas invertidas.",
+   "en": "To identify a gate, compare the output column with the tables you know, and with them flipped."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "faisca",
+   "pergunta": {
+    "pt": "XOR com A = 1 e B = 1 dá…",
+    "en": "XOR with A = 1 and B = 1 gives…"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "0",
+       "en": "0"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Entradas iguais → 0.",
+       "en": "Same inputs → 0."
+      }
+     },
+     {
+      "texto": {
+       "pt": "1",
+       "en": "1"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Isso seria OU. No XOR, iguais dão 0.",
+       "en": "That would be OR. In XOR, equal inputs give 0."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "NÃO inverte. NÃO-E (NAND) é E seguido de NÃO. XOR dá 1 quando as entradas são diferentes (interruptor de escada). Para identificar uma porta, compare a saída com as tabelas conhecidas e com elas invertidas.",
+  "en": "NOT flips. NAND is AND followed by NOT. XOR gives 1 when the inputs differ (stair switch). To identify a gate, compare its output with known tables and with them flipped."
+ }
+}

@@ -1,0 +1,476 @@
+{
+ "id": "a-luz-que-lembra",
+ "mundo": "04",
+ "quem": "bison",
+ "titulo": {
+  "pt": "A luz que lembra",
+  "en": "The light that remembers"
+ },
+ "seo": {
+  "slug": "latch-sr",
+  "titulo": {
+   "pt": "Latch SR: como um circuito guarda um bit (aula grátis)",
+   "en": "SR latch: how a circuit stores a bit (free lesson)"
+  },
+  "descricao": {
+   "pt": "Descubra como a realimentação faz um circuito lembrar: ligue e desligue um latch SR feito de duas portas NOR, veja a luz continuar acesa e entenda a combinação proibida.",
+   "en": "Discover how feedback makes a circuit remember: set and reset an SR latch made of two NOR gates, watch the light stay on and understand the forbidden combination."
+  }
+ },
+ "abertura": {
+  "pt": "A Sílex-8 soma, mas esquece tudo no instante seguinte: soltou o interruptor, a lâmpada apaga. O Bison pega dois fios e liga a saída de uma porta de volta na entrada da outra. “Agora ela vai lembrar.”",
+  "en": "The Sílex-8 can add, but it forgets everything a moment later: let go of the switch and the lamp goes off. Bison takes two wires and connects one gate's output back into the other's input. “Now it will remember.”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Até aqui, a saída dependia só das entradas de agora. Se a saída de um circuito **volta** para a entrada dele (**realimentação**), ele passa a depender do que aconteceu **antes**: ele **lembra**.",
+    "en": "Until now, the output depended only on the current inputs. If a circuit's output **loops back** into its input (**feedback**), it starts to depend on what happened **before**: it **remembers**."
+   },
+   {
+    "pt": "O **latch SR** tem duas entradas: **S** (set, liga) e **R** (reset, desliga). Um toque em S acende Q, e Q **continua aceso** depois que S volta a 0. Um toque em R apaga. Com os dois em 0, ele só mantém o que já estava.",
+    "en": "The **SR latch** has two inputs: **S** (set) and **R** (reset). A touch on S lights Q, and Q **stays on** after S goes back to 0. A touch on R turns it off. With both at 0, it just keeps what it had."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Realimentação",
+     "en": "Feedback"
+    },
+    "def": {
+     "pt": "A saída de um circuito ligada de volta numa entrada dele.",
+     "en": "A circuit's output connected back to one of its inputs."
+    },
+    "dia": {
+     "pt": "O botão do elevador continua aceso depois que você solta.",
+     "en": "The lift button stays lit after you let go."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Latch SR",
+     "en": "SR latch"
+    },
+    "def": {
+     "pt": "Circuito de memória de 1 bit: S liga, R desliga, os dois em 0 mantêm.",
+     "en": "A 1-bit memory circuit: S sets, R resets, both at 0 hold."
+    },
+    "maquina": {
+     "pt": "Feito de duas portas NÃO-OU cruzadas.",
+     "en": "Made of two cross-coupled NOR gates."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Q",
+     "en": "Q"
+    },
+    "def": {
+     "pt": "A saída do circuito de memória: o bit guardado. Q̄ (Q barra) é o contrário de Q.",
+     "en": "The memory circuit's output: the stored bit. Q̄ (Q bar) is the opposite of Q."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Uma sequência no latch, começando com Q = 0.",
+    "en": "A sequence on the latch, starting with Q = 0."
+   },
+   "passos": [
+    {
+     "pt": "S = 1 → Q vira 1.",
+     "en": "S = 1 → Q becomes 1."
+    },
+    {
+     "pt": "S volta a 0 → Q **continua 1** (lembrou).",
+     "en": "S back to 0 → Q **stays 1** (it remembered)."
+    },
+    {
+     "pt": "R = 1 → Q vira 0.",
+     "en": "R = 1 → Q becomes 0."
+    },
+    {
+     "pt": "R volta a 0 → Q continua 0.",
+     "en": "R back to 0 → Q stays 0."
+    }
+   ],
+   "conclusao": {
+    "pt": "S = 0 e R = 0 podem dar Q = 0 ou Q = 1: depende do que veio antes. É isso que é memória.",
+    "en": "S = 0 and R = 0 can give Q = 0 or Q = 1: it depends on what came before. That's what memory is."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Com S = 0 e R = 0, Q fica…",
+    "en": "With S = 0 and R = 0, Q stays…"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "como estava antes",
+      "en": "as it was before"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Os dois em 0 = manter.",
+      "en": "Both at 0 = hold."
+     }
+    },
+    {
+     "texto": {
+      "pt": "sempre 0",
+      "en": "always 0"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Se antes S tinha ligado Q, ele continua 1.",
+      "en": "If S had set Q before, it stays 1."
+     }
+    },
+    {
+     "texto": {
+      "pt": "sempre 1",
+      "en": "always 1"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Se antes R tinha apagado Q, ele continua 0.",
+      "en": "If R had reset Q before, it stays 0."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "Acenda a luz com **S** e depois solte S. Em seguida, apague com **R** e solte R.",
+     "en": "Light the lamp with **S** and then release S. Then turn it off with **R** and release R."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Se você ligar S e depois desligar, a luz…",
+     "en": "If you switch S on and then off, the lamp…"
+    },
+    "opcoes": [
+     {
+      "pt": "apaga junto",
+      "en": "goes off too"
+     },
+     {
+      "pt": "continua acesa",
+      "en": "stays on"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Q volta pela realimentação e segura a porta: a luz fica acesa até alguém ligar R.",
+     "en": "Q loops back through the feedback and holds the gate: the lamp stays on until someone switches R on."
+    }
+   },
+   "bancada": {
+    "tipo": "memoria",
+    "tipo_mem": "sr",
+    "metas": [
+     {
+      "texto": {
+       "pt": "Q aceso, com S e R desligados",
+       "en": "Q on, with S and R off"
+      },
+      "q": 1,
+      "s": 0,
+      "r": 0
+     },
+     {
+      "texto": {
+       "pt": "Q apagado, com S e R desligados",
+       "en": "Q off, with S and R off"
+      },
+      "q": 0,
+      "s": 0,
+      "r": 0
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Ligue S, veja Q acender, e desligue S.",
+     "en": "Switch S on, watch Q light, and switch S off."
+    },
+    {
+     "pt": "Depois ligue R e desligue R.",
+     "en": "Then switch R on and off."
+    },
+    {
+     "pt": "Exemplo resolvido: S liga → solta (Q segue 1); R liga → solta (Q segue 0).",
+     "en": "Worked example: S on → off (Q stays 1); R on → off (Q stays 0)."
+    }
+   ],
+   "regra": {
+    "pt": "Latch SR: S liga, R desliga, os dois em 0 mantêm.",
+    "en": "SR latch: S sets, R resets, both at 0 hold."
+   }
+  },
+  {
+   "quem": "quartzo",
+   "pergunta": [
+    {
+     "pt": "O Quartzo pergunta: com S e R desligados, por que Q continuou aceso? **O que segura a luz?**",
+     "en": "Quartzo asks: with S and R off, why did Q stay on? **What holds the light?**"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "A saída Q volta para a entrada da outra porta e mantém o estado (realimentação)",
+       "en": "Output Q loops back into the other gate's input and keeps the state (feedback)"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: o circuito segura a si mesmo.",
+       "en": "Right: the circuit holds itself."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Uma pilha escondida que guarda a luz",
+       "en": "A hidden battery that stores the light"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Não há nada guardado além do próprio estado dos fios.",
+       "en": "Nothing is stored except the state of the wires themselves."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A lâmpada demora para apagar",
+       "en": "The lamp takes a while to go off"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ela não apaga nunca, até R ser ligado. Não é demora.",
+       "en": "It never goes off until R is switched on. It's not a delay."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Olhe o desenho: para onde vão os fios que saem de Q e de Q̄?",
+     "en": "Look at the drawing: where do the wires leaving Q and Q̄ go?"
+    },
+    {
+     "pt": "Eles voltam para as entradas das portas.",
+     "en": "They go back into the gates' inputs."
+    },
+    {
+     "pt": "Exemplo resolvido: Q = 1 entra na porta de baixo, que mantém Q̄ = 0, que entra na de cima e mantém Q = 1. Um laço.",
+     "en": "Worked example: Q = 1 goes into the bottom gate, which keeps Q̄ = 0, which goes into the top gate and keeps Q = 1. A loop."
+    }
+   ],
+   "regra": {
+    "pt": "Memória em circuito = realimentação: a saída sustenta a si mesma.",
+    "en": "Memory in a circuit = feedback: the output sustains itself."
+   }
+  },
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "A Faísca quer saber o que acontece se apertar **S e R juntos**. Experimente.",
+     "en": "Faísca wants to know what happens if you press **S and R together**. Try it."
+    }
+   ],
+   "bancada": {
+    "tipo": "memoria",
+    "tipo_mem": "sr",
+    "metas": [
+     {
+      "texto": {
+       "pt": "Ligar S e R ao mesmo tempo",
+       "en": "Switch S and R on at the same time"
+      },
+      "s": 1,
+      "r": 1
+     }
+    ]
+   },
+   "esperarMeta": true,
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "É a combinação proibida: Q e Q̄ ficam iguais e, ao soltar os dois, não dá para prever o resultado",
+       "en": "It's the forbidden combination: Q and Q̄ become equal and, when both are released, the result is unpredictable"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Por isso os projetos evitam S = R = 1; o flip-flop D, a seguir, resolve o problema.",
+       "en": "Right. That's why designs avoid S = R = 1; the D flip-flop, next, solves the problem."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A luz acende mais forte",
+       "en": "The lamp lights brighter"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Uma lâmpada é 0 ou 1. Olhe Q e Q̄.",
+       "en": "A lamp is 0 or 1. Look at Q and Q̄."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nada de especial",
+       "en": "Nothing special"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Repare no aviso embaixo do desenho.",
+       "en": "Notice the warning under the drawing."
+      }
+     }
+    ],
+    "pergunta": {
+     "pt": "O que aconteceu?",
+     "en": "What happened?"
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Ligue os dois interruptores.",
+     "en": "Switch both on."
+    },
+    {
+     "pt": "Leia o aviso que aparece embaixo do desenho.",
+     "en": "Read the warning that appears under the drawing."
+    },
+    {
+     "pt": "Exemplo resolvido: com S = R = 1, as duas saídas vão a 0 e Q deixa de ser o contrário de Q̄. Soltando os dois juntos, quem vence é imprevisível.",
+     "en": "Worked example: with S = R = 1, both outputs go to 0 and Q is no longer the opposite of Q̄. Releasing both together, which one wins is unpredictable."
+    }
+   ],
+   "regra": {
+    "pt": "No latch SR, S = R = 1 é proibido.",
+    "en": "In the SR latch, S = R = 1 is forbidden."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "bison",
+  "pergunta": [
+   {
+    "pt": "O botão do elevador acende quando você aperta e só apaga quando o elevador chega. Pensando num latch SR, **o que faz o papel de R?**",
+    "en": "The lift button lights when you press it and only goes off when the lift arrives. Thinking of an SR latch, **what plays the role of R?**"
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O sensor de “elevador chegou ao andar”",
+      "en": "The “lift has arrived at the floor” sensor"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: o botão é S, a chegada é R, a luz do botão é Q.",
+      "en": "Right: the button is S, the arrival is R, the button light is Q."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O próprio botão",
+      "en": "The button itself"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O botão acende (liga): esse é o S.",
+      "en": "The button lights it (sets): that's S."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A lâmpada do botão",
+      "en": "The button's lamp"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A lâmpada mostra o bit guardado: é o Q.",
+      "en": "The lamp shows the stored bit: it's Q."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "O que acende a luz? O que apaga?",
+    "en": "What turns the light on? What turns it off?"
+   },
+   {
+    "pt": "S liga, R desliga.",
+    "en": "S sets, R resets."
+   },
+   {
+    "pt": "Exemplo resolvido: botão = S, chegada = R, luz = Q. Entre os dois, a luz lembra o pedido.",
+    "en": "Worked example: button = S, arrival = R, light = Q. In between, the light remembers the request."
+   }
+  ],
+  "regra": {
+   "pt": "Todo “fica aceso até…” do dia a dia é um latch: algo liga, outra coisa desliga.",
+   "en": "Every everyday “stays on until…” is a latch: one thing sets it, another resets it."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "quartzo",
+   "pergunta": {
+    "pt": "O que diferencia um circuito de memória de um combinacional?",
+    "en": "What sets a memory circuit apart from a combinational one?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Na memória, a saída depende também do que aconteceu antes",
+       "en": "In memory, the output also depends on what happened before"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso, graças à realimentação.",
+       "en": "Right, thanks to feedback."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A memória usa portas diferentes",
+       "en": "Memory uses different gates"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O latch é feito de portas NÃO-OU comuns; o segredo é a ligação de volta.",
+       "en": "The latch is made of ordinary NOR gates; the secret is the loop-back wiring."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Realimentação faz o circuito lembrar: a saída depende também do passado. Latch SR: S liga, R desliga, os dois em 0 mantêm; S = R = 1 é proibido.",
+  "en": "Feedback makes a circuit remember: the output depends on the past too. SR latch: S sets, R resets, both at 0 hold; S = R = 1 is forbidden."
+ }
+}
