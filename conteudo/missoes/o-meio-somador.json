@@ -1,0 +1,622 @@
+{
+ "id": "o-meio-somador",
+ "mundo": "03",
+ "quem": "quartzo",
+ "titulo": {
+  "pt": "O meio-somador",
+  "en": "The half adder"
+ },
+ "seo": {
+  "slug": "meio-somador-somador-completo",
+  "titulo": {
+   "pt": "Meio-somador e somador completo: como o computador soma com portas lógicas",
+   "en": "Half adder and full adder: how a computer adds with logic gates"
+  },
+  "descricao": {
+   "pt": "Monte um meio-somador com as portas XOR e E, entenda o somador completo com três entradas e veja como somadores em cadeia fazem a conta de vários bits.",
+   "en": "Build a half adder with XOR and AND gates, understand the full adder with three inputs and see how chained adders do multi-bit sums."
+  }
+ },
+ "abertura": {
+  "pt": "Fazer a conta no papel você já sabe. Mas a Sílex-8 não tem lápis: só portas. O Quartzo coloca a tabela de somar dois bits ao lado da caixa de portas e pergunta: “Alguma dessas colunas não te parece familiar?”",
+  "en": "You already know how to do the sum on paper. But the Sílex-8 has no pencil: only gates. Quartzo puts the table for adding two bits next to the box of gates and asks: “Doesn't one of these columns look familiar?”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Somar dois bits dá duas saídas: a **soma** da coluna e o **vai-um**. Olhe a tabela: a coluna soma é 0, 1, 1, 0, e a coluna vai-um é 0, 0, 0, 1. Você já viu essas duas tabelas no Mundo 02.",
+    "en": "Adding two bits gives two outputs: the column's **sum** and the **carry**. Look at the table: the sum column is 0, 1, 1, 0, and the carry column is 0, 0, 0, 1. You've already seen both of those tables in World 02."
+   },
+   {
+    "pt": "Um circuito com essas duas portas é o **meio-somador**. Ele soma só dois bits. Para as colunas do meio, que também recebem o vai-um da vizinha, é preciso o **somador completo**, com três entradas.",
+    "en": "A circuit with those two gates is the **half adder**. It adds just two bits. For the middle columns, which also receive the carry from next door, you need the **full adder**, with three inputs."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Meio-somador",
+     "en": "Half adder"
+    },
+    "def": {
+     "pt": "Circuito que soma dois bits: soma = A XOR B; vai-um = A E B.",
+     "en": "A circuit that adds two bits: sum = A XOR B; carry = A AND B."
+    },
+    "maquina": {
+     "pt": "Fica na coluna da direita, onde não chega vai-um.",
+     "en": "It sits in the rightmost column, where no carry arrives."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Somador completo",
+     "en": "Full adder"
+    },
+    "def": {
+     "pt": "Circuito que soma três bits: A, B e o vai-um que chega. Dá a soma e o vai-um que sai.",
+     "en": "A circuit that adds three bits: A, B and the incoming carry. It gives the sum and the outgoing carry."
+    },
+    "maquina": {
+     "pt": "Quatro deles em fila formam o somador de 4 bits.",
+     "en": "Four of them in a row make the 4-bit adder."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "A tabela de somar 1 bit + 1 bit.",
+    "en": "The table for adding 1 bit + 1 bit."
+   },
+   "passos": [
+    {
+     "pt": "Coluna **soma**: 0, 1, 1, 0. É 1 quando A e B são diferentes: **XOR**.",
+     "en": "**Sum** column: 0, 1, 1, 0. It's 1 when A and B differ: **XOR**."
+    },
+    {
+     "pt": "Coluna **vai-um**: 0, 0, 0, 1. É 1 só quando os dois são 1: **E**.",
+     "en": "**Carry** column: 0, 0, 0, 1. It's 1 only when both are 1: **AND**."
+    }
+   ],
+   "bancada": {
+    "tipo": "tabela",
+    "legenda": {
+     "pt": "Somar dois bits: o resultado precisa de duas colunas",
+     "en": "Adding two bits: the result needs two columns"
+    },
+    "colunas": [
+     "A",
+     "B",
+     {
+      "pt": "vai-um",
+      "en": "carry"
+     },
+     {
+      "pt": "soma",
+      "en": "sum"
+     }
+    ],
+    "linhas": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      1,
+      1,
+      0
+     ]
+    ]
+   },
+   "conclusao": {
+    "pt": "Duas portas que você já conhece fazem a conta mais básica de um computador.",
+    "en": "Two gates you already know do a computer's most basic sum."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "No meio-somador, o vai-um vem de qual porta?",
+    "en": "In the half adder, the carry comes from which gate?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "E (AND)",
+      "en": "AND"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Só 1 + 1 gera vai-um.",
+      "en": "Only 1 + 1 makes a carry."
+     }
+    },
+    {
+     "texto": {
+      "pt": "XOR",
+      "en": "XOR"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "XOR dá a soma da coluna.",
+      "en": "XOR gives the column's sum."
+     }
+    },
+    {
+     "texto": {
+      "pt": "OU (OR)",
+      "en": "OR"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "OU daria vai-um também em 0 + 1, o que não acontece.",
+      "en": "OR would give a carry for 0 + 1 too, which doesn't happen."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "quartzo",
+   "pergunta": [
+    {
+     "pt": "Primeiro a saída **soma**. Escolha a porta que dá a coluna soma da tabela.",
+     "en": "First the **sum** output. Choose the gate that gives the table's sum column."
+    }
+   ],
+   "dados": {
+    "legenda": {
+     "pt": "Somar dois bits: o resultado precisa de duas colunas",
+     "en": "Adding two bits: the result needs two columns"
+    },
+    "colunas": [
+     "A",
+     "B",
+     {
+      "pt": "vai-um",
+      "en": "carry"
+     },
+     {
+      "pt": "soma",
+      "en": "sum"
+     }
+    ],
+    "linhas": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      1,
+      1,
+      0
+     ]
+    ]
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "A porta OU serviria para a soma?",
+     "en": "Would the OR gate work for the sum?"
+    },
+    "opcoes": [
+     {
+      "pt": "Sim",
+      "en": "Yes"
+     },
+     {
+      "pt": "Não, erra em 1 + 1",
+      "en": "No, it fails on 1 + 1"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "1 OU 1 dá 1, mas 1 + 1 deixa 0 na coluna (e manda o 1 para o vai-um).",
+     "en": "1 OR 1 gives 1, but 1 + 1 leaves 0 in the column (and sends the 1 to the carry)."
+    }
+   },
+   "bancada": {
+    "tipo": "circuito",
+    "entradas": [
+     "A",
+     "B"
+    ],
+    "slots": [
+     {
+      "id": "p1",
+      "de": [
+       "A",
+       "B"
+      ],
+      "opcoes": [
+       "AND",
+       "OR",
+       "XOR"
+      ]
+     }
+    ],
+    "saida": "p1",
+    "alvo": [
+     0,
+     1,
+     1,
+     0
+    ],
+    "solucao": {
+     "p1": "XOR"
+    },
+    "rotuloSaida": {
+     "pt": "Soma",
+     "en": "Sum"
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "A soma é 1 quando as entradas são…",
+     "en": "The sum is 1 when the inputs are…"
+    },
+    {
+     "pt": "…diferentes. Que porta dá 1 com entradas diferentes?",
+     "en": "…different. Which gate gives 1 for different inputs?"
+    },
+    {
+     "pt": "Exemplo resolvido: soma = A XOR B.",
+     "en": "Worked example: sum = A XOR B."
+    }
+   ],
+   "regra": {
+    "pt": "A soma de dois bits é o XOR deles.",
+    "en": "The sum of two bits is their XOR."
+   }
+  },
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "Agora o **vai-um**. Escolha a porta.",
+     "en": "Now the **carry**. Choose the gate."
+    }
+   ],
+   "dados": {
+    "legenda": {
+     "pt": "Somar dois bits: o resultado precisa de duas colunas",
+     "en": "Adding two bits: the result needs two columns"
+    },
+    "colunas": [
+     "A",
+     "B",
+     {
+      "pt": "vai-um",
+      "en": "carry"
+     },
+     {
+      "pt": "soma",
+      "en": "sum"
+     }
+    ],
+    "linhas": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      1,
+      1,
+      0
+     ]
+    ]
+   },
+   "bancada": {
+    "tipo": "circuito",
+    "entradas": [
+     "A",
+     "B"
+    ],
+    "slots": [
+     {
+      "id": "p1",
+      "de": [
+       "A",
+       "B"
+      ],
+      "opcoes": [
+       "AND",
+       "OR",
+       "XOR"
+      ]
+     }
+    ],
+    "saida": "p1",
+    "alvo": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "solucao": {
+     "p1": "AND"
+    },
+    "rotuloSaida": {
+     "pt": "Vai-um",
+     "en": "Carry"
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Em que linha aparece vai-um?",
+     "en": "In which row is there a carry?"
+    },
+    {
+     "pt": "Só quando os dois bits são 1.",
+     "en": "Only when both bits are 1."
+    },
+    {
+     "pt": "Exemplo resolvido: vai-um = A E B.",
+     "en": "Worked example: carry = A AND B."
+    }
+   ],
+   "concluir": {
+    "pt": "XOR e E lado a lado, recebendo as mesmas entradas: está pronto o **meio-somador**.",
+    "en": "XOR and AND side by side, taking the same inputs: the **half adder** is ready."
+   },
+   "regra": {
+    "pt": "Meio-somador: soma = A XOR B; vai-um = A E B.",
+    "en": "Half adder: sum = A XOR B; carry = A AND B."
+   }
+  },
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "A Faísca quer usar quatro meios-somadores para somar 4 bits. O Quartzo balança a cabeça. **Por que as colunas do meio precisam de outra peça?**",
+     "en": "Faísca wants to use four half adders to add 4 bits. Quartzo shakes his head. **Why do the middle columns need a different part?**"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Porque recebem três bits: A, B e o vai-um da coluna da direita",
+       "en": "Because they receive three bits: A, B and the carry from the column on the right"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. O meio-somador só tem duas entradas; o somador completo tem três.",
+       "en": "Right. The half adder has only two inputs; the full adder has three."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque os bits do meio são maiores",
+       "en": "Because the middle bits are bigger"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Todo bit é 0 ou 1. O que muda é quantos chegam na coluna.",
+       "en": "Every bit is 0 or 1. What changes is how many arrive in the column."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Não precisam: quatro meios-somadores bastam",
+       "en": "They don't: four half adders are enough"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Sem a entrada do vai-um, 0101 + 0011 daria errado: os vai-uns se perderiam.",
+       "en": "Without the carry input, 0101 + 0011 would come out wrong: the carries would be lost."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Lembre da conta 5 + 3: o que chegava na coluna do 2, além de A e B?",
+     "en": "Remember 5 + 3: what arrived in the 2 column besides A and B?"
+    },
+    {
+     "pt": "O vai-um da coluna da direita.",
+     "en": "The carry from the column on the right."
+    },
+    {
+     "pt": "Exemplo resolvido: coluna do meio = A + B + vai-um → três entradas → somador completo.",
+     "en": "Worked example: middle column = A + B + carry → three inputs → full adder."
+    }
+   ],
+   "regra": {
+    "pt": "Coluna da direita: meio-somador (2 entradas). Colunas seguintes: somador completo (3 entradas).",
+    "en": "Rightmost column: half adder (2 inputs). The other columns: full adder (3 inputs)."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "quartzo",
+  "pergunta": [
+   {
+    "pt": "Monte a saída **soma** do somador completo: ela recebe A, B e o vai-um que chega (V). Duas portas em fila.",
+    "en": "Build the **sum** output of the full adder: it takes A, B and the incoming carry (C). Two gates in a row."
+   }
+  ],
+  "bancada": {
+   "tipo": "circuito",
+   "entradas": [
+    "A",
+    "B",
+    "C"
+   ],
+   "nomes": {
+    "C": {
+     "pt": "Vem",
+     "en": "Cin"
+    }
+   },
+   "slots": [
+    {
+     "id": "p1",
+     "de": [
+      "A",
+      "B"
+     ],
+     "opcoes": [
+      "AND",
+      "OR",
+      "XOR"
+     ]
+    },
+    {
+     "id": "p2",
+     "de": [
+      "p1",
+      "C"
+     ],
+     "opcoes": [
+      "AND",
+      "OR",
+      "XOR"
+     ]
+    }
+   ],
+   "saida": "p2",
+   "alvo": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "solucao": {
+    "p1": "XOR",
+    "p2": "XOR"
+   },
+   "rotuloSaida": {
+    "pt": "Soma",
+    "en": "Sum"
+   }
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "Primeiro some A e B como no meio-somador.",
+    "en": "First add A and B as in the half adder."
+   },
+   {
+    "pt": "Depois some o resultado com o vai-um: de novo, uma soma de dois bits.",
+    "en": "Then add the result to the carry: again, a sum of two bits."
+   },
+   {
+    "pt": "Exemplo resolvido: soma = (A XOR B) XOR V. A saída é 1 quando há um número ímpar de 1.",
+    "en": "Worked example: sum = (A XOR B) XOR C. The output is 1 when there's an odd number of 1s."
+   }
+  ],
+  "regra": {
+   "pt": "Soma do somador completo = A XOR B XOR vai-um: dá 1 com uma quantidade ímpar de 1.",
+   "en": "Full adder sum = A XOR B XOR carry: gives 1 with an odd number of 1s."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "quartzo",
+   "pergunta": {
+    "pt": "Um meio-somador recebe A = 1 e B = 1. Quais são as saídas?",
+    "en": "A half adder receives A = 1 and B = 1. What are the outputs?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Soma 0, vai-um 1",
+       "en": "Sum 0, carry 1"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "1 XOR 1 = 0; 1 E 1 = 1.",
+       "en": "1 XOR 1 = 0; 1 AND 1 = 1."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Soma 1, vai-um 1",
+       "en": "Sum 1, carry 1"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Isso seria 1 + 1 + 1. Aqui são só dois bits.",
+       "en": "That would be 1 + 1 + 1. Here there are only two bits."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Soma 2",
+       "en": "Sum 2"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Cada saída é um bit; o 2 aparece como vai-um 1 e soma 0.",
+       "en": "Each output is one bit; the 2 shows up as carry 1 and sum 0."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Meio-somador: soma = A XOR B, vai-um = A E B. Somador completo: três entradas (A, B, vai-um que chega); soma = A XOR B XOR vai-um. Vários somadores completos em fila somam números de vários bits.",
+  "en": "Half adder: sum = A XOR B, carry = A AND B. Full adder: three inputs (A, B, incoming carry); sum = A XOR B XOR carry. Several full adders in a row add multi-bit numbers."
+ }
+}

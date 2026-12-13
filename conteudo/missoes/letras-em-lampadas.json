@@ -1,0 +1,589 @@
+{
+ "id": "letras-em-lampadas",
+ "mundo": "01",
+ "quem": "bison",
+ "titulo": {
+  "pt": "Letras em lâmpadas",
+  "en": "Letters in lamps"
+ },
+ "seo": {
+  "slug": "tabela-ascii",
+  "titulo": {
+   "pt": "Tabela ASCII: como o computador guarda letras em binário (aula grátis)",
+   "en": "ASCII table: how a computer stores letters in binary (free lesson)"
+  },
+  "descricao": {
+   "pt": "Descubra como texto vira número: cada letra tem um código (A = 65), guardado em 8 bits. Acenda letras num painel, entenda a tabela ASCII e por que o Unicode precisa de mais bits.",
+   "en": "Find out how text becomes numbers: each letter has a code (A = 65), stored in 8 bits. Light up letters on a panel, understand the ASCII table and why Unicode needs more bits."
+  }
+ },
+ "abertura": {
+  "pt": "A Sílex-8 tem um visor que mostra letras. Mas dentro da máquina só existem lâmpadas, 0 e 1. Como uma máquina que só conhece números escreve “OI”?",
+  "en": "The Sílex-8 has a display that shows letters. But inside the machine there are only lamps, 0 and 1. How does a machine that only knows numbers write “HI”?"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "A resposta é um **combinado**: uma tabela que dá um número a cada caractere. A mais antiga e famosa é a **ASCII**: o **A** é **65**, o **B** é 66, o espaço é 32. O computador guarda o número; quem desenha a letra é o visor.",
+    "en": "The answer is an **agreement**: a table that gives a number to each character. The oldest and best known is **ASCII**: **A** is **65**, B is 66, space is 32. The computer stores the number; the display draws the letter."
+   },
+   {
+    "pt": "A ASCII usa 7 bits, e normalmente cada caractere ocupa um **byte** (8 bits). Cada bit a mais **dobra** quantos símbolos cabem.",
+    "en": "ASCII uses 7 bits, and each character usually takes one **byte** (8 bits). Each extra bit **doubles** how many symbols fit."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Código de caractere",
+     "en": "Character code"
+    },
+    "def": {
+     "pt": "O número que uma tabela combinada dá a uma letra, algarismo ou sinal.",
+     "en": "The number an agreed table gives to a letter, digit or sign."
+    },
+    "dia": {
+     "pt": "No teclado do celular, cada tecla manda um código.",
+     "en": "On a phone keyboard, each key sends a code."
+    },
+    "maquina": {
+     "pt": "O visor recebe 65 e desenha A.",
+     "en": "The display receives 65 and draws A."
+    }
+   },
+   {
+    "termo": {
+     "pt": "ASCII",
+     "en": "ASCII"
+    },
+    "def": {
+     "pt": "Tabela de 1963 com 128 códigos (7 bits): letras sem acento, algarismos, sinais e controles.",
+     "en": "A 1963 table with 128 codes (7 bits): unaccented letters, digits, signs and controls."
+    },
+    "maquina": {
+     "pt": "A = 65, a = 97, 0 = 48.",
+     "en": "A = 65, a = 97, 0 = 48."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Unicode",
+     "en": "Unicode"
+    },
+    "def": {
+     "pt": "O combinado atual, com mais de 150 mil caracteres de todas as línguas e emojis. Precisa de mais bits por caractere.",
+     "en": "Today's agreement, with over 150,000 characters from every language plus emoji. It needs more bits per character."
+    },
+    "dia": {
+     "pt": "Acentos, ideogramas e 🦬.",
+     "en": "Accents, ideograms and 🦬."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Como o visor mostra a letra **B**?",
+    "en": "How does the display show the letter **B**?"
+   },
+   "passos": [
+    {
+     "pt": "Na tabela, B = 66.",
+     "en": "In the table, B = 66."
+    },
+    {
+     "pt": "66 = 64 + 2. Com 8 lâmpadas (128, 64, 32, 16, 8, 4, 2, 1), acendem a do 64 e a do 2.",
+     "en": "66 = 64 + 2. With 8 lamps (128, 64, 32, 16, 8, 4, 2, 1), the 64 and the 2 light up."
+    },
+    {
+     "pt": "O byte fica **0100 0010**. O visor lê 66 e desenha B.",
+     "en": "The byte becomes **0100 0010**. The display reads 66 and draws B."
+    }
+   ],
+   "bancada": {
+    "tipo": "bits",
+    "n": 8,
+    "inicial": 66,
+    "fixo": true,
+    "mostrar": [
+     "bin",
+     "dec",
+     "char"
+    ]
+   },
+   "conclusao": {
+    "pt": "A mesma sequência de lâmpadas pode ser o número 66 ou a letra B: depende de como o programa decide ler.",
+    "en": "The same pattern of lamps can be the number 66 or the letter B: it depends on how the program chooses to read it."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Dentro do computador, a letra A é guardada como…",
+    "en": "Inside the computer, the letter A is stored as…"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "um desenho da letra",
+      "en": "a drawing of the letter"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O desenho fica a cargo do visor e da fonte. A memória guarda só o código.",
+      "en": "The drawing is the job of the display and the font. Memory stores only the code."
+     }
+    },
+    {
+     "texto": {
+      "pt": "um número, 65, em bits",
+      "en": "a number, 65, in bits"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: 0100 0001.",
+      "en": "Right: 0100 0001."
+     }
+    },
+    {
+     "texto": {
+      "pt": "a palavra “A” em letras",
+      "en": "the word “A” in letters"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não há letras lá dentro, só lâmpadas: 0 e 1.",
+      "en": "There are no letters in there, only lamps: 0 and 1."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "Faça o visor dizer **OI**: acenda primeiro o código da letra **O** e depois o da letra **I**. A tabela da parede ajuda.",
+     "en": "Make the display say **OI** (Portuguese for “hi”): first light the code for **O**, then the code for **I**. The table on the wall helps."
+    }
+   ],
+   "dados": {
+    "legenda": {
+     "pt": "Trecho da tabela ASCII colado na parede da oficina",
+     "en": "Part of the ASCII table stuck on the workshop wall"
+    },
+    "colunas": [
+     {
+      "pt": "caractere",
+      "en": "character"
+     },
+     {
+      "pt": "código decimal",
+      "en": "decimal code"
+     },
+     {
+      "pt": "binário (8 bits)",
+      "en": "binary (8 bits)"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "espaço",
+       "en": "space"
+      },
+      32,
+      "0010 0000"
+     ],
+     [
+      "A",
+      65,
+      "0100 0001"
+     ],
+     [
+      "B",
+      66,
+      "0100 0010"
+     ],
+     [
+      "I",
+      73,
+      "0100 1001"
+     ],
+     [
+      "O",
+      79,
+      "0100 1111"
+     ],
+     [
+      "a",
+      97,
+      "0110 0001"
+     ],
+     [
+      "b",
+      98,
+      "0110 0010"
+     ],
+     [
+      "0",
+      48,
+      "0011 0000"
+     ]
+    ]
+   },
+   "bancada": {
+    "tipo": "bits",
+    "n": 8,
+    "metas": [
+     79,
+     73
+    ],
+    "mostrar": [
+     "soma",
+     "dec",
+     "char"
+    ],
+    "metaTexto": {
+     "pt": "Acender a letra {c} (código {n})",
+     "en": "Light up the letter {c} (code {n})"
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "O é 79. Qual a lâmpada mais pesada que cabe em 79?",
+     "en": "O is 79. What's the heaviest lamp that fits in 79?"
+    },
+    {
+     "pt": "79 = 64 + 15, e 15 = 8 + 4 + 2 + 1. Depois, I é 73 = 64 + 9.",
+     "en": "79 = 64 + 15, and 15 = 8 + 4 + 2 + 1. Then I is 73 = 64 + 9."
+    },
+    {
+     "pt": "Exemplo resolvido: O = 0100 1111; I = 0100 1001 (64 + 8 + 1).",
+     "en": "Worked example: O = 0100 1111; I = 0100 1001 (64 + 8 + 1)."
+    }
+   ],
+   "regra": {
+    "pt": "Texto é número: cada caractere tem um código, guardado em bits.",
+    "en": "Text is numbers: each character has a code, stored in bits."
+   }
+  },
+  {
+   "quem": "quartzo",
+   "pergunta": [
+    {
+     "pt": "A ASCII original usa **7 bits** por caractere. Quantos caracteres diferentes cabem nela?",
+     "en": "Original ASCII uses **7 bits** per character. How many different characters fit in it?"
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Cada bit a mais faz o número de símbolos possíveis…",
+     "en": "Each extra bit makes the number of possible symbols…"
+    },
+    "opcoes": [
+     {
+      "pt": "aumentar em 1",
+      "en": "go up by 1"
+     },
+     {
+      "pt": "dobrar",
+      "en": "double"
+     },
+     {
+      "pt": "aumentar em 2",
+      "en": "go up by 2"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Um bit a mais: tudo o que já existia, com o bit novo apagado, mais tudo de novo com ele aceso. Dobra.",
+     "en": "One more bit: everything that already existed, with the new bit off, plus all of it again with it on. It doubles."
+    }
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 128,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 127,
+      "fb": {
+       "pt": "127 é o maior código (de 0 a 127). Contando o zero, são quantos?",
+       "en": "127 is the largest code (0 to 127). Counting zero, how many is that?"
+      }
+     },
+     {
+      "valor": 14,
+      "fb": {
+       "pt": "Não é 7 × 2. Cada bit dobra: 2 × 2 × 2 × 2 × 2 × 2 × 2.",
+       "en": "It's not 7 × 2. Each bit doubles: 2 × 2 × 2 × 2 × 2 × 2 × 2."
+      }
+     },
+     {
+      "valor": 256,
+      "fb": {
+       "pt": "256 seria com 8 bits.",
+       "en": "256 would be with 8 bits."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Com 4 bits eram 16. Com 5, 6 e 7?",
+     "en": "With 4 bits there were 16. With 5, 6 and 7?"
+    },
+    {
+     "pt": "Dobre: 16 → 32 → 64 → …",
+     "en": "Double: 16 → 32 → 64 → …"
+    },
+    {
+     "pt": "Exemplo resolvido: 2⁷ = **128** códigos (0 a 127).",
+     "en": "Worked example: 2⁷ = **128** codes (0 to 127)."
+    }
+   ],
+   "regra": {
+    "pt": "n bits → 2ⁿ símbolos. 7 bits → 128; 8 bits → 256.",
+    "en": "n bits → 2ⁿ symbols. 7 bits → 128; 8 bits → 256."
+   }
+  },
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "A Faísca reparou numa coisa: **A = 65** e **a = 97**; **B = 66** e **b = 98**. Olhe os bytes na tabela. **Qual lâmpada separa a maiúscula da minúscula?**",
+     "en": "Faísca noticed something: **A = 65** and **a = 97**; **B = 66** and **b = 98**. Look at the bytes in the table. **Which lamp separates upper case from lower case?**"
+    }
+   ],
+   "dados": {
+    "legenda": {
+     "pt": "Trecho da tabela ASCII colado na parede da oficina",
+     "en": "Part of the ASCII table stuck on the workshop wall"
+    },
+    "colunas": [
+     {
+      "pt": "caractere",
+      "en": "character"
+     },
+     {
+      "pt": "código decimal",
+      "en": "decimal code"
+     },
+     {
+      "pt": "binário (8 bits)",
+      "en": "binary (8 bits)"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "espaço",
+       "en": "space"
+      },
+      32,
+      "0010 0000"
+     ],
+     [
+      "A",
+      65,
+      "0100 0001"
+     ],
+     [
+      "B",
+      66,
+      "0100 0010"
+     ],
+     [
+      "I",
+      73,
+      "0100 1001"
+     ],
+     [
+      "O",
+      79,
+      "0100 1111"
+     ],
+     [
+      "a",
+      97,
+      "0110 0001"
+     ],
+     [
+      "b",
+      98,
+      "0110 0010"
+     ],
+     [
+      "0",
+      48,
+      "0011 0000"
+     ]
+    ]
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "A lâmpada que vale 32",
+       "en": "The lamp worth 32"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "97 − 65 = 32: a minúscula é a maiúscula com a lâmpada do 32 acesa.",
+       "en": "97 − 65 = 32: lower case is upper case with the 32 lamp on."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A lâmpada que vale 1",
+       "en": "The lamp worth 1"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A lâmpada do 1 muda de A para B, não de A para a.",
+       "en": "The 1 lamp changes A to B, not A to a."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A lâmpada que vale 128",
+       "en": "The lamp worth 128"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Na ASCII, a lâmpada do 128 fica sempre apagada.",
+       "en": "In ASCII, the 128 lamp is always off."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Quanto vale a diferença 97 − 65?",
+     "en": "What's the difference 97 − 65?"
+    },
+    {
+     "pt": "Compare 0100 0001 com 0110 0001: só uma lâmpada muda.",
+     "en": "Compare 0100 0001 with 0110 0001: only one lamp changes."
+    },
+    {
+     "pt": "Exemplo resolvido: a diferença é 32, e é exatamente a terceira lâmpada da esquerda que acende.",
+     "en": "Worked example: the difference is 32, and it's exactly the third lamp from the left that lights up."
+    }
+   ],
+   "regra": {
+    "pt": "Na ASCII, maiúscula e minúscula diferem só no bit que vale 32.",
+    "en": "In ASCII, upper and lower case differ only in the bit worth 32."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "quartzo",
+  "pergunta": [
+   {
+    "pt": "Um visitante quer escrever **ç**, **ã** e **🦬** no visor, mas a ASCII não tem nenhum deles. O que resolve?",
+    "en": "A visitor wants to write **ç**, **ã** and **🦬** on the display, but ASCII has none of them. What solves it?"
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Usar um combinado maior, como o Unicode, com mais bits por caractere",
+      "en": "Use a bigger agreement, like Unicode, with more bits per character"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Com mais bits cabem mais códigos: o Unicode tem mais de 150 mil.",
+      "en": "Right. More bits means more codes: Unicode has over 150,000."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Acender lâmpadas mais fortes",
+      "en": "Light brighter lamps"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Uma lâmpada continua sendo só 0 ou 1, por mais forte que seja.",
+      "en": "A lamp is still only 0 or 1, however bright it is."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não tem jeito: computador só escreve sem acento",
+      "en": "There's no way: computers only write without accents"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Tem jeito: basta um combinado com mais códigos e mais bits para guardá-los.",
+      "en": "There is a way: an agreement with more codes and more bits to store them."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Faltam códigos na tabela. Como ter mais códigos?",
+    "en": "The table lacks codes. How do you get more codes?"
+   },
+   {
+    "pt": "Mais bits por caractere → mais códigos possíveis.",
+    "en": "More bits per character → more possible codes."
+   },
+   {
+    "pt": "Exemplo resolvido: o Unicode dá um número a cada caractere de todas as línguas (🦬 é o 129 452) e o guarda em mais de um byte.",
+    "en": "Worked example: Unicode gives a number to every character in every language (🦬 is 129,452) and stores it in more than one byte."
+   }
+  ],
+  "regra": {
+   "pt": "Precisa de mais símbolos? Precisa de mais bits.",
+   "en": "Need more symbols? You need more bits."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "bison",
+   "pergunta": {
+    "pt": "O código 48 representa o caractere “0”. O número zero e o caractere “0” são guardados do mesmo jeito?",
+    "en": "Code 48 represents the character “0”. Are the number zero and the character “0” stored the same way?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Não: o número zero é 0000 0000; o caractere “0” é 48, ou 0011 0000",
+       "en": "No: the number zero is 0000 0000; the character “0” is 48, or 0011 0000"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: um é quantidade, o outro é desenho de algarismo.",
+       "en": "Right: one is a quantity, the other is the drawing of a digit."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Sim, zero é zero",
+       "en": "Yes, zero is zero"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O caractere “0” é só um símbolo na tabela, com código 48.",
+       "en": "The character “0” is just a symbol in the table, with code 48."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Texto é número: um combinado (ASCII, Unicode) dá um código a cada caractere, e o código é guardado em bits. 7 bits → 128 códigos; 8 bits → 256. Mais símbolos exigem mais bits.",
+  "en": "Text is numbers: an agreement (ASCII, Unicode) gives each character a code, and the code is stored in bits. 7 bits → 128 codes; 8 bits → 256. More symbols need more bits."
+ }
+}

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Registrador: como o processador guarda números (aula grátis) · Bison.sys</title>
+<meta name="description" content="Monte um registrador de 4 bits com flip-flops D e um sinal de carregar, guarde um número, mantenha-o enquanto as entradas mudam e entenda a memória do processador.">
+<link rel="canonical" href="https://yucavalcante.com/bison-sys/aulas/registrador/">
+<meta name="theme-color" content="#3B2416">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Registrador: como o processador guarda números (aula grátis)">
+<meta property="og:description" content="Monte um registrador de 4 bits com flip-flops D e um sinal de carregar, guarde um número, mantenha-o enquanto as entradas mudam e entenda a memória do processador.">
+<meta property="og:url" content="https://yucavalcante.com/bison-sys/aulas/registrador/">
+<meta property="og:image" content="https://yucavalcante.com/bison-sys/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Registrador: como o processador guarda números (aula grátis)",
+  "description": "Monte um registrador de 4 bits com flip-flops D e um sinal de carregar, guarde um número, mantenha-o enquanto as entradas mudam e entenda a memória do processador.",
+  "url": "https://yucavalcante.com/bison-sys/aulas/registrador/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Registrador",
+   "Carregar (load)"
+  ],
+  "image": "https://yucavalcante.com/bison-sys/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de arquitetura de computadores grátis · Bison.sys",
+   "url": "https://yucavalcante.com/bison-sys/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Bison.sys",
+    "item": "https://yucavalcante.com/bison-sys/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Registrador",
+    "item": "https://yucavalcante.com/bison-sys/aulas/registrador/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Bison<em>.sys</em></span></a>
+    <a class="b-jogar" href="../../#/missao/guardar-um-numero">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Bison.sys</a> › <a href="../../ementa/#ementa">Mundo 04 · <span lang="en">Memory</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 04 · A luz que lembra</p>
+    <h1>Registrador: como o processador guarda números (aula grátis)</h1>
+    <p class="lead">Monte um registrador de 4 bits com flip-flops D e um sinal de carregar, guarde um número, mantenha-o enquanto as entradas mudam e entenda a memória do processador.</p>
+    <p><a class="cta" href="../../#/missao/guardar-um-numero">Praticar esta aula jogando: “Guardar um número”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Um <strong>registrador</strong> de 4 bits são quatro flip-flops D lado a lado, com o <strong>mesmo relógio</strong>. No tique, cada um copia a sua entrada: o número inteiro é guardado de uma vez.</p>
+      <p>Mas a máquina não quer trocar o valor a cada tique. Por isso existe o sinal <strong>carregar</strong>: no tique, se carregar = 1, o registrador guarda as entradas; se carregar = 0, ele <strong>mantém</strong> o que tinha, mesmo com as entradas mudando.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Registrador</dt><dd><p>Grupo de flip-flops com o mesmo relógio que guarda um número de vários bits.</p><p class="ex"><span>No dia a dia:</span> Uma gaveta com etiqueta: você guarda algo e ele fica lá.</p><p class="ex"><span>Na Sílex-8:</span> A Sílex-8 terá registradores de 8 bits.</p></dd></div>
+        <div class="termo"><dt>Carregar (load)</dt><dd><p>Sinal que decide se, no tique, o registrador aceita o valor novo (1) ou mantém o antigo (0).</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>O registrador guarda 0000. Entradas: 0110.</p>
+      <ol>
+        <li>Carregar = 0, tique → continua 0000.</li>
+        <li>Carregar = 1, tique → guarda <strong>0110</strong> (6).</li>
+        <li>Carregar = 0, entradas mudam para 1111, tique → continua <strong>0110</strong>.</li>
+      </ol>
+      <p class="conclusao">Carregar é a porta da gaveta: só aberta ela aceita coisa nova.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Registrador = flip-flops D lado a lado, com o mesmo relógio. No tique: carregar = 1 guarda as entradas; carregar = 0 mantém o valor, por mais tiques que passem. n bits guardam 2ⁿ valores. Esse é o registrador que a CPU vai usar.</p>
+      <ul>
+        <li>Registrador: no tique, com carregar = 1, guarda as entradas todas de uma vez.</li>
+        <li>Carregar = 0 protege o valor guardado: o tique passa e nada muda.</li>
+        <li>Registrador de n bits guarda 2ⁿ valores.</li>
+        <li>O número de tiques não importa se carregar está desligado.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de mexer na bancada você faz uma previsão e diz o quanto tem certeza. Depois acende lâmpadas, encaixa portas ou soma coluna por coluna, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/missao/guardar-um-numero">Jogar “Guardar um número”</a> <a class="cta fantasma" href="../../">Abrir a oficina do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Register: how a processor stores numbers (free lesson)</summary>
+      <div>
+        <p>Build a 4-bit register with D flip-flops and a load signal, store a number, keep it while the inputs change and understand processor memory.</p>
+        <p>A 4-bit <strong>register</strong> is four D flip-flops side by side, sharing <strong>the same clock</strong>. On the tick, each one copies its input: the whole number is stored at once.</p>
+        <p>But the machine doesn&#x27;t want to replace the value on every tick. That&#x27;s why there&#x27;s a <strong>load</strong> signal: on the tick, if load = 1, the register stores the inputs; if load = 0, it <strong>keeps</strong> what it had, even as the inputs change.</p>
+        <p class="regra">Register = D flip-flops side by side, sharing a clock. On the tick: load = 1 stores the inputs; load = 0 keeps the value, however many ticks go by. n bits hold 2ⁿ values. This is the register the CPU will use.</p>
+        <p><a href="../../?lang=en#/missao/guardar-um-numero">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Bison.sys</h2>
+      <ol>
+        <li><a href="../numeros-binarios/">Mundo 01 · Números binários</a></li>
+        <li><a href="../binario-decimal-hexadecimal/">Mundo 01 · Converter binário, decimal e hexadecimal</a></li>
+        <li><a href="../tabela-ascii/">Mundo 01 · Tabela ASCII</a></li>
+        <li><a href="../portas-logicas-and-or/">Mundo 02 · Portas lógicas E (AND) e OU (OR)</a></li>
+        <li><a href="../porta-not-nand-xor/">Mundo 02 · Portas lógicas NOT, NAND e XOR</a></li>
+        <li><a href="../circuitos-logicos/">Mundo 02 · Circuitos lógicos combinacionais</a></li>
+        <li><a href="../soma-binaria/">Mundo 03 · Soma binária com vai-um</a></li>
+        <li><a href="../meio-somador-somador-completo/">Mundo 03 · Meio-somador e somador completo</a></li>
+        <li><a href="../overflow-complemento-de-dois/">Mundo 03 · Overflow e complemento de dois</a></li>
+        <li><a href="../latch-sr/">Mundo 04 · Latch SR</a></li>
+        <li><a href="../flip-flop-d-clock/">Mundo 04 · Flip-flop D e clock</a></li>
+        <li aria-current="page"><span>Mundo 04 · Registrador</span></li>
+      </ol>
+      <p><a href="../../ementa/">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Bison.sys faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A Sílex-8 é um modelo simplificado, feito para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

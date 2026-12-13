@@ -1,0 +1,436 @@
+{
+ "id": "acenda-o-numero",
+ "mundo": "01",
+ "quem": "bison",
+ "titulo": {
+  "pt": "Acenda o número",
+  "en": "Light up the number"
+ },
+ "seo": {
+  "slug": "numeros-binarios",
+  "titulo": {
+   "pt": "Números binários: aula grátis para iniciantes, com lâmpadas",
+   "en": "Binary numbers: free beginner lesson, with lamps"
+  },
+  "descricao": {
+   "pt": "Entenda o que é um bit e como o computador conta só com 0 e 1: acenda lâmpadas que valem 8, 4, 2 e 1 e forme qualquer número de 0 a 15. Aula grátis com exercícios interativos.",
+   "en": "Understand what a bit is and how a computer counts with only 0 and 1: light lamps worth 8, 4, 2 and 1 and make any number from 0 to 15. Free lesson with interactive exercises."
+  }
+ },
+ "abertura": {
+  "pt": "Na Oficina Sílex, o painel da velha máquina tem quatro lâmpadas. Cada uma só sabe duas coisas: acesa ou apagada. O Bison sopra a poeira e diz: “Com isso dá para contar. Quer ver?”",
+  "en": "In the Flint Workshop, the old machine's panel has four lamps. Each one knows only two things: on or off. Bison blows off the dust and says: “That's enough to count with. Want to see?”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Uma lâmpada que só fica **acesa ou apagada** guarda a menor informação possível: um **bit**. Apagada vale 0, acesa vale 1.",
+    "en": "A lamp that can only be **on or off** holds the smallest possible piece of information: a **bit**. Off is 0, on is 1."
+   },
+   {
+    "pt": "O truque é dar um **peso** a cada lâmpada: da direita para a esquerda, 1, 2, 4, 8. Cada peso é o dobro do anterior. Para ler o número, some os pesos das lâmpadas acesas.",
+    "en": "The trick is to give each lamp a **weight**: from right to left, 1, 2, 4, 8. Each weight is double the previous one. To read the number, add up the weights of the lit lamps."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Bit",
+     "en": "Bit"
+    },
+    "def": {
+     "pt": "A menor informação que existe: 0 ou 1, apagado ou aceso.",
+     "en": "The smallest piece of information: 0 or 1, off or on."
+    },
+    "dia": {
+     "pt": "Um interruptor de luz: ligado ou desligado.",
+     "en": "A light switch: on or off."
+    },
+    "maquina": {
+     "pt": "Cada lâmpada do painel é um bit.",
+     "en": "Each lamp on the panel is one bit."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Peso (valor posicional)",
+     "en": "Weight (place value)"
+    },
+    "def": {
+     "pt": "Quanto um bit vale por causa da posição em que está. Em binário, os pesos dobram: 1, 2, 4, 8, 16…",
+     "en": "How much a bit is worth because of its position. In binary, the weights double: 1, 2, 4, 8, 16…"
+    },
+    "dia": {
+     "pt": "No número 352, o 3 vale 300 por estar na casa das centenas.",
+     "en": "In the number 352, the 3 is worth 300 because it is in the hundreds place."
+    },
+    "maquina": {
+     "pt": "A lâmpada da esquerda vale 8; a da direita vale 1.",
+     "en": "The leftmost lamp is worth 8; the rightmost is worth 1."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Binário",
+     "en": "Binary"
+    },
+    "def": {
+     "pt": "Jeito de escrever números usando só 0 e 1. É o mesmo número de sempre, escrito de outro jeito.",
+     "en": "A way of writing numbers using only 0 and 1. It is the same number as always, written another way."
+    },
+    "dia": {
+     "pt": "5 em binário se escreve 101.",
+     "en": "5 in binary is written 101."
+    },
+    "maquina": {
+     "pt": "O painel acende 0101 para mostrar 5.",
+     "en": "The panel lights 0101 to show 5."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Como acender o número **6**?",
+    "en": "How do you light up the number **6**?"
+   },
+   "passos": [
+    {
+     "pt": "Comece pela lâmpada mais pesada que cabe: 8 é demais (8 > 6), então ela fica apagada.",
+     "en": "Start with the heaviest lamp that fits: 8 is too much (8 > 6), so it stays off."
+    },
+    {
+     "pt": "4 cabe. Acenda. Faltam 6 − 4 = 2.",
+     "en": "4 fits. Turn it on. 6 − 4 = 2 left."
+    },
+    {
+     "pt": "2 cabe exatamente. Acenda. Faltam 0.",
+     "en": "2 fits exactly. Turn it on. 0 left."
+    },
+    {
+     "pt": "A lâmpada do 1 fica apagada. O painel mostra **0110**: 4 + 2 = 6.",
+     "en": "The 1 lamp stays off. The panel shows **0110**: 4 + 2 = 6."
+    }
+   ],
+   "bancada": {
+    "tipo": "bits",
+    "n": 4,
+    "inicial": 6,
+    "fixo": true,
+    "mostrar": [
+     "soma",
+     "bin"
+    ]
+   },
+   "conclusao": {
+    "pt": "Todo número de 0 a 15 tem um jeito único de acender as quatro lâmpadas.",
+    "en": "Every number from 0 to 15 has exactly one way of lighting the four lamps."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "As lâmpadas do 8 e do 1 estão acesas; as outras, apagadas. Que número o painel mostra?",
+    "en": "The 8 and 1 lamps are on; the others are off. What number does the panel show?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "81",
+      "en": "81"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Os pesos não se juntam como algarismos: eles se somam.",
+      "en": "The weights aren't joined like digits: they are added."
+     }
+    },
+    {
+     "texto": {
+      "pt": "9",
+      "en": "9"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: 8 + 1 = 9, escrito 1001.",
+      "en": "Right: 8 + 1 = 9, written 1001."
+     }
+    },
+    {
+     "texto": {
+      "pt": "2",
+      "en": "2"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "2 seria contar quantas lâmpadas estão acesas. O que importa é quanto cada uma vale.",
+      "en": "2 would be counting how many lamps are on. What matters is how much each one is worth."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "Vamos começar fácil. Acenda as lâmpadas certas para o painel mostrar **5**. Clique nos interruptores embaixo de cada lâmpada.",
+     "en": "Let's start easy. Light the right lamps so the panel shows **5**. Click the switches under each lamp."
+    }
+   ],
+   "bancada": {
+    "tipo": "bits",
+    "n": 4,
+    "metas": [
+     5
+    ],
+    "mostrar": [
+     "soma",
+     "dec"
+    ],
+    "titulo": {
+     "pt": "Painel de 4 lâmpadas",
+     "en": "4-lamp panel"
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Qual a lâmpada mais pesada que cabe em 5?",
+     "en": "What is the heaviest lamp that fits in 5?"
+    },
+    {
+     "pt": "A de 4 cabe. Depois de acendê-la, quanto falta para 5?",
+     "en": "The 4 fits. After lighting it, how much is left to reach 5?"
+    },
+    {
+     "pt": "Exemplo resolvido: 4 + 1 = 5. Acenda a lâmpada do 4 e a do 1 (o painel fica 0101).",
+     "en": "Worked example: 4 + 1 = 5. Light the 4 and the 1 lamps (the panel reads 0101)."
+    }
+   ],
+   "concluir": {
+    "pt": "Você acabou de escrever 5 em binário: **0101**.",
+    "en": "You just wrote 5 in binary: **0101**."
+   },
+   "regra": {
+    "pt": "Para ler um número binário, some os pesos das lâmpadas acesas (8, 4, 2, 1).",
+    "en": "To read a binary number, add the weights of the lit lamps (8, 4, 2, 1)."
+   }
+  },
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "A Faísca quer mostrar a idade do gato da oficina, **11**, e depois o maior número que o painel aguenta, **15**.",
+     "en": "Faísca wants to show the workshop cat's age, **11**, and then the biggest number the panel can hold, **15**."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Para formar 15, quantas lâmpadas vão ficar acesas?",
+     "en": "To make 15, how many lamps will be on?"
+    },
+    "opcoes": [
+     {
+      "pt": "Duas",
+      "en": "Two"
+     },
+     {
+      "pt": "Três",
+      "en": "Three"
+     },
+     {
+      "pt": "Todas as quatro",
+      "en": "All four"
+     }
+    ],
+    "certa": 2,
+    "explica": {
+     "pt": "8 + 4 + 2 + 1 = 15: com todas acesas, o painel chega ao máximo. Não existe 16 com quatro lâmpadas.",
+     "en": "8 + 4 + 2 + 1 = 15: with all of them on, the panel reaches its maximum. There's no 16 with four lamps."
+    }
+   },
+   "bancada": {
+    "tipo": "bits",
+    "n": 4,
+    "metas": [
+     11,
+     15
+    ],
+    "mostrar": [
+     "soma",
+     "dec"
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Para 11: a lâmpada do 8 cabe? E depois, quanto falta?",
+     "en": "For 11: does the 8 lamp fit? Then how much is left?"
+    },
+    {
+     "pt": "11 = 8 + 3, e 3 = 2 + 1.",
+     "en": "11 = 8 + 3, and 3 = 2 + 1."
+    },
+    {
+     "pt": "Exemplo resolvido: 11 é 1011 (8 + 2 + 1). Para 15, acenda também a do 4: 1111.",
+     "en": "Worked example: 11 is 1011 (8 + 2 + 1). For 15, also light the 4: 1111."
+    }
+   ],
+   "regra": {
+    "pt": "Comece pela lâmpada mais pesada que cabe e vá descontando: assim se escreve qualquer número em binário.",
+    "en": "Start with the heaviest lamp that fits and subtract as you go: that's how you write any number in binary."
+   }
+  },
+  {
+   "quem": "quartzo",
+   "pergunta": [
+    {
+     "pt": "O Quartzo pergunta: com quatro lâmpadas, **quantos números diferentes** dá para mostrar, contando o painel todo apagado?",
+     "en": "Quartzo asks: with four lamps, **how many different numbers** can you show, counting the panel all off?"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 16,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 15,
+      "fb": {
+       "pt": "15 é o maior número. Mas o 0 (tudo apagado) também conta: de 0 a 15 são quantos?",
+       "en": "15 is the biggest number. But 0 (all off) counts too: how many from 0 to 15?"
+      }
+     },
+     {
+      "valor": 4,
+      "fb": {
+       "pt": "4 é a quantidade de lâmpadas. Cada lâmpada a mais dobra as possibilidades.",
+       "en": "4 is the number of lamps. Each extra lamp doubles the possibilities."
+      }
+     },
+     {
+      "valor": 8,
+      "fb": {
+       "pt": "8 seria com três lâmpadas. Com a quarta, as possibilidades dobram de novo.",
+       "en": "8 would be with three lamps. With the fourth, the possibilities double again."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O menor número é 0 (tudo apagado). Qual é o maior?",
+     "en": "The smallest number is 0 (all off). What's the biggest?"
+    },
+    {
+     "pt": "De 0 a 15, quantos números são? Conte o zero.",
+     "en": "From 0 to 15, how many numbers is that? Count zero."
+    },
+    {
+     "pt": "Exemplo resolvido: 1 lâmpada → 2 jeitos; 2 → 4; 3 → 8; 4 → **16** (de 0 a 15).",
+     "en": "Worked example: 1 lamp → 2 ways; 2 → 4; 3 → 8; 4 → **16** (from 0 to 15)."
+    }
+   ],
+   "regra": {
+    "pt": "Com n bits cabem 2ⁿ valores: de 0 até 2ⁿ − 1. Quatro bits: 16 valores, de 0 a 15.",
+    "en": "n bits hold 2ⁿ values: from 0 to 2ⁿ − 1. Four bits: 16 values, from 0 to 15."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "bison",
+  "pergunta": [
+   {
+    "pt": "Num canto da oficina há um painel maior, com **seis** lâmpadas. Os pesos continuam dobrando: 32, 16, 8, 4, 2, 1. Acenda **37**.",
+    "en": "In a corner of the workshop there's a bigger panel, with **six** lamps. The weights keep doubling: 32, 16, 8, 4, 2, 1. Light up **37**."
+   }
+  ],
+  "bancada": {
+   "tipo": "bits",
+   "n": 6,
+   "metas": [
+    37
+   ],
+   "mostrar": [
+    "soma",
+    "dec"
+   ]
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "Qual a lâmpada mais pesada que cabe em 37?",
+    "en": "What is the heaviest lamp that fits in 37?"
+   },
+   {
+    "pt": "32 cabe; faltam 5. E 5 você já sabe fazer.",
+    "en": "32 fits; 5 left. And you already know how to make 5."
+   },
+   {
+    "pt": "Exemplo resolvido: 37 = 32 + 4 + 1 → 100101.",
+    "en": "Worked example: 37 = 32 + 4 + 1 → 100101."
+   }
+  ],
+  "regra": {
+   "pt": "Mais lâmpadas, mesmos passos: a mais pesada que cabe, depois a próxima.",
+   "en": "More lamps, same steps: the heaviest that fits, then the next."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "faisca",
+   "pergunta": {
+    "pt": "O painel mostra 1100. Que número é?",
+    "en": "The panel shows 1100. What number is it?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "12",
+       "en": "12"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "8 + 4 = 12.",
+       "en": "8 + 4 = 12."
+      }
+     },
+     {
+      "texto": {
+       "pt": "1100",
+       "en": "1100"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Esse é o jeito binário de escrever. Some os pesos das acesas.",
+       "en": "That's the binary way of writing it. Add the weights of the lit ones."
+      }
+     },
+     {
+      "texto": {
+       "pt": "3",
+       "en": "3"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "3 seria 0011. Aqui as acesas são as da esquerda, que pesam mais.",
+       "en": "3 would be 0011. Here the lit ones are on the left, which weigh more."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Um bit é 0 ou 1. Em binário, cada posição vale o dobro da anterior (1, 2, 4, 8…). Para ler, some os pesos dos 1. Para escrever, comece pelo maior peso que cabe. n bits guardam 2ⁿ valores.",
+  "en": "A bit is 0 or 1. In binary, each position is worth double the previous one (1, 2, 4, 8…). To read, add the weights of the 1s. To write, start with the largest weight that fits. n bits hold 2ⁿ values."
+ }
+}

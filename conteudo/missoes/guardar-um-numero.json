@@ -1,0 +1,399 @@
+{
+ "id": "guardar-um-numero",
+ "mundo": "04",
+ "quem": "faisca",
+ "titulo": {
+  "pt": "Guardar um número",
+  "en": "Storing a number"
+ },
+ "seo": {
+  "slug": "registrador",
+  "titulo": {
+   "pt": "Registrador: como o processador guarda números (aula grátis)",
+   "en": "Register: how a processor stores numbers (free lesson)"
+  },
+  "descricao": {
+   "pt": "Monte um registrador de 4 bits com flip-flops D e um sinal de carregar, guarde um número, mantenha-o enquanto as entradas mudam e entenda a memória do processador.",
+   "en": "Build a 4-bit register with D flip-flops and a load signal, store a number, keep it while the inputs change and understand processor memory."
+  }
+ },
+ "abertura": {
+  "pt": "Um bit é pouco. Para a Sílex-8 lembrar um número inteiro, o Bison enfileira quatro flip-flops D, todos ouvindo o mesmo relógio, e acrescenta um interruptor novo: **carregar**.",
+  "en": "One bit isn't much. For the Sílex-8 to remember a whole number, Bison lines up four D flip-flops, all listening to the same clock, and adds a new switch: **load**."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Um **registrador** de 4 bits são quatro flip-flops D lado a lado, com o **mesmo relógio**. No tique, cada um copia a sua entrada: o número inteiro é guardado de uma vez.",
+    "en": "A 4-bit **register** is four D flip-flops side by side, sharing **the same clock**. On the tick, each one copies its input: the whole number is stored at once."
+   },
+   {
+    "pt": "Mas a máquina não quer trocar o valor a cada tique. Por isso existe o sinal **carregar**: no tique, se carregar = 1, o registrador guarda as entradas; se carregar = 0, ele **mantém** o que tinha, mesmo com as entradas mudando.",
+    "en": "But the machine doesn't want to replace the value on every tick. That's why there's a **load** signal: on the tick, if load = 1, the register stores the inputs; if load = 0, it **keeps** what it had, even as the inputs change."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Registrador",
+     "en": "Register"
+    },
+    "def": {
+     "pt": "Grupo de flip-flops com o mesmo relógio que guarda um número de vários bits.",
+     "en": "A group of flip-flops sharing a clock that stores a multi-bit number."
+    },
+    "dia": {
+     "pt": "Uma gaveta com etiqueta: você guarda algo e ele fica lá.",
+     "en": "A labelled drawer: you put something in and it stays there."
+    },
+    "maquina": {
+     "pt": "A Sílex-8 terá registradores de 8 bits.",
+     "en": "The Sílex-8 will have 8-bit registers."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Carregar (load)",
+     "en": "Load"
+    },
+    "def": {
+     "pt": "Sinal que decide se, no tique, o registrador aceita o valor novo (1) ou mantém o antigo (0).",
+     "en": "A signal that decides whether, on the tick, the register accepts the new value (1) or keeps the old one (0)."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "O registrador guarda 0000. Entradas: 0110.",
+    "en": "The register holds 0000. Inputs: 0110."
+   },
+   "passos": [
+    {
+     "pt": "Carregar = 0, tique → continua 0000.",
+     "en": "Load = 0, tick → still 0000."
+    },
+    {
+     "pt": "Carregar = 1, tique → guarda **0110** (6).",
+     "en": "Load = 1, tick → stores **0110** (6)."
+    },
+    {
+     "pt": "Carregar = 0, entradas mudam para 1111, tique → continua **0110**.",
+     "en": "Load = 0, inputs change to 1111, tick → still **0110**."
+    }
+   ],
+   "conclusao": {
+    "pt": "Carregar é a porta da gaveta: só aberta ela aceita coisa nova.",
+    "en": "Load is the drawer's door: only when open does it accept something new."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Registrador com 0110, entradas 1111, carregar = 0, um tique. O que fica guardado?",
+    "en": "Register holding 0110, inputs 1111, load = 0, one tick. What is stored?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "0110",
+      "en": "0110"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Com carregar desligado, ele mantém.",
+      "en": "With load off, it keeps its value."
+     }
+    },
+    {
+     "texto": {
+      "pt": "1111",
+      "en": "1111"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Só seria 1111 com carregar ligado.",
+      "en": "It would only be 1111 with load on."
+     }
+    },
+    {
+     "texto": {
+      "pt": "0000",
+      "en": "0000"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Um tique sem carregar não apaga nada.",
+      "en": "A tick without load doesn't erase anything."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "Guarde o número **1001** (9) no registrador. Ajuste as entradas D₃ a D₀, ligue carregar e dê um tique.",
+     "en": "Store the number **1001** (9) in the register. Set inputs D₃ to D₀, switch load on and tick."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Se você ajustar 1001 e der o tique com carregar **desligado**, o que fica guardado?",
+     "en": "If you set 1001 and tick with load **off**, what gets stored?"
+    },
+    "opcoes": [
+     {
+      "pt": "1001",
+      "en": "1001"
+     },
+     {
+      "pt": "0000 (nada muda)",
+      "en": "0000 (nothing changes)"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Com carregar = 0, o tique não troca o valor. O registrador começa em 0000 e fica assim.",
+     "en": "With load = 0, the tick doesn't replace the value. The register starts at 0000 and stays that way."
+    }
+   },
+   "bancada": {
+    "tipo": "memoria",
+    "tipo_mem": "reg",
+    "n": 4,
+    "metas": [
+     {
+      "texto": {
+       "pt": "Guardar 1001",
+       "en": "Store 1001"
+      },
+      "q": "1001",
+      "aposTique": true
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "1001: ligue D₃ e D₀.",
+     "en": "1001: switch D₃ and D₀ on."
+    },
+    {
+     "pt": "Ligue também carregar antes do tique.",
+     "en": "Also switch load on before the tick."
+    },
+    {
+     "pt": "Exemplo resolvido: D₃ = 1, D₂ = 0, D₁ = 0, D₀ = 1, carregar = 1, tique → guardado 1001.",
+     "en": "Worked example: D₃ = 1, D₂ = 0, D₁ = 0, D₀ = 1, load = 1, tick → stored 1001."
+    }
+   ],
+   "regra": {
+    "pt": "Registrador: no tique, com carregar = 1, guarda as entradas todas de uma vez.",
+    "en": "Register: on the tick, with load = 1, it stores all the inputs at once."
+   }
+  },
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "Agora a parte difícil de uma memória: **não esquecer**. Guarde 1001 e depois mude as entradas para outro número e dê um tique **sem perder o 1001**.",
+     "en": "Now the hard part of memory: **not forgetting**. Store 1001, then change the inputs to another number and tick **without losing 1001**."
+    }
+   ],
+   "bancada": {
+    "tipo": "memoria",
+    "tipo_mem": "reg",
+    "n": 4,
+    "metas": [
+     {
+      "texto": {
+       "pt": "Guardar 1001",
+       "en": "Store 1001"
+      },
+      "q": "1001",
+      "aposTique": true
+     },
+     {
+      "texto": {
+       "pt": "Entradas diferentes, um tique, e 1001 continua guardado",
+       "en": "Different inputs, a tick, and 1001 still stored"
+      },
+      "q": "1001",
+      "aposTique": true,
+      "entradasDiferentes": true
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Depois de guardar, o que impede o registrador de copiar as entradas novas?",
+     "en": "After storing, what stops the register copying the new inputs?"
+    },
+    {
+     "pt": "Desligue carregar antes de mudar as entradas e dar o tique.",
+     "en": "Switch load off before changing the inputs and ticking."
+    },
+    {
+     "pt": "Exemplo resolvido: guarde 1001; carregar = 0; mude D₂ para 1; tique → continua 1001.",
+     "en": "Worked example: store 1001; load = 0; switch D₂ to 1; tick → still 1001."
+    }
+   ],
+   "regra": {
+    "pt": "Carregar = 0 protege o valor guardado: o tique passa e nada muda.",
+    "en": "Load = 0 protects the stored value: the tick passes and nothing changes."
+   }
+  },
+  {
+   "quem": "quartzo",
+   "pergunta": [
+    {
+     "pt": "Quantos valores diferentes um registrador de **8 bits** consegue guardar?",
+     "en": "How many different values can an **8-bit** register hold?"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 256,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 255,
+      "fb": {
+       "pt": "255 é o maior valor; contando o 0, são quantos?",
+       "en": "255 is the largest value; counting 0, how many is that?"
+      }
+     },
+     {
+      "valor": 8,
+      "fb": {
+       "pt": "8 é a quantidade de flip-flops. Cada um dobra as possibilidades.",
+       "en": "8 is the number of flip-flops. Each one doubles the possibilities."
+      }
+     },
+     {
+      "valor": 16,
+      "fb": {
+       "pt": "16 seria com 4 bits.",
+       "en": "16 would be with 4 bits."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Com 4 bits eram 16 valores.",
+     "en": "With 4 bits there were 16 values."
+    },
+    {
+     "pt": "Cada bit a mais dobra: 4 bits a mais dobram quatro vezes.",
+     "en": "Each extra bit doubles: 4 extra bits double four times."
+    },
+    {
+     "pt": "Exemplo resolvido: 2⁸ = **256** valores (0 a 255).",
+     "en": "Worked example: 2⁸ = **256** values (0 to 255)."
+    }
+   ],
+   "regra": {
+    "pt": "Registrador de n bits guarda 2ⁿ valores.",
+    "en": "An n-bit register holds 2ⁿ values."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "bison",
+  "pergunta": [
+   {
+    "pt": "O registrador da Sílex-8 guarda **0110**. As entradas mudam para **1111**, carregar fica **desligado** e o relógio dá **três tiques**. O que fica guardado?",
+    "en": "The Sílex-8 register holds **0110**. The inputs change to **1111**, load stays **off** and the clock ticks **three times**. What is stored?"
+   }
+  ],
+  "resposta": {
+   "tipo": "texto",
+   "aceitas": [
+    "0110",
+    "110"
+   ],
+   "erros": [
+    {
+     "valor": "1111",
+     "fb": {
+      "pt": "Os tiques só copiariam as entradas com carregar ligado.",
+      "en": "The ticks would only copy the inputs with load on."
+     }
+    },
+    {
+     "valor": "0000",
+     "fb": {
+      "pt": "Tique sem carregar não apaga: mantém.",
+      "en": "A tick without load doesn't erase: it keeps."
+     }
+    }
+   ],
+   "formato": "bits"
+  },
+  "pistas": [
+   {
+    "pt": "Carregar está ligado ou desligado?",
+    "en": "Is load on or off?"
+   },
+   {
+    "pt": "Com carregar = 0, cada tique mantém o valor.",
+    "en": "With load = 0, each tick keeps the value."
+   },
+   {
+    "pt": "Exemplo resolvido: três tiques sem carregar → continua **0110**.",
+    "en": "Worked example: three ticks without load → still **0110**."
+   }
+  ],
+  "regra": {
+   "pt": "O número de tiques não importa se carregar está desligado.",
+   "en": "The number of ticks doesn't matter if load is off."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "bison",
+   "pergunta": {
+    "pt": "Um registrador de 4 bits é feito de…",
+    "en": "A 4-bit register is made of…"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "quatro flip-flops D com o mesmo relógio",
+       "en": "four D flip-flops sharing the same clock"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "E um sinal de carregar para decidir quando aceitar valor novo.",
+       "en": "And a load signal to decide when to accept a new value."
+      }
+     },
+     {
+      "texto": {
+       "pt": "quatro portas E",
+       "en": "four AND gates"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Portas sozinhas não lembram nada: precisam de realimentação.",
+       "en": "Gates alone remember nothing: they need feedback."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Registrador = flip-flops D lado a lado, com o mesmo relógio. No tique: carregar = 1 guarda as entradas; carregar = 0 mantém o valor, por mais tiques que passem. n bits guardam 2ⁿ valores. Esse é o registrador que a CPU vai usar.",
+  "en": "Register = D flip-flops side by side, sharing a clock. On the tick: load = 1 stores the inputs; load = 0 keeps the value, however many ticks go by. n bits hold 2ⁿ values. This is the register the CPU will use."
+ }
+}

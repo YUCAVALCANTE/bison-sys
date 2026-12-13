@@ -1,0 +1,459 @@
+{
+ "id": "monte-o-alarme",
+ "mundo": "02",
+ "quem": "quartzo",
+ "titulo": {
+  "pt": "Monte o alarme",
+  "en": "Build the alarm"
+ },
+ "seo": {
+  "slug": "circuitos-logicos",
+  "titulo": {
+   "pt": "Circuitos lógicos combinacionais: aula grátis montando um alarme",
+   "en": "Combinational logic circuits: free lesson building an alarm"
+  },
+  "descricao": {
+   "pt": "Combine portas E, OU e NÃO para transformar uma regra em circuito, teste contra a tabela verdade linha por linha e monte um circuito de votação por maioria.",
+   "en": "Combine AND, OR and NOT gates to turn a rule into a circuit, test it against the truth table row by row and build a majority-vote circuit."
+  }
+ },
+ "abertura": {
+  "pt": "Alguém anda mexendo nas ferramentas da oficina à noite. O Quartzo quer um alarme, mas tem regras: “Não quero que ele toque quando eu abrir a porta de dia. E quero um botão de pânico.”",
+  "en": "Someone has been touching the workshop tools at night. Quartzo wants an alarm, but with rules: “I don't want it going off when I open the door during the day. And I want a panic button.”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Uma regra com várias condições vira um **circuito**: a saída de uma porta entra em outra. Escreva a regra com **E**, **OU** e **NÃO**, e cada palavra vira uma porta.",
+    "en": "A rule with several conditions becomes a **circuit**: one gate's output feeds another. Write the rule with **AND**, **OR** and **NOT**, and each word becomes a gate."
+   },
+   {
+    "pt": "Um circuito em que a saída depende **só das entradas de agora** chama-se **combinacional**. Para saber se ele está certo, não basta um caso: teste **todas as linhas** da tabela.",
+    "en": "A circuit whose output depends **only on the current inputs** is called **combinational**. To know it's right, one case isn't enough: test **every row** of the table."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Circuito combinacional",
+     "en": "Combinational circuit"
+    },
+    "def": {
+     "pt": "Portas ligadas entre si; a saída depende só das entradas daquele momento.",
+     "en": "Gates wired together; the output depends only on the inputs at that moment."
+    },
+    "dia": {
+     "pt": "O controle de um portão que abre com o botão E o sensor livre.",
+     "en": "A gate controller that opens with the button AND the sensor clear."
+    },
+    "maquina": {
+     "pt": "O alarme do Quartzo.",
+     "en": "Quartzo's alarm."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Expressão booleana",
+     "en": "Boolean expression"
+    },
+    "def": {
+     "pt": "A regra escrita com E, OU e NÃO, como (A E B) OU C.",
+     "en": "The rule written with AND, OR and NOT, like (A AND B) OR C."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Regra: “o ventilador liga se estiver quente **E** houver alguém na sala”.",
+    "en": "Rule: “the fan turns on if it's hot **AND** someone is in the room”."
+   },
+   "passos": [
+    {
+     "pt": "Entradas: Q (quente) e P (pessoa).",
+     "en": "Inputs: H (hot) and P (person)."
+    },
+    {
+     "pt": "A palavra que liga as condições é **E**: uma porta E recebe Q e P.",
+     "en": "The word joining the conditions is **AND**: an AND gate takes H and P."
+    },
+    {
+     "pt": "Agora acrescente: “…**OU** se alguém apertar o botão manual (M)”. A saída do E entra numa porta OU junto com M: **(Q E P) OU M**.",
+     "en": "Now add: “…**OR** if someone presses the manual button (M)”. The AND output goes into an OR gate along with M: **(H AND P) OR M**."
+    }
+   ],
+   "conclusao": {
+    "pt": "Os parênteses dizem a ordem: primeiro o E, depois o OU.",
+    "en": "The brackets give the order: first AND, then OR."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "No circuito (Q E P) OU M, com Q = 1, P = 0 e M = 1, o ventilador…",
+    "en": "In the circuit (H AND P) OR M, with H = 1, P = 0 and M = 1, the fan…"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "liga",
+      "en": "turns on"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Q E P dá 0, mas 0 OU 1 dá 1: o botão manual basta.",
+      "en": "H AND P gives 0, but 0 OR 1 gives 1: the manual button is enough."
+     }
+    },
+    {
+     "texto": {
+      "pt": "fica desligado",
+      "en": "stays off"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Q E P dá 0, mas ainda passa pelo OU com M = 1.",
+      "en": "H AND P gives 0, but it still goes through the OR with M = 1."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "quartzo",
+   "pergunta": [
+    {
+     "pt": "Regra do alarme: toca se **a porta abrir E o alarme estiver armado**, **OU** se alguém apertar o **pânico**. Escolha as duas portas e teste as 8 linhas.",
+     "en": "Alarm rule: it rings if **the door opens AND the alarm is armed**, **OR** if someone presses **panic**. Choose both gates and test all 8 rows."
+    }
+   ],
+   "bancada": {
+    "tipo": "circuito",
+    "entradas": [
+     "A",
+     "B",
+     "C"
+    ],
+    "nomes": {
+     "A": {
+      "pt": "Porta",
+      "en": "Door"
+     },
+     "B": {
+      "pt": "Armado",
+      "en": "Armed"
+     },
+     "C": {
+      "pt": "Pânico",
+      "en": "Panic"
+     }
+    },
+    "slots": [
+     {
+      "id": "p1",
+      "de": [
+       "A",
+       "B"
+      ],
+      "opcoes": [
+       "AND",
+       "OR",
+       "XOR"
+      ]
+     },
+     {
+      "id": "p2",
+      "de": [
+       "p1",
+       "C"
+      ],
+      "opcoes": [
+       "AND",
+       "OR",
+       "XOR"
+      ]
+     }
+    ],
+    "saida": "p2",
+    "alvo": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    "solucao": {
+     "p1": "AND",
+     "p2": "OR"
+    },
+    "rotuloSaida": {
+     "pt": "Sirene",
+     "en": "Siren"
+    }
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Leia a regra em duas partes: “porta E armado” e “… OU pânico”.",
+     "en": "Read the rule in two parts: “door AND armed” and “… OR panic”."
+    },
+    {
+     "pt": "A porta 1 recebe porta e armado; a porta 2 junta o resultado com o pânico.",
+     "en": "Gate 1 takes door and armed; gate 2 combines the result with panic."
+    },
+    {
+     "pt": "Exemplo resolvido: porta 1 = E, porta 2 = OU → (porta E armado) OU pânico.",
+     "en": "Worked example: gate 1 = AND, gate 2 = OR → (door AND armed) OR panic."
+    }
+   ],
+   "regra": {
+    "pt": "Cada E, OU e NÃO da regra vira uma porta; os parênteses dizem quem vem primeiro.",
+    "en": "Each AND, OR and NOT in the rule becomes a gate; the brackets say what comes first."
+   }
+  },
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "A Faísca montou o alarme com **OU** na porta 1 e **OU** na porta 2. Testou de dia, com o alarme desarmado e a porta fechada: tudo quieto. “Funciona!”, ela diz. **O Quartzo vai concordar?**",
+     "en": "Faísca built the alarm with **OR** in gate 1 and **OR** in gate 2. She tested it by day, with the alarm disarmed and the door closed: all quiet. “It works!”, she says. **Will Quartzo agree?**"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Não: ao abrir a porta de dia, com o alarme desarmado, a sirene tocaria",
+       "en": "No: opening the door by day, with the alarm disarmed, would set off the siren"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Porta OU armado já dá 1 só com a porta aberta. Um caso testado não prova o circuito.",
+       "en": "Right. Door OR armed gives 1 with just the door open. One tested case doesn't prove the circuit."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Sim: ela testou e ficou quieto",
+       "en": "Yes: she tested it and it stayed quiet"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ela testou uma linha só (000). O erro aparece na linha 100.",
+       "en": "She tested just one row (000). The error shows up in row 100."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Ela testou só uma das 8 linhas. Qual?",
+     "en": "She only tested one of the 8 rows. Which one?"
+    },
+    {
+     "pt": "Pense na linha porta = 1, armado = 0, pânico = 0.",
+     "en": "Think about the row door = 1, armed = 0, panic = 0."
+    },
+    {
+     "pt": "Exemplo resolvido: (1 OU 0) OU 0 = 1 → a sirene toca de dia. A regra pedia 0.",
+     "en": "Worked example: (1 OR 0) OR 0 = 1 → the siren rings by day. The rule asked for 0."
+    }
+   ],
+   "regra": {
+    "pt": "Funcionar num caso não prova o circuito: teste todas as linhas.",
+    "en": "Working in one case doesn't prove the circuit: test every row."
+   }
+  },
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "Sem mexer na bancada: com o alarme **armado**, a porta **fechada** e ninguém no pânico, a sirene toca? Responda com 0 ou 1.",
+     "en": "Without touching the bench: with the alarm **armed**, the door **closed** and nobody on the panic button, does the siren ring? Answer with 0 or 1."
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 0,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 1,
+      "fb": {
+       "pt": "Porta fechada é 0: 0 E 1 = 0; depois 0 OU 0 = 0.",
+       "en": "Door closed is 0: 0 AND 1 = 0; then 0 OR 0 = 0."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Traduza: porta = 0, armado = 1, pânico = 0.",
+     "en": "Translate: door = 0, armed = 1, panic = 0."
+    },
+    {
+     "pt": "Primeiro a porta E: 0 E 1.",
+     "en": "First the AND gate: 0 AND 1."
+    },
+    {
+     "pt": "Exemplo resolvido: 0 E 1 = 0; 0 OU 0 = **0**. Silêncio.",
+     "en": "Worked example: 0 AND 1 = 0; 0 OR 0 = **0**. Silence."
+    }
+   ],
+   "regra": {
+    "pt": "Para prever a saída, calcule porta por porta, na ordem dos fios.",
+    "en": "To predict the output, work gate by gate, in the order of the wires."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "quartzo",
+  "pergunta": [
+   {
+    "pt": "Três engenheiros votam se a Sílex-8 liga. A luz acende se **pelo menos dois** votarem sim. Escolha as três primeiras portas (a última já é um OU de três entradas) e teste.",
+    "en": "Three engineers vote on whether the Sílex-8 starts. The light comes on if **at least two** vote yes. Choose the first three gates (the last one is already a three-input OR) and test."
+   }
+  ],
+  "bancada": {
+   "tipo": "circuito",
+   "entradas": [
+    "A",
+    "B",
+    "C"
+   ],
+   "slots": [
+    {
+     "id": "p1",
+     "de": [
+      "A",
+      "B"
+     ],
+     "opcoes": [
+      "AND",
+      "OR",
+      "XOR"
+     ]
+    },
+    {
+     "id": "p2",
+     "de": [
+      "A",
+      "C"
+     ],
+     "opcoes": [
+      "AND",
+      "OR",
+      "XOR"
+     ]
+    },
+    {
+     "id": "p3",
+     "de": [
+      "B",
+      "C"
+     ],
+     "opcoes": [
+      "AND",
+      "OR",
+      "XOR"
+     ]
+    },
+    {
+     "id": "p4",
+     "de": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "fixa": "OR"
+    }
+   ],
+   "saida": "p4",
+   "alvo": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1
+   ],
+   "solucao": {
+    "p1": "AND",
+    "p2": "AND",
+    "p3": "AND"
+   },
+   "rotuloSaida": {
+    "pt": "Liga",
+    "en": "Start"
+   }
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "“Pelo menos dois” é o mesmo que: A e B, ou A e C, ou B e C.",
+    "en": "“At least two” is the same as: A and B, or A and C, or B and C."
+   },
+   {
+    "pt": "Cada porta de cima vigia um par de engenheiros. Que porta diz “os dois do par votaram sim”?",
+    "en": "Each top gate watches one pair of engineers. Which gate says “both in the pair voted yes”?"
+   },
+   {
+    "pt": "Exemplo resolvido: as três portas são E: (A E B) OU (A E C) OU (B E C).",
+    "en": "Worked example: all three gates are AND: (A AND B) OR (A AND C) OR (B AND C)."
+   }
+  ],
+  "regra": {
+   "pt": "Regras complicadas ficam simples quando divididas em casos e juntadas com OU.",
+   "en": "Complicated rules become simple when split into cases and joined with OR."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "quartzo",
+   "pergunta": {
+    "pt": "Um circuito acertou as linhas 000, 001 e 111. Já dá para dizer que está certo?",
+    "en": "A circuit got rows 000, 001 and 111 right. Can you say it's correct?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Não: faltam 5 das 8 linhas",
+       "en": "No: 5 of the 8 rows are missing"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Só a tabela inteira prova.",
+       "en": "Right. Only the whole table proves it."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Sim, testou o começo e o fim",
+       "en": "Yes, it tested the start and the end"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O erro pode estar justamente numa linha do meio.",
+       "en": "The error may be in exactly one of the middle rows."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Regra com várias condições vira circuito: cada E, OU e NÃO é uma porta, e os parênteses dão a ordem. Para prever, calcule porta por porta. Para provar, teste todas as linhas. “Pelo menos dois de três” = (A E B) OU (A E C) OU (B E C).",
+  "en": "A rule with several conditions becomes a circuit: each AND, OR and NOT is a gate, and brackets give the order. To predict, work gate by gate. To prove, test every row. “At least two of three” = (A AND B) OR (A AND C) OR (B AND C)."
+ }
+}

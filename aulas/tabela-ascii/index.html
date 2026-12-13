@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Tabela ASCII: como o computador guarda letras em binário (aula grátis) · Bison.sys</title>
+<meta name="description" content="Descubra como texto vira número: cada letra tem um código (A = 65), guardado em 8 bits. Acenda letras num painel, entenda a tabela ASCII e por que o Unicode precisa de mais bits.">
+<link rel="canonical" href="https://yucavalcante.com/bison-sys/aulas/tabela-ascii/">
+<meta name="theme-color" content="#3B2416">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tabela ASCII: como o computador guarda letras em binário (aula grátis)">
+<meta property="og:description" content="Descubra como texto vira número: cada letra tem um código (A = 65), guardado em 8 bits. Acenda letras num painel, entenda a tabela ASCII e por que o Unicode precisa de mais bits.">
+<meta property="og:url" content="https://yucavalcante.com/bison-sys/aulas/tabela-ascii/">
+<meta property="og:image" content="https://yucavalcante.com/bison-sys/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Tabela ASCII: como o computador guarda letras em binário (aula grátis)",
+  "description": "Descubra como texto vira número: cada letra tem um código (A = 65), guardado em 8 bits. Acenda letras num painel, entenda a tabela ASCII e por que o Unicode precisa de mais bits.",
+  "url": "https://yucavalcante.com/bison-sys/aulas/tabela-ascii/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Código de caractere",
+   "ASCII",
+   "Unicode"
+  ],
+  "image": "https://yucavalcante.com/bison-sys/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de arquitetura de computadores grátis · Bison.sys",
+   "url": "https://yucavalcante.com/bison-sys/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Bison.sys",
+    "item": "https://yucavalcante.com/bison-sys/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Tabela ASCII",
+    "item": "https://yucavalcante.com/bison-sys/aulas/tabela-ascii/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Bison<em>.sys</em></span></a>
+    <a class="b-jogar" href="../../#/missao/letras-em-lampadas">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Bison.sys</a> › <a href="../../ementa/#ementa">Mundo 01 · <span lang="en">Bits</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 01 · Lâmpadas que contam</p>
+    <h1>Tabela ASCII: como o computador guarda letras em binário (aula grátis)</h1>
+    <p class="lead">Descubra como texto vira número: cada letra tem um código (A = 65), guardado em 8 bits. Acenda letras num painel, entenda a tabela ASCII e por que o Unicode precisa de mais bits.</p>
+    <p><a class="cta" href="../../#/missao/letras-em-lampadas">Praticar esta aula jogando: “Letras em lâmpadas”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>A resposta é um <strong>combinado</strong>: uma tabela que dá um número a cada caractere. A mais antiga e famosa é a <strong>ASCII</strong>: o <strong>A</strong> é <strong>65</strong>, o <strong>B</strong> é 66, o espaço é 32. O computador guarda o número; quem desenha a letra é o visor.</p>
+      <p>A ASCII usa 7 bits, e normalmente cada caractere ocupa um <strong>byte</strong> (8 bits). Cada bit a mais <strong>dobra</strong> quantos símbolos cabem.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Código de caractere</dt><dd><p>O número que uma tabela combinada dá a uma letra, algarismo ou sinal.</p><p class="ex"><span>No dia a dia:</span> No teclado do celular, cada tecla manda um código.</p><p class="ex"><span>Na Sílex-8:</span> O visor recebe 65 e desenha A.</p></dd></div>
+        <div class="termo"><dt>ASCII</dt><dd><p>Tabela de 1963 com 128 códigos (7 bits): letras sem acento, algarismos, sinais e controles.</p><p class="ex"><span>Na Sílex-8:</span> A = 65, a = 97, 0 = 48.</p></dd></div>
+        <div class="termo"><dt>Unicode</dt><dd><p>O combinado atual, com mais de 150 mil caracteres de todas as línguas e emojis. Precisa de mais bits por caractere.</p><p class="ex"><span>No dia a dia:</span> Acentos, ideogramas e 🦬.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Como o visor mostra a letra <strong>B</strong>?</p>
+      <ol>
+        <li>Na tabela, B = 66.</li>
+        <li>66 = 64 + 2. Com 8 lâmpadas (128, 64, 32, 16, 8, 4, 2, 1), acendem a do 64 e a do 2.</li>
+        <li>O byte fica <strong>0100 0010</strong>. O visor lê 66 e desenha B.</li>
+      </ol>
+      <p class="conclusao">A mesma sequência de lâmpadas pode ser o número 66 ou a letra B: depende de como o programa decide ler.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Texto é número: um combinado (ASCII, Unicode) dá um código a cada caractere, e o código é guardado em bits. 7 bits → 128 códigos; 8 bits → 256. Mais símbolos exigem mais bits.</p>
+      <ul>
+        <li>Texto é número: cada caractere tem um código, guardado em bits.</li>
+        <li>n bits → 2ⁿ símbolos. 7 bits → 128; 8 bits → 256.</li>
+        <li>Na ASCII, maiúscula e minúscula diferem só no bit que vale 32.</li>
+        <li>Precisa de mais símbolos? Precisa de mais bits.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de mexer na bancada você faz uma previsão e diz o quanto tem certeza. Depois acende lâmpadas, encaixa portas ou soma coluna por coluna, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/missao/letras-em-lampadas">Jogar “Letras em lâmpadas”</a> <a class="cta fantasma" href="../../">Abrir a oficina do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: ASCII table: how a computer stores letters in binary (free lesson)</summary>
+      <div>
+        <p>Find out how text becomes numbers: each letter has a code (A = 65), stored in 8 bits. Light up letters on a panel, understand the ASCII table and why Unicode needs more bits.</p>
+        <p>The answer is an <strong>agreement</strong>: a table that gives a number to each character. The oldest and best known is <strong>ASCII</strong>: <strong>A</strong> is <strong>65</strong>, B is 66, space is 32. The computer stores the number; the display draws the letter.</p>
+        <p>ASCII uses 7 bits, and each character usually takes one <strong>byte</strong> (8 bits). Each extra bit <strong>doubles</strong> how many symbols fit.</p>
+        <p class="regra">Text is numbers: an agreement (ASCII, Unicode) gives each character a code, and the code is stored in bits. 7 bits → 128 codes; 8 bits → 256. More symbols need more bits.</p>
+        <p><a href="../../?lang=en#/missao/letras-em-lampadas">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Bison.sys</h2>
+      <ol>
+        <li><a href="../numeros-binarios/">Mundo 01 · Números binários</a></li>
+        <li><a href="../binario-decimal-hexadecimal/">Mundo 01 · Converter binário, decimal e hexadecimal</a></li>
+        <li aria-current="page"><span>Mundo 01 · Tabela ASCII</span></li>
+        <li><a href="../portas-logicas-and-or/">Mundo 02 · Portas lógicas E (AND) e OU (OR)</a></li>
+        <li><a href="../porta-not-nand-xor/">Mundo 02 · Portas lógicas NOT, NAND e XOR</a></li>
+        <li><a href="../circuitos-logicos/">Mundo 02 · Circuitos lógicos combinacionais</a></li>
+        <li><a href="../soma-binaria/">Mundo 03 · Soma binária com vai-um</a></li>
+        <li><a href="../meio-somador-somador-completo/">Mundo 03 · Meio-somador e somador completo</a></li>
+        <li><a href="../overflow-complemento-de-dois/">Mundo 03 · Overflow e complemento de dois</a></li>
+        <li><a href="../latch-sr/">Mundo 04 · Latch SR</a></li>
+        <li><a href="../flip-flop-d-clock/">Mundo 04 · Flip-flop D e clock</a></li>
+        <li><a href="../registrador/">Mundo 04 · Registrador</a></li>
+      </ol>
+      <p><a href="../../ementa/">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Bison.sys faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A Sílex-8 é um modelo simplificado, feito para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

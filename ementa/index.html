@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Curso de arquitetura de computadores grátis · ementa do Bison.sys</title>
+<meta name="description" content="Ementa do Bison.sys, curso grátis de arquitetura de computadores do zero, jogando: binário, portas lógicas, somadores, memória, ALU, CPU, assembly, cache e pipeline. 12 mundos em pixel art.">
+<meta name="theme-color" content="#3B2416">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/bison-sys/ementa/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/bison-sys/ementa/">
+<link rel="alternate" hreflang="en" href="https://yucavalcante.com/bison-sys/ementa/?lang=en">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Bison.sys · Understand the machine.">
+<meta property="og:description" content="Curso de arquitetura de computadores grátis, do zero e jogando: do bit à CPU em 12 mundos de pixel art. Open source e bilíngue.">
+<meta property="og:url" content="https://yucavalcante.com/bison-sys/ementa/">
+<meta property="og:image" content="https://yucavalcante.com/bison-sys/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="O bisão Bison em pixel art, de óculos de oficina, ao lado da máquina Sílex-8, com o nome Bison.sys.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fontes/pixelify-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/bison.css?v=1">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Course",
+ "name": "Bison.sys · curso de arquitetura de computadores grátis",
+ "description": "Ementa do Bison.sys, curso grátis de arquitetura de computadores do zero, jogando: binário, portas lógicas, somadores, memória, ALU, CPU, assembly, cache e pipeline. 12 mundos em pixel art.",
+ "url": "https://yucavalcante.com/bison-sys/ementa/",
+ "inLanguage": [
+  "pt-BR",
+  "en"
+ ],
+ "isAccessibleForFree": true,
+ "educationalLevel": "Iniciante",
+ "teaches": [
+  "Sistema binário",
+  "Hexadecimal",
+  "Portas lógicas",
+  "Álgebra booleana",
+  "Somadores",
+  "Complemento de dois",
+  "Flip-flops",
+  "Registradores",
+  "ALU",
+  "CPU",
+  "Assembly",
+  "Memória cache",
+  "Pipeline"
+ ],
+ "image": "https://yucavalcante.com/bison-sys/img/og.png",
+ "provider": {
+  "@type": "Organization",
+  "name": "Code Fauna",
+  "url": "https://yucavalcante.com/code-fauna/"
+ },
+ "author": {
+  "@type": "Person",
+  "name": "Yury Cavalcante",
+  "url": "https://yucavalcante.com/"
+ },
+ "offers": {
+  "@type": "Offer",
+  "price": 0,
+  "priceCurrency": "BRL",
+  "category": "Free"
+ },
+ "hasCourseInstance": {
+  "@type": "CourseInstance",
+  "courseMode": "Online",
+  "courseWorkload": "PT6H"
+ },
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "syllabusSections": [
+  {
+   "@type": "Syllabus",
+   "name": "01 · Bits",
+   "description": "Bit, valor posicional, binário e decimal, hexadecimal como apelido de 4 bits, quantos valores cabem em n bits, letras como números (ASCII e Unicode)."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "02 · Logic",
+   "description": "AND, OR, NOT, NAND, XOR, tabela verdade, circuitos combinacionais e álgebra booleana básica."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "03 · Arithmetic",
+   "description": "Soma binária com vai-um, meio somador, somador completo, largura fixa, estouro (overflow) e complemento de dois."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "04 · Memory",
+   "description": "Realimentação, latch SR, flip-flop D, relógio (clock) e registrador com carga."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "05 · ALU",
+   "description": "Multiplexador, seleção de operação, soma, subtração por complemento de dois, AND e OR; sinalizadores zero, negativo, vai-um e estouro."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "06 · Instructions",
+   "description": "Conjunto de instruções (ISA), opcode e operando, formato da instrução, programa armazenado."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "07 · CPU",
+   "description": "Contador de programa, registrador de instrução, acumulador; busca, decodificação e execução; sinais de controle."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "08 · Assembly",
+   "description": "Montador, rótulos, saltos condicionais, laços, pilha e sub-rotinas."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "09 · Hierarchy",
+   "description": "Registradores, cache, RAM e disco; latência; localidade temporal e espacial; acerto e falta de cache."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "10 · IO",
+   "description": "Barramentos de dados, endereço e controle; E/S mapeada em memória; polling e interrupções."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "11 · Parallel",
+   "description": "Pipeline, conflitos de dados, de controle e estruturais, bolhas, múltiplos núcleos e a lei de Amdahl."
+  },
+  {
+   "@type": "Syllabus",
+   "name": "12 · Machine",
+   "description": "Integração, limites do modelo, eficiência e energia."
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="pular" href="#principal" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
+<header class="topo" id="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-pt-aria-label="Voltar para a Code Fauna" data-en-aria-label="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+    <a class="marca-topo" href="../"><img src="../img/icone.svg" alt="" width="32" height="32"><span>Bison<em>.sys</em></span></a>
+    <nav class="menu" aria-label="Seções" data-pt-aria-label="Seções" data-en-aria-label="Sections">
+      <a href="#ementa" data-pt="Ementa" data-en="Syllabus">Ementa</a>
+      <a href="#ciclo" data-pt="Como funciona" data-en="How it works">Como funciona</a>
+      <a href="#personagens" data-pt="Personagens" data-en="Characters">Personagens</a>
+      <a href="#projeto" data-pt="Projeto final" data-en="Final project">Projeto final</a>
+    </nav>
+    <div class="acoes-topo">
+      <a class="b-jogar" href="../" data-pt="Jogar" data-en="Play">Jogar</a>
+      <button type="button" class="b-topo b-idioma" id="b-idioma"><span id="b-idioma-rot" lang="en">EN</span><span class="so-leitor" id="b-idioma-dica" lang="en"> (Switch to English)</span></button>
+    </div>
+  </div>
+</header>
+<main id="principal">
+  <section class="heroi" id="inicio" aria-labelledby="titulo">
+    <div class="heroi-in">
+      <div class="heroi-texto">
+        <p class="sobretitulo"><span>Code Fauna</span><span>Nº 04</span><span data-pt="Arquitetura de computadores" data-en="Computer architecture">Arquitetura de computadores</span></p>
+        <h1 id="titulo"><span class="marca">Bison<em>.sys</em></span> <span class="h1-busca" data-pt="Curso de arquitetura de computadores grátis, do zero" data-en="A free computer architecture course, from zero">Curso de arquitetura de computadores grátis, do zero</span></h1>
+        <p class="lema" lang="en">Understand the machine.</p>
+        <p class="lead" data-pt="A Oficina Sílex guarda uma máquina desmontada, a Sílex-8. Com o bisão Bison, você a reconstrói peça por peça: lâmpadas que contam, portas que decidem, fios que somam, luzes que lembram, até uma CPU que roda o seu programa. Só precisa da conta de mais da escola." data-en="The Flint Workshop keeps a machine in pieces, the Sílex-8. With Bison the bison, you rebuild it part by part: lamps that count, gates that decide, wires that add, lights that remember, all the way to a CPU that runs your program. All you need is school addition.">A Oficina Sílex guarda uma máquina desmontada, a Sílex-8. Com o bisão Bison, você a reconstrói peça por peça: lâmpadas que contam, portas que decidem, fios que somam, luzes que lembram, até uma CPU que roda o seu programa. Só precisa da conta de mais da escola.</p>
+        <div class="heroi-acoes">
+          <a class="cta" href="../"><span data-pt="Jogar os mundos 01 a 04" data-en="Play worlds 01 to 04">Jogar os mundos 01 a 04</span> <span aria-hidden="true">▸</span></a>
+          <a class="cta fantasma" href="#ementa"><span data-pt="Ver os 12 mundos" data-en="See the 12 worlds">Ver os 12 mundos</span> <span aria-hidden="true">▾</span></a>
+        </div>
+        <p class="selo"><span class="ponto" aria-hidden="true"></span><span data-pt="Mundos 01 a 04 jogáveis · gratuito, open source, em português e inglês" data-en="Worlds 01 to 04 playable · free, open source, in Portuguese and English">Mundos 01 a 04 jogáveis · gratuito, open source, em português e inglês</span></p>
+      </div>
+      <figure class="heroi-arte" aria-hidden="true">
+        <svg class="heroi-bison" viewBox="0 0 32 22" shape-rendering="crispEdges"><use href="../img/pixel.svg#bison"/></svg>
+        <div class="heroi-leds"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </figure>
+    </div>
+  </section>
+  <section class="faixa-numeros" aria-label="O jogo em números" data-pt-aria-label="O jogo em números" data-en-aria-label="The game in numbers">
+    <ul>
+      <li><strong>12</strong><span data-pt="mundos" data-en="worlds">mundos</span></li>
+      <li><strong>4</strong><span data-pt="atos" data-en="acts">atos</span></li>
+      <li><strong>12</strong><span data-pt="missões jogáveis" data-en="playable missions">missões jogáveis</span></li>
+      <li><strong>0</strong><span data-pt="eletrônica exigida" data-en="electronics required">eletrônica exigida</span></li>
+      <li><strong>R$ 0</strong><span data-pt="para sempre" data-en="forever">para sempre</span></li>
+    </ul>
+  </section>
+  <section class="ementa" id="ementa" aria-labelledby="ementa-tit">
+    <div class="wrap">
+      <div class="secao-cab">
+        <p class="rotulo" data-pt="Ementa" data-en="Syllabus">Ementa</p>
+        <h2 id="ementa-tit" data-pt="Doze mundos em quatro atos" data-en="Twelve worlds in four acts">Doze mundos em quatro atos</h2>
+        <p data-pt="Cada mundo devolve uma peça da Sílex-8, construída com as peças dos mundos anteriores. Cada missão tem lição curta, prática guiada, um caso novo e revisão espaçada. Um teste rápido (“Já sei um pouco”) libera os mundos que você já domina, sem bloquear nada." data-en="Each world gives back a part of the Sílex-8, built from the parts of the previous worlds. Each mission has a short lesson, guided practice, a new case and spaced review. A quick test (“I know a bit”) unlocks the worlds you already master, without blocking anything.">Cada mundo devolve uma peça da Sílex-8, construída com as peças dos mundos anteriores. Cada missão tem lição curta, prática guiada, um caso novo e revisão espaçada. Um teste rápido (“Já sei um pouco”) libera os mundos que você já domina, sem bloquear nada.</p>
+      </div>
+      <article class="ato" id="ato-1" aria-labelledby="ato-1-tit">
+        <header class="ato-cab">
+          <span class="ato-no" data-pt="Ato I" data-en="Act I">Ato I</span>
+          <h3 id="ato-1-tit" data-pt="Do bit à decisão" data-en="From bit to decision">Do bit à decisão</h3>
+          <p class="ato-sub" data-pt="Reconhecer e interpretar" data-en="Recognize and interpret">Reconhecer e interpretar</p>
+          <p class="ato-meta" data-pt="Ver que tudo no computador é feito de lâmpadas acesas e apagadas, e que com elas dá para contar, decidir, somar e lembrar." data-en="See that everything in a computer is made of lamps that are on or off, and that with them you can count, decide, add and remember.">Ver que tudo no computador é feito de lâmpadas acesas e apagadas, e que com elas dá para contar, decidir, somar e lembrar.</p>
+        </header>
+        <ol class="mundos">
+          <li class="mundo jogavel">
+            <div class="mundo-topo"><svg class="glifo" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/glifos.svg#g01"/></svg><span class="mundo-no">01</span><span class="selo-jogavel" data-pt="Jogável" data-en="Playable">Jogável</span></div>
+            <h4><span lang="en">Bits</span> · <span data-pt="Lâmpadas que contam" data-en="Lamps that count">Lâmpadas que contam</span></h4>
+            <p class="comp" data-pt="Bit, valor posicional, binário e decimal, hexadecimal como apelido de 4 bits, quantos valores cabem em n bits, letras como números (ASCII e Unicode)." data-en="Bit, place value, binary and decimal, hexadecimal as a nickname for 4 bits, how many values fit in n bits, letters as numbers (ASCII and Unicode).">Bit, valor posicional, binário e decimal, hexadecimal como apelido de 4 bits, quantos valores cabem em n bits, letras como números (ASCII e Unicode).</p>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão prática" data-en="Practical mission">Missão prática</span> <span data-pt="Codificar números e caracteres no painel de lâmpadas." data-en="Encode numbers and characters on the lamp panel.">Codificar números e caracteres no painel de lâmpadas.</span></p>
+            <ul class="mundo-missoes"><li><a href="../#/missao/acenda-o-numero"><span data-pt="Acenda o número" data-en="Light up the number">Acenda o número</span></a> <a class="aula-link" href="../aulas/numeros-binarios/"><span data-pt="aula" data-en="lesson">aula</span></a></li><li><a href="../#/missao/a-placa-da-oficina"><span data-pt="A placa da oficina" data-en="The workshop sign">A placa da oficina</span></a> <a class="aula-link" href="../aulas/binario-decimal-hexadecimal/"><span data-pt="aula" data-en="lesson">aula</span></a></li><li><a href="../#/missao/letras-em-lampadas"><span data-pt="Letras em lâmpadas" data-en="Letters in lamps">Letras em lâmpadas</span></a> <a class="aula-link" href="../aulas/tabela-ascii/"><span data-pt="aula" data-en="lesson">aula</span></a></li></ul>
+          </li>
+          <li class="mundo jogavel">
+            <div class="mundo-topo"><svg class="glifo" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/glifos.svg#g02"/></svg><span class="mundo-no">02</span><span class="selo-jogavel" data-pt="Jogável" data-en="Playable">Jogável</span></div>
+            <h4><span lang="en">Logic</span> · <span data-pt="Portas que decidem" data-en="Gates that decide">Portas que decidem</span></h4>
+            <p class="comp" data-pt="AND, OR, NOT, NAND, XOR, tabela verdade, circuitos combinacionais e álgebra booleana básica." data-en="AND, OR, NOT, NAND, XOR, truth tables, combinational circuits and basic Boolean algebra.">AND, OR, NOT, NAND, XOR, tabela verdade, circuitos combinacionais e álgebra booleana básica.</p>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão prática" data-en="Practical mission">Missão prática</span> <span data-pt="Montar o circuito de um alarme e testá-lo em todas as linhas da tabela." data-en="Build an alarm circuit and test it on every row of the table.">Montar o circuito de um alarme e testá-lo em todas as linhas da tabela.</span></p>
+            <ul class="mundo-missoes"><li><a href="../#/missao/interruptores"><span data-pt="Interruptores em fila e lado a lado" data-en="Switches in a row and side by side">Interruptores em fila e lado a lado</span></a> <a class="aula-link" href="../aulas/portas-logicas-and-or/"><span data-pt="aula" data-en="lesson">aula</span></a></li><li><a href="../#/missao/a-porta-do-contra"><span data-pt="A porta do contra" data-en="The contrary gate">A porta do contra</span></a> <a class="aula-link" href="../aulas/porta-not-nand-xor/"><span data-pt="aula" data-en="lesson">aula</span></a></li><li><a href="../#/missao/monte-o-alarme"><span data-pt="Monte o alarme" data-en="Build the alarm">Monte o alarme</span></a> <a class="aula-link" href="../aulas/circuitos-logicos/"><span data-pt="aula" data-en="lesson">aula</span></a></li></ul>
+          </li>
+          <li class="mundo jogavel">
+            <div class="mundo-topo"><svg class="glifo" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/glifos.svg#g03"/></svg><span class="mundo-no">03</span><span class="selo-jogavel" data-pt="Jogável" data-en="Playable">Jogável</span></div>
+            <h4><span lang="en">Arithmetic</span> · <span data-pt="Somar com fios" data-en="Adding with wires">Somar com fios</span></h4>
+            <p class="comp" data-pt="Soma binária com vai-um, meio somador, somador completo, largura fixa, estouro (overflow) e complemento de dois." data-en="Binary addition with carry, half adder, full adder, fixed width, overflow and two&#x27;s complement.">Soma binária com vai-um, meio somador, somador completo, largura fixa, estouro (overflow) e complemento de dois.</p>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão prática" data-en="Practical mission">Missão prática</span> <span data-pt="Construir um somador de 4 bits e explicar por que 1111 + 0001 volta a 0000." data-en="Build a 4-bit adder and explain why 1111 + 0001 wraps to 0000.">Construir um somador de 4 bits e explicar por que 1111 + 0001 volta a 0000.</span></p>
+            <ul class="mundo-missoes"><li><a href="../#/missao/somar-como-na-escola"><span data-pt="Somar como na escola" data-en="Adding like at school">Somar como na escola</span></a> <a class="aula-link" href="../aulas/soma-binaria/"><span data-pt="aula" data-en="lesson">aula</span></a></li><li><a href="../#/missao/o-meio-somador"><span data-pt="O meio-somador" data-en="The half adder">O meio-somador</span></a> <a class="aula-link" href="../aulas/meio-somador-somador-completo/"><span data-pt="aula" data-en="lesson">aula</span></a></li><li><a href="../#/missao/o-contador-que-voltou-a-zero"><span data-pt="O contador que voltou a zero" data-en="The counter that went back to zero">O contador que voltou a zero</span></a> <a class="aula-link" href="../aulas/overflow-complemento-de-dois/"><span data-pt="aula" data-en="lesson">aula</span></a></li></ul>
+          </li>
+          <li class="mundo jogavel">
+            <div class="mundo-topo"><svg class="glifo" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/glifos.svg#g04"/></svg><span class="mundo-no">04</span><span class="selo-jogavel" data-pt="Jogável" data-en="Playable">Jogável</span></div>
+            <h4><span lang="en">Memory</span> · <span data-pt="A luz que lembra" data-en="The light that remembers">A luz que lembra</span></h4>
+            <p class="comp" data-pt="Realimentação, latch SR, flip-flop D, relógio (clock) e registrador com carga." data-en="Feedback, SR latch, D flip-flop, clock and register with load.">Realimentação, latch SR, flip-flop D, relógio (clock) e registrador com carga.</p>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão prática" data-en="Practical mission">Missão prática</span> <span data-pt="Guardar um número num registrador enquanto as entradas mudam." data-en="Store a number in a register while the inputs change.">Guardar um número num registrador enquanto as entradas mudam.</span></p>
+            <ul class="mundo-missoes"><li><a href="../#/missao/a-luz-que-lembra"><span data-pt="A luz que lembra" data-en="The light that remembers">A luz que lembra</span></a> <a class="aula-link" href="../aulas/latch-sr/"><span data-pt="aula" data-en="lesson">aula</span></a></li><li><a href="../#/missao/o-tique-do-relogio"><span data-pt="O tique do relógio" data-en="The tick of the clock">O tique do relógio</span></a> <a class="aula-link" href="../aulas/flip-flop-d-clock/"><span data-pt="aula" data-en="lesson">aula</span></a></li><li><a href="../#/missao/guardar-um-numero"><span data-pt="Guardar um número" data-en="Storing a number">Guardar um número</span></a> <a class="aula-link" href="../aulas/registrador/"><span data-pt="aula" data-en="lesson">aula</span></a></li></ul>
+          </li>
+        </ol>
+        <div class="ato-pe">
+          <div class="checkpoint"><p class="mini-tit" data-pt="Checkpoint do ato" data-en="Act checkpoint">Checkpoint do ato</p><p data-pt="Um painel de 4 bits recebe uma soma que estoura. Você explica o que ficou guardado, o que se perdeu e como saber que houve estouro, sem calculadora." data-en="A 4-bit panel receives a sum that overflows. You explain what was stored, what was lost and how to tell there was an overflow, without a calculator.">Um painel de 4 bits recebe uma soma que estoura. Você explica o que ficou guardado, o que se perdeu e como saber que houve estouro, sem calculadora.</p></div>
+          <div class="mitos"><p class="mini-tit" data-pt="Equívocos que o ato desmonta" data-en="Misconceptions this act takes apart">Equívocos que o ato desmonta</p><ul><li><span data-pt="Binário não é outro tipo de número: é outro jeito de escrever o mesmo número." data-en="Binary isn&#x27;t another kind of number: it&#x27;s another way to write the same number.">Binário não é outro tipo de número: é outro jeito de escrever o mesmo número.</span></li><li><span data-pt="Funcionar num caso não prova o circuito: teste todas as linhas." data-en="Working in one case doesn&#x27;t prove a circuit: test every row.">Funcionar num caso não prova o circuito: teste todas as linhas.</span></li><li><span data-pt="O computador não “sabe” o resultado certo: só cabe o que a largura permite." data-en="The computer doesn&#x27;t “know” the right result: only what the width allows fits.">O computador não “sabe” o resultado certo: só cabe o que a largura permite.</span></li><li><span data-pt="Memória não é um lugar: é um circuito que se mantém pela própria saída." data-en="Memory isn&#x27;t a place: it&#x27;s a circuit that holds itself through its own output.">Memória não é um lugar: é um circuito que se mantém pela própria saída.</span></li></ul></div>
+        </div>
+      </article>
+      <article class="ato" id="ato-2" aria-labelledby="ato-2-tit">
+        <header class="ato-cab">
+          <span class="ato-no" data-pt="Ato II" data-en="Act II">Ato II</span>
+          <h3 id="ato-2-tit" data-pt="A máquina pensa" data-en="The machine thinks">A máquina pensa</h3>
+          <p class="ato-sub" data-pt="Aplicar e construir" data-en="Apply and build">Aplicar e construir</p>
+          <p class="ato-meta" data-pt="Juntar as peças numa ALU, dar à máquina um idioma de instruções e ver a Sílex-8 executar um programa, passo a passo." data-en="Put the parts together into an ALU, give the machine a language of instructions and watch the Sílex-8 run a program, step by step.">Juntar as peças numa ALU, dar à máquina um idioma de instruções e ver a Sílex-8 executar um programa, passo a passo.</p>
+        </header>
+        <ol class="mundos">
+          <li class="mundo">
+            <div class="mundo-topo"><svg class="glifo" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/glifos.svg#g05"/></svg><span class="mundo-no">05</span><span class="selo-breve" data-pt="Em breve" data-en="Coming soon">Em breve</span></div>
+            <h4><span lang="en">ALU</span> · <span data-pt="A bancada de operações" data-en="The operations bench">A bancada de operações</span></h4>
+            <p class="comp" data-pt="Multiplexador, seleção de operação, soma, subtração por complemento de dois, AND e OR; sinalizadores zero, negativo, vai-um e estouro." data-en="Multiplexer, operation select, addition, subtraction by two&#x27;s complement, AND and OR; zero, negative, carry and overflow flags.">Multiplexador, seleção de operação, soma, subtração por complemento de dois, AND e OR; sinalizadores zero, negativo, vai-um e estouro.</p>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão prática" data-en="Practical mission">Missão prática</span> <span data-pt="Selecionar a função de uma ALU e prever as bandeiras." data-en="Select an ALU function and predict the flags.">Selecionar a função de uma ALU e prever as bandeiras.</span></p>
+            <ul class="mundo-missoes"><li><span data-pt="O seletor de caminhos" data-en="The path selector">O seletor de caminhos</span></li><li><span data-pt="Subtrair somando" data-en="Subtracting by adding">Subtrair somando</span></li><li><span data-pt="As bandeiras" data-en="The flags">As bandeiras</span></li></ul>
+          </li>
+          <li class="mundo">
+            <div class="mundo-topo"><svg class="glifo" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/glifos.svg#g06"/></svg><span class="mundo-no">06</span><span class="selo-breve" data-pt="Em breve" data-en="Coming soon">Em breve</span></div>
+            <h4><span lang="en">Instructions</span> · <span data-pt="O idioma da máquina" data-en="The machine&#x27;s language">O idioma da máquina</span></h4>
+            <p class="comp" data-pt="Conjunto de instruções (ISA), opcode e operando, formato da instrução, programa armazenado." data-en="Instruction set (ISA), opcode and operand, instruction format, stored program.">Conjunto de instruções (ISA), opcode e operando, formato da instrução, programa armazenado.</p>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão prática" data-en="Practical mission">Missão prática</span> <span data-pt="Decodificar instruções da Sílex-8 e ver que programa também é dado." data-en="Decode Sílex-8 instructions and see that a program is also data.">Decodificar instruções da Sílex-8 e ver que programa também é dado.</span></p>
+            <ul class="mundo-missoes"><li><span data-pt="Ler uma instrução" data-en="Reading an instruction">Ler uma instrução</span></li><li><span data-pt="A tabela de opcodes" data-en="The opcode table">A tabela de opcodes</span></li><li><span data-pt="Programa é dado" data-en="Programs are data">Programa é dado</span></li></ul>
+          </li>
+          <li class="mundo">
+            <div class="mundo-topo"><svg class="glifo" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/glifos.svg#g07"/></svg><span class="mundo-no">07</span><span class="selo-breve" data-pt="Em breve" data-en="Coming soon">Em breve</span></div>
+            <h4><span lang="en">CPU</span> · <span data-pt="O ciclo da máquina" data-en="The machine cycle">O ciclo da máquina</span></h4>
+            <p class="comp" data-pt="Contador de programa, registrador de instrução, acumulador; busca, decodificação e execução; sinais de controle." data-en="Program counter, instruction register, accumulator; fetch, decode and execute; control signals.">Contador de programa, registrador de instrução, acumulador; busca, decodificação e execução; sinais de controle.</p>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão prática" data-en="Practical mission">Missão prática</span> <span data-pt="Simular ciclos de instrução com cada registrador à vista." data-en="Simulate instruction cycles with every register in view.">Simular ciclos de instrução com cada registrador à vista.</span></p>
+            <ul class="mundo-missoes"><li><span data-pt="Um passo de cada vez" data-en="One step at a time">Um passo de cada vez</span></li><li><span data-pt="Onde está o PC?" data-en="Where is the PC?">Onde está o PC?</span></li><li><span data-pt="O primeiro programa" data-en="The first program">O primeiro programa</span></li></ul>
+          </li>
+          <li class="mundo">
+            <div class="mundo-topo"><svg class="glifo" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/glifos.svg#g08"/></svg><span class="mundo-no">08</span><span class="selo-breve" data-pt="Em breve" data-en="Coming soon">Em breve</span></div>
+            <h4><span lang="en">Assembly</span> · <span data-pt="Escrever para a máquina" data-en="Writing for the machine">Escrever para a máquina</span></h4>
+            <p class="comp" data-pt="Montador, rótulos, saltos condicionais, laços, pilha e sub-rotinas." data-en="Assembler, labels, conditional jumps, loops, stack and subroutines.">Montador, rótulos, saltos condicionais, laços, pilha e sub-rotinas.</p>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão prática" data-en="Practical mission">Missão prática</span> <span data-pt="Escrever um laço que multiplica somando." data-en="Write a loop that multiplies by adding.">Escrever um laço que multiplica somando.</span></p>
+            <ul class="mundo-missoes"><li><span data-pt="Contagem regressiva" data-en="Countdown">Contagem regressiva</span></li><li><span data-pt="Multiplicar somando" data-en="Multiplying by adding">Multiplicar somando</span></li><li><span data-pt="Guardar para depois" data-en="Saving for later">Guardar para depois</span></li></ul>
+          </li>
+        </ol>
+        <div class="ato-pe">
+          <div class="checkpoint"><p class="mini-tit" data-pt="Checkpoint do ato" data-en="Act checkpoint">Checkpoint do ato</p><p data-pt="Escrever um programa curto, prever o estado dos registradores depois de 5 ciclos e conferir na máquina." data-en="Write a short program, predict the registers after 5 cycles and check on the machine.">Escrever um programa curto, prever o estado dos registradores depois de 5 ciclos e conferir na máquina.</p></div>
+          <div class="mitos"><p class="mini-tit" data-pt="Equívocos que o ato desmonta" data-en="Misconceptions this act takes apart">Equívocos que o ato desmonta</p><ul><li><span data-pt="Subtrair não precisa de um circuito novo: é somar o complemento." data-en="Subtracting needs no new circuit: it&#x27;s adding the complement.">Subtrair não precisa de um circuito novo: é somar o complemento.</span></li><li><span data-pt="O mesmo byte pode ser número ou instrução: depende de quem lê." data-en="The same byte can be a number or an instruction: it depends on who reads it.">O mesmo byte pode ser número ou instrução: depende de quem lê.</span></li></ul></div>
+        </div>
+      </article>
+      <article class="ato" id="ato-3" aria-labelledby="ato-3-tit">
+        <header class="ato-cab">
+          <span class="ato-no" data-pt="Ato III" data-en="Act III">Ato III</span>
+          <h3 id="ato-3-tit" data-pt="A máquina fala com o mundo" data-en="The machine talks to the world">A máquina fala com o mundo</h3>
+          <p class="ato-sub" data-pt="Comparar e diagnosticar" data-en="Compare and diagnose">Comparar e diagnosticar</p>
+          <p class="ato-meta" data-pt="Entender por que alguns programas são mais rápidos que outros: memória perto e longe, periféricos e trabalho em paralelo." data-en="Understand why some programs are faster than others: near and far memory, peripherals and parallel work.">Entender por que alguns programas são mais rápidos que outros: memória perto e longe, periféricos e trabalho em paralelo.</p>
+        </header>
+        <ol class="mundos">
+          <li class="mundo">
+            <div class="mundo-topo"><svg class="glifo" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/glifos.svg#g09"/></svg><span class="mundo-no">09</span><span class="selo-breve" data-pt="Em breve" data-en="Coming soon">Em breve</span></div>
+            <h4><span lang="en">Hierarchy</span> · <span data-pt="Perto e longe" data-en="Near and far">Perto e longe</span></h4>
+            <p class="comp" data-pt="Registradores, cache, RAM e disco; latência; localidade temporal e espacial; acerto e falta de cache." data-en="Registers, cache, RAM and disk; latency; temporal and spatial locality; cache hits and misses.">Registradores, cache, RAM e disco; latência; localidade temporal e espacial; acerto e falta de cache.</p>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão prática" data-en="Practical mission">Missão prática</span> <span data-pt="Comparar padrões de acesso e medir a taxa de acerto." data-en="Compare access patterns and measure the hit rate.">Comparar padrões de acesso e medir a taxa de acerto.</span></p>
+            <ul class="mundo-missoes"><li><span data-pt="A mesa e o armário" data-en="The desk and the cupboard">A mesa e o armário</span></li><li><span data-pt="Em linha ou em coluna" data-en="By row or by column">Em linha ou em coluna</span></li><li><span data-pt="A taxa de acerto" data-en="The hit rate">A taxa de acerto</span></li></ul>
+          </li>
+          <li class="mundo">
+            <div class="mundo-topo"><svg class="glifo" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/glifos.svg#g10"/></svg><span class="mundo-no">10</span><span class="selo-breve" data-pt="Em breve" data-en="Coming soon">Em breve</span></div>
+            <h4><span lang="en">IO</span> · <span data-pt="Conversar com o mundo" data-en="Talking to the world">Conversar com o mundo</span></h4>
+            <p class="comp" data-pt="Barramentos de dados, endereço e controle; E/S mapeada em memória; polling e interrupções." data-en="Data, address and control buses; memory-mapped I/O; polling and interrupts.">Barramentos de dados, endereço e controle; E/S mapeada em memória; polling e interrupções.</p>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão prática" data-en="Practical mission">Missão prática</span> <span data-pt="Coordenar um teclado e um painel sem perder teclas." data-en="Coordinate a keyboard and a panel without losing keystrokes.">Coordenar um teclado e um painel sem perder teclas.</span></p>
+            <ul class="mundo-missoes"><li><span data-pt="O teclado que chama" data-en="The keyboard that calls">O teclado que chama</span></li><li><span data-pt="Perguntar o tempo todo" data-en="Asking all the time">Perguntar o tempo todo</span></li><li><span data-pt="Endereço que é aparelho" data-en="An address that&#x27;s a device">Endereço que é aparelho</span></li></ul>
+          </li>
+          <li class="mundo">
+            <div class="mundo-topo"><svg class="glifo" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/glifos.svg#g11"/></svg><span class="mundo-no">11</span><span class="selo-breve" data-pt="Em breve" data-en="Coming soon">Em breve</span></div>
+            <h4><span lang="en">Parallel</span> · <span data-pt="Várias mãos" data-en="Many hands">Várias mãos</span></h4>
+            <p class="comp" data-pt="Pipeline, conflitos de dados, de controle e estruturais, bolhas, múltiplos núcleos e a lei de Amdahl." data-en="Pipelines, data, control and structural hazards, bubbles, multiple cores and Amdahl&#x27;s law.">Pipeline, conflitos de dados, de controle e estruturais, bolhas, múltiplos núcleos e a lei de Amdahl.</p>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão prática" data-en="Practical mission">Missão prática</span> <span data-pt="Analisar dependências e prever o ganho real de dois núcleos." data-en="Analyze dependencies and predict the real gain of two cores.">Analisar dependências e prever o ganho real de dois núcleos.</span></p>
+            <ul class="mundo-missoes"><li><span data-pt="A linha de montagem" data-en="The assembly line">A linha de montagem</span></li><li><span data-pt="Esperar o resultado" data-en="Waiting for the result">Esperar o resultado</span></li><li><span data-pt="Dois núcleos não dobram tudo" data-en="Two cores don&#x27;t double everything">Dois núcleos não dobram tudo</span></li></ul>
+          </li>
+        </ol>
+        <div class="ato-pe">
+          <div class="checkpoint"><p class="mini-tit" data-pt="Checkpoint do ato" data-en="Act checkpoint">Checkpoint do ato</p><p data-pt="Dois programas fazem a mesma coisa, um com bom padrão de acesso e outro não. Você diagnostica qual é mais rápido e por quê." data-en="Two programs do the same thing, one with a good access pattern and one without. You diagnose which is faster and why.">Dois programas fazem a mesma coisa, um com bom padrão de acesso e outro não. Você diagnostica qual é mais rápido e por quê.</p></div>
+          <div class="mitos"><p class="mini-tit" data-pt="Equívocos que o ato desmonta" data-en="Misconceptions this act takes apart">Equívocos que o ato desmonta</p><ul><li><span data-pt="Mais memória não deixa tudo mais rápido." data-en="More memory doesn&#x27;t make everything faster.">Mais memória não deixa tudo mais rápido.</span></li><li><span data-pt="Frequência maior não é sempre mais desempenho." data-en="A higher clock speed isn&#x27;t always more performance.">Frequência maior não é sempre mais desempenho.</span></li><li><span data-pt="Dois núcleos não dobram a velocidade de tudo." data-en="Two cores don&#x27;t double the speed of everything.">Dois núcleos não dobram a velocidade de tudo.</span></li></ul></div>
+        </div>
+      </article>
+      <article class="ato" id="ato-4" aria-labelledby="ato-4-tit">
+        <header class="ato-cab">
+          <span class="ato-no" data-pt="Ato IV" data-en="Act IV">Ato IV</span>
+          <h3 id="ato-4-tit" data-pt="A máquina inteira" data-en="The whole machine">A máquina inteira</h3>
+          <p class="ato-sub" data-pt="Integrar e defender" data-en="Integrate and defend">Integrar e defender</p>
+          <p class="ato-meta" data-pt="Montar a Sílex-8 completa, rodar nela o seu programa e explicar os limites do modelo." data-en="Assemble the complete Sílex-8, run your program on it and explain the model&#x27;s limits.">Montar a Sílex-8 completa, rodar nela o seu programa e explicar os limites do modelo.</p>
+        </header>
+        <ol class="mundos">
+          <li class="mundo">
+            <div class="mundo-topo"><svg class="glifo" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/glifos.svg#g12"/></svg><span class="mundo-no">12</span><span class="selo-breve" data-pt="Em breve" data-en="Coming soon">Em breve</span></div>
+            <h4><span lang="en">Machine</span> · <span data-pt="A Sílex-8 completa" data-en="The complete Sílex-8">A Sílex-8 completa</span></h4>
+            <p class="comp" data-pt="Integração, limites do modelo, eficiência e energia." data-en="Integration, model limits, efficiency and energy.">Integração, limites do modelo, eficiência e energia.</p>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão prática" data-en="Practical mission">Missão prática</span> <span data-pt="Executar um programa na CPU que você construiu." data-en="Run a program on the CPU you built.">Executar um programa na CPU que você construiu.</span></p>
+            <ul class="mundo-missoes"><li><span data-pt="Projeto final: a máquina roda" data-en="Final project: the machine runs">Projeto final: a máquina roda</span></li></ul>
+          </li>
+        </ol>
+        <div class="ato-pe">
+          <div class="checkpoint"><p class="mini-tit" data-pt="Checkpoint do ato" data-en="Act checkpoint">Checkpoint do ato</p><p data-pt="O projeto final: construir a CPU didática, executar um programa e defender as escolhas e os limites." data-en="The final project: build the teaching CPU, run a program and defend the choices and limits.">O projeto final: construir a CPU didática, executar um programa e defender as escolhas e os limites.</p></div>
+          <div class="mitos"><p class="mini-tit" data-pt="Limites declarados" data-en="Stated limits">Limites declarados</p><p data-pt="A Sílex-8 é um modelo simplificado: não tem atrasos de propagação reais nem endereçamento complexo, e o jogo diz isso onde importa." data-en="The Sílex-8 is a simplified model: it has no real propagation delays or complex addressing, and the game says so where it matters.">A Sílex-8 é um modelo simplificado: não tem atrasos de propagação reais nem endereçamento complexo, e o jogo diz isso onde importa.</p></div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="ciclo" id="ciclo" aria-labelledby="ciclo-tit">
+    <div class="wrap">
+      <div class="secao-cab">
+        <p class="rotulo" data-pt="Como funciona" data-en="How it works">Como funciona</p>
+        <h2 id="ciclo-tit" data-pt="Uma missão em seis etapas" data-en="A mission in six steps">Uma missão em seis etapas</h2>
+        <p data-pt="A dificuldade sobe pela complexidade do problema, nunca pela velocidade: não há cronômetro, vidas nem ranking. XP registra atividade; domínio é resolver o caso novo sem o exemplo resolvido." data-en="Difficulty rises with the complexity of the problem, never with speed: no timer, lives or leaderboard. XP records activity; mastery is solving the new case without the worked example.">A dificuldade sobe pela complexidade do problema, nunca pela velocidade: não há cronômetro, vidas nem ranking. XP registra atividade; domínio é resolver o caso novo sem o exemplo resolvido.</p>
+      </div>
+      <ol class="etapas">
+        <li class="etapa"><span class="etapa-no">01</span><h3 data-pt="Observar" data-en="Observe">Observar</h3><p data-pt="Receber o contexto da oficina e identificar o problema." data-en="Get the workshop context and identify the problem.">Receber o contexto da oficina e identificar o problema.</p></li>
+        <li class="etapa"><span class="etapa-no">02</span><h3 data-pt="Prever" data-en="Predict">Prever</h3><p data-pt="Registrar o resultado esperado e o quanto tem certeza." data-en="Record the expected result and how sure you are.">Registrar o resultado esperado e o quanto tem certeza.</p></li>
+        <li class="etapa"><span class="etapa-no">03</span><h3 data-pt="Construir" data-en="Build">Construir</h3><p data-pt="Acender lâmpadas, encaixar portas, somar colunas, dar tiques." data-en="Light lamps, fit gates, add columns, tick the clock.">Acender lâmpadas, encaixar portas, somar colunas, dar tiques.</p></li>
+        <li class="etapa"><span class="etapa-no">04</span><h3 data-pt="Testar" data-en="Test">Testar</h3><p data-pt="Comparar o que aconteceu com o critério, linha por linha." data-en="Compare what happened with the criterion, row by row.">Comparar o que aconteceu com o critério, linha por linha.</p></li>
+        <li class="etapa"><span class="etapa-no">05</span><h3 data-pt="Refletir" data-en="Reflect">Refletir</h3><p data-pt="Explicar o erro, a alternativa e o limite. A regra vai para o diário." data-en="Explain the mistake, the alternative and the limit. The rule goes into the journal.">Explicar o erro, a alternativa e o limite. A regra vai para o diário.</p></li>
+        <li class="etapa"><span class="etapa-no">06</span><h3 data-pt="Transferir" data-en="Transfer">Transferir</h3><p data-pt="Resolver um caso novo com menos apoio." data-en="Solve a new case with less support.">Resolver um caso novo com menos apoio.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section class="personagens" id="personagens" aria-labelledby="pers-tit">
+    <div class="wrap">
+      <div class="secao-cab">
+        <p class="rotulo" data-pt="Personagens" data-en="Characters">Personagens</p>
+        <h2 id="pers-tit" data-pt="Três vozes na oficina" data-en="Three voices in the workshop">Três vozes na oficina</h2>
+      </div>
+      <ul class="lista-pers">
+        <li class="pers pers-bison">
+          <svg class="emblema" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/pixel.svg#cabeca"/></svg>
+          <h3>Bison</h3>
+          <p class="papel" data-pt="Bisão, guia da oficina" data-en="Bison, workshop guide">Bisão, guia da oficina</p>
+          <p data-pt="Paciente, fala pouco e mostra a peça funcionando. Ajuda, mas não resolve o desafio por você." data-en="Patient, says little and shows the part working. He helps, but doesn&#x27;t solve the challenge for you.">Paciente, fala pouco e mostra a peça funcionando. Ajuda, mas não resolve o desafio por você.</p>
+        </li>
+        <li class="pers pers-faisca">
+          <svg class="emblema" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/pixel.svg#faisca"/></svg>
+          <h3>Faísca</h3>
+          <p class="papel" data-pt="Aprendiz da oficina" data-en="Workshop apprentice">Aprendiz da oficina</p>
+          <p data-pt="Traz hipóteses incompletas, como “se tem número, é soma, né?”, para você conferir." data-en="Brings half-baked hypotheses, like “if there&#x27;s a number, it&#x27;s addition, right?”, for you to check.">Traz hipóteses incompletas, como “se tem número, é soma, né?”, para você conferir.</p>
+        </li>
+        <li class="pers pers-quartzo">
+          <svg class="emblema" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/pixel.svg#quartzo"/></svg>
+          <h3>Quartzo</h3>
+          <p class="papel" data-pt="Mentor de campo" data-en="Field mentor">Mentor de campo</p>
+          <p data-pt="Questiona resultados: “funcionou neste caso; e nos outros três?”." data-en="Questions results: “it worked in this case; what about the other three?”.">Questiona resultados: “funcionou neste caso; e nos outros três?”.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+  <section class="projeto" id="projeto" aria-labelledby="projeto-tit">
+    <div class="wrap projeto-in">
+      <div>
+        <p class="rotulo" data-pt="Projeto final" data-en="Final project">Projeto final</p>
+        <h2 id="projeto-tit" data-pt="A Sílex-8 completa" data-en="The complete Sílex-8">A Sílex-8 completa</h2>
+        <p data-pt="Construir a CPU didática com ALU, registradores, memória e conjunto de instruções, executar um programa e explicar as limitações do modelo." data-en="Build the teaching CPU with ALU, registers, memory and an instruction set, run a program and explain the model's limitations.">Construir a CPU didática com ALU, registradores, memória e conjunto de instruções, executar um programa e explicar as limitações do modelo.</p>
+        <p class="conclusao" data-pt="Domínio com 80% ou mais na rubrica e todos os critérios essenciais. Erros críticos não são compensados por XP. Dá para refazer quantas vezes quiser. Certificado de curso livre, com código de validação." data-en="Mastery at 80% or more on the rubric with every essential criterion met. Critical errors aren't offset by XP. You can redo it as many times as you like. A free-course certificate with a validation code.">Domínio com 80% ou mais na rubrica e todos os critérios essenciais. Erros críticos não são compensados por XP. Dá para refazer quantas vezes quiser. Certificado de curso livre, com código de validação.</p>
+      </div>
+      <figure class="rubrica">
+        <figcaption data-pt="Rubrica do GDD (peso de cada dimensão, total 100%)" data-en="GDD rubric (weight of each dimension, 100% total)">Rubrica do GDD (peso de cada dimensão, total 100%)</figcaption>
+        <ul>
+          <li><div class="rub-cab"><span class="rub-nome" data-pt="Compreensão" data-en="Understanding">Compreensão</span><span class="rub-peso">20%</span></div><div class="rub-barra" aria-hidden="true"><span class="w20"></span></div><p class="rub-des" data-pt="Explica conceitos e pré-condições." data-en="Explains concepts and preconditions.">Explica conceitos e pré-condições.</p></li>
+          <li><div class="rub-cab"><span class="rub-nome" data-pt="Aplicação" data-en="Application">Aplicação</span><span class="rub-peso">30%</span></div><div class="rub-barra" aria-hidden="true"><span class="w30"></span></div><p class="rub-des" data-pt="Resolve a tarefa e valida o resultado." data-en="Solves the task and validates the result.">Resolve a tarefa e valida o resultado.</p></li>
+          <li><div class="rub-cab"><span class="rub-nome" data-pt="Transferência" data-en="Transfer">Transferência</span><span class="rub-peso">30%</span></div><div class="rub-barra" aria-hidden="true"><span class="w30"></span></div><p class="rub-des" data-pt="Adapta o método a um problema não visto." data-en="Adapts the method to an unseen problem.">Adapta o método a um problema não visto.</p></li>
+          <li><div class="rub-cab"><span class="rub-nome" data-pt="Justificativa" data-en="Justification">Justificativa</span><span class="rub-peso">20%</span></div><div class="rub-barra" aria-hidden="true"><span class="w20"></span></div><p class="rub-des" data-pt="Comunica limites, escolhas e riscos." data-en="Communicates limits, choices and risks.">Comunica limites, escolhas e riscos.</p></li>
+        </ul>
+      </figure>
+    </div>
+  </section>
+  <section class="publico" aria-labelledby="publico-tit">
+    <div class="wrap publico-in">
+      <div>
+        <p class="rotulo" data-pt="Para quem é" data-en="Who it is for">Para quem é</p>
+        <h2 id="publico-tit" data-pt="Só precisa da conta de mais" data-en="All you need is addition">Só precisa da conta de mais</h2>
+        <p data-pt="Para iniciantes curiosos, estudantes de computação e quem programa sem saber o que acontece dentro da máquina. Não exige eletrônica nem programação." data-en="For curious beginners, computing students and anyone who codes without knowing what happens inside the machine. No electronics or coding required.">Para iniciantes curiosos, estudantes de computação e quem programa sem saber o que acontece dentro da máquina. Não exige eletrônica nem programação.</p>
+        <p data-pt="Acessível por princípio: tudo funciona com teclado, cor e som nunca são o único sinal, toda bancada tem texto, as animações param com “reduzir movimento” e não há cronômetro." data-en="Accessible by design: everything works with a keyboard, colour and sound are never the only signal, every bench has text, animations stop with “reduce motion” and there is no timer.">Acessível por princípio: tudo funciona com teclado, cor e som nunca são o único sinal, toda bancada tem texto, as animações param com “reduzir movimento” e não há cronômetro.</p>
+      </div>
+      <div>
+        <h3 data-pt="Como ele conversa com os outros jogos" data-en="How it fits with the other games">Como ele conversa com os outros jogos</h3>
+        <ul class="fronteiras">
+          <li><a href="/raven-sh/">Raven.sh</a> <span data-pt="Sistemas operacionais e terminal. O Bison.sys mostra o hardware que sustenta a execução." data-en="Operating systems and the terminal. Bison.sys shows the hardware underneath.">Sistemas operacionais e terminal. O Bison.sys mostra o hardware que sustenta a execução.</span></li>
+          <li><a href="/coral-py/">Coral.py</a> <span data-pt="Programação em Python. O Bison.sys explica o que acontece dentro da máquina quando o código roda." data-en="Programming in Python. Bison.sys explains what happens inside the machine when code runs.">Programação em Python. O Bison.sys explica o que acontece dentro da máquina quando o código roda.</span></li>
+          <li><a href="/nautilus-math/">Nautilus.math</a> <span data-pt="Matemática para computação. Bases numéricas e lógica aparecem lá na forma de fórmula." data-en="Math for computing. Number bases and logic appear there as formulas.">Matemática para computação. Bases numéricas e lógica aparecem lá na forma de fórmula.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="rodape">
+  <div class="wrap rodape-in">
+    <div>
+      <p class="marca-rodape"><img src="../img/icone.svg" alt="" width="36" height="36"><span>Bison<em>.sys</em></span></p>
+      <p data-pt="Um jogo da Code Fauna, coleção gratuita e open source de jogos para aprender tecnologia. Projeto de Yury Cavalcante." data-en="A Code Fauna game, a free and open source collection of games to learn technology. A project by Yury Cavalcante.">Um jogo da Code Fauna, coleção gratuita e open source de jogos para aprender tecnologia. Projeto de Yury Cavalcante.</p>
+      <p class="links-rodape"><a href="/code-fauna/" data-pt="Todos os jogos" data-en="All games">Todos os jogos</a> <a href="https://github.com/YUCAVALCANTE/bison-sys">GitHub</a> <a href="/code-fauna/privacidade/" data-pt="Privacidade" data-en="Privacy">Privacidade</a> <a href="/code-fauna/termos/" data-pt="Termos de uso" data-en="Terms of use">Termos de uso</a></p>
+    </div>
+    <div>
+      <p class="mini-tit" data-pt="Referências do currículo" data-en="Curriculum references">Referências do currículo</p>
+      <ul class="refs">
+          <li><a href="https://csed.acm.org/knowledge-areas/" rel="noopener">ACM/IEEE · Computer Science Curricula, knowledge areas</a></li>
+          <li><a href="https://www.nand2tetris.org/" rel="noopener">Nand to Tetris · The Elements of Computing Systems</a></li>
+          <li><a href="https://www.csunplugged.org/en/topics/binary-numbers/" rel="noopener">CS Unplugged · Binary numbers</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="mini-tit" data-pt="Licenças" data-en="Licenses">Licenças</p>
+      <p data-pt="Código sob AGPL-3.0. Textos e arte sob CC BY-NC-SA 4.0: use em aulas e projetos sem fins lucrativos, citando a fonte, mas não venda. Fontes sob SIL OFL." data-en="Code under AGPL-3.0. Text and art under CC BY-NC-SA 4.0: use them in classes and non-profit projects with credit, but don't sell them. Fonts under SIL OFL.">Código sob AGPL-3.0. Textos e arte sob CC BY-NC-SA 4.0: use em aulas e projetos sem fins lucrativos, citando a fonte, mas não venda. Fontes sob SIL OFL.</p>
+      <p class="lema-rodape" lang="en">Different worlds. Different languages. One journey.</p>
+    </div>
+  </div>
+</footer>
+<script src="../js/bison.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Soma binária com vai-um: aula grátis passo a passo · Bison.sys</title>
+<meta name="description" content="Aprenda a somar números binários coluna por coluna, da direita para a esquerda, com o vai-um, do mesmo jeito que se soma na escola. Exercícios interativos com conta armada.">
+<link rel="canonical" href="https://yucavalcante.com/bison-sys/aulas/soma-binaria/">
+<meta name="theme-color" content="#3B2416">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Soma binária com vai-um: aula grátis passo a passo">
+<meta property="og:description" content="Aprenda a somar números binários coluna por coluna, da direita para a esquerda, com o vai-um, do mesmo jeito que se soma na escola. Exercícios interativos com conta armada.">
+<meta property="og:url" content="https://yucavalcante.com/bison-sys/aulas/soma-binaria/">
+<meta property="og:image" content="https://yucavalcante.com/bison-sys/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Soma binária com vai-um: aula grátis passo a passo",
+  "description": "Aprenda a somar números binários coluna por coluna, da direita para a esquerda, com o vai-um, do mesmo jeito que se soma na escola. Exercícios interativos com conta armada.",
+  "url": "https://yucavalcante.com/bison-sys/aulas/soma-binaria/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Vai-um (carry)",
+   "Conta armada"
+  ],
+  "image": "https://yucavalcante.com/bison-sys/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de arquitetura de computadores grátis · Bison.sys",
+   "url": "https://yucavalcante.com/bison-sys/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Bison.sys",
+    "item": "https://yucavalcante.com/bison-sys/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Soma binária com vai-um",
+    "item": "https://yucavalcante.com/bison-sys/aulas/soma-binaria/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Bison<em>.sys</em></span></a>
+    <a class="b-jogar" href="../../#/missao/somar-como-na-escola">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Bison.sys</a> › <a href="../../ementa/#ementa">Mundo 03 · <span lang="en">Arithmetic</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 03 · Somar com fios</p>
+    <h1>Soma binária com vai-um: aula grátis passo a passo</h1>
+    <p class="lead">Aprenda a somar números binários coluna por coluna, da direita para a esquerda, com o vai-um, do mesmo jeito que se soma na escola. Exercícios interativos com conta armada.</p>
+    <p><a class="cta" href="../../#/missao/somar-como-na-escola">Praticar esta aula jogando: “Somar como na escola”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Na escola, 7 + 5 = 12: fica 2 e <strong>vai um</strong> para a casa da esquerda. Em binário é igual, só que a casa “estoura” mais cedo: <strong>1 + 1 = 10</strong> (fica 0, vai 1), porque 2 em binário é 10.</p>
+      <p>São só quatro casos por coluna: 0 + 0 = 0; 0 + 1 = 1; 1 + 1 = 0 e vai 1; e, com o vai-um que chega, <strong>1 + 1 + 1 = 1 e vai 1</strong>. Some da <strong>direita para a esquerda</strong>.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Vai-um (carry)</dt><dd><p>O 1 que passa para a coluna da esquerda quando a soma de uma coluna não cabe nela.</p><p class="ex"><span>No dia a dia:</span> 7 + 5 = 12: fica 2, vai 1.</p><p class="ex"><span>Na Sílex-8:</span> 1 + 1 = 10: fica 0, vai 1.</p></dd></div>
+        <div class="termo"><dt>Conta armada</dt><dd><p>Números um embaixo do outro, alinhados pela direita, somados coluna por coluna.</p><p class="ex"><span>Na Sílex-8:</span> Cada coluna da Sílex-8 tem um peso: 8, 4, 2, 1.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p><strong>0110 + 0011</strong> (6 + 3).</p>
+      <ol>
+        <li>Coluna do 1: 0 + 1 = 1. Fica 1.</li>
+        <li>Coluna do 2: 1 + 1 = 10. Fica 0, vai 1.</li>
+        <li>Coluna do 4: 1 + 0 + 1 (o vai-um) = 10. Fica 0, vai 1.</li>
+        <li>Coluna do 8: 0 + 0 + 1 = 1. Resultado: <strong>1001</strong> = 9. Confere: 6 + 3 = 9.</li>
+      </ol>
+      <p class="conclusao">Sempre dá para conferir convertendo para decimal.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Soma binária: da direita para a esquerda. 0 + 0 = 0; 0 + 1 = 1; 1 + 1 = 0 e vai 1; 1 + 1 + 1 = 1 e vai 1. Um vai-um pode puxar outro. Confira convertendo para decimal.</p>
+      <ul>
+        <li>1 + 1 = 10 em binário: fica 0, vai 1.</li>
+        <li>Sem 1 + 1 em nenhuma coluna, a soma binária é só juntar os 1.</li>
+        <li>Some da direita para a esquerda e leve o vai-um para a próxima coluna: ele pode causar outro.</li>
+        <li>1 + 1 + 1 = 11: fica 1, vai 1.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de mexer na bancada você faz uma previsão e diz o quanto tem certeza. Depois acende lâmpadas, encaixa portas ou soma coluna por coluna, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/missao/somar-como-na-escola">Jogar “Somar como na escola”</a> <a class="cta fantasma" href="../../">Abrir a oficina do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Binary addition with carry: free step-by-step lesson</summary>
+      <div>
+        <p>Learn to add binary numbers column by column, right to left, with the carry, just like adding at school. Interactive exercises with column addition.</p>
+        <p>At school, 7 + 5 = 12: write 2 and <strong>carry one</strong> to the column on the left. Binary is the same, except a column “overflows” sooner: <strong>1 + 1 = 10</strong> (write 0, carry 1), because 2 in binary is 10.</p>
+        <p>There are only four cases per column: 0 + 0 = 0; 0 + 1 = 1; 1 + 1 = 0 carry 1; and, with an incoming carry, <strong>1 + 1 + 1 = 1 carry 1</strong>. Add from <strong>right to left</strong>.</p>
+        <p class="regra">Binary addition: right to left. 0 + 0 = 0; 0 + 1 = 1; 1 + 1 = 0 carry 1; 1 + 1 + 1 = 1 carry 1. One carry can pull another. Check by converting to decimal.</p>
+        <p><a href="../../?lang=en#/missao/somar-como-na-escola">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Bison.sys</h2>
+      <ol>
+        <li><a href="../numeros-binarios/">Mundo 01 · Números binários</a></li>
+        <li><a href="../binario-decimal-hexadecimal/">Mundo 01 · Converter binário, decimal e hexadecimal</a></li>
+        <li><a href="../tabela-ascii/">Mundo 01 · Tabela ASCII</a></li>
+        <li><a href="../portas-logicas-and-or/">Mundo 02 · Portas lógicas E (AND) e OU (OR)</a></li>
+        <li><a href="../porta-not-nand-xor/">Mundo 02 · Portas lógicas NOT, NAND e XOR</a></li>
+        <li><a href="../circuitos-logicos/">Mundo 02 · Circuitos lógicos combinacionais</a></li>
+        <li aria-current="page"><span>Mundo 03 · Soma binária com vai-um</span></li>
+        <li><a href="../meio-somador-somador-completo/">Mundo 03 · Meio-somador e somador completo</a></li>
+        <li><a href="../overflow-complemento-de-dois/">Mundo 03 · Overflow e complemento de dois</a></li>
+        <li><a href="../latch-sr/">Mundo 04 · Latch SR</a></li>
+        <li><a href="../flip-flop-d-clock/">Mundo 04 · Flip-flop D e clock</a></li>
+        <li><a href="../registrador/">Mundo 04 · Registrador</a></li>
+      </ol>
+      <p><a href="../../ementa/">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Bison.sys faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A Sílex-8 é um modelo simplificado, feito para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>
