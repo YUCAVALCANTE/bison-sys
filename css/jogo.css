@@ -622,3 +622,216 @@ hr { border: 0; border-top: 2px dashed var(--madeira); margin: 14px 0; }
   .placar-item { padding: 4px 6px; }
   .idioma button { min-width: 34px; }
 }
+
+/* =====================================================================================
+   A oficina continua abaixo da cena: parede de chapa perfurada, bancada de madeira,
+   cartucho da próxima missão, mostrador do nível, pilha da sequência, chave de atalho
+   e a trilha como a Sílex-8 por dentro (módulos parafusados, chips e trilhas de cobre).
+   ===================================================================================== */
+:root { --parafuso: #A88B68; --chapa: #34261B; --chapa-2: #3E2E21; --cobre-esc: #6B3A1A; }
+
+/* parede: chapa perfurada (pegboard) com a sombra do chão da cena */
+.parede {
+  background:
+    linear-gradient(rgba(0, 0, 0, .35), transparent 28px),
+    radial-gradient(circle at 11px 11px, #120B06 2px, transparent 2.5px) 0 0 / 22px 22px,
+    #241811;
+}
+html.alto-contraste .parede { background: #0E0905; }
+
+/* placa de metal com quatro parafusos nos cantos (cartões da oficina) */
+.placa, .revisao-cartao, .conquistas {
+  border: var(--borda) solid #120B06;
+  background:
+    linear-gradient(var(--parafuso), var(--parafuso)) left 7px top 7px / 5px 5px no-repeat,
+    linear-gradient(var(--parafuso), var(--parafuso)) right 7px top 7px / 5px 5px no-repeat,
+    linear-gradient(var(--parafuso), var(--parafuso)) left 7px bottom 7px / 5px 5px no-repeat,
+    linear-gradient(var(--parafuso), var(--parafuso)) right 7px bottom 7px / 5px 5px no-repeat,
+    linear-gradient(180deg, var(--chapa-2), var(--chapa));
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .07), inset 0 -3px 0 rgba(0, 0, 0, .3), 0 4px 0 var(--noite);
+}
+.revisao-cartao, .conquistas { padding: 22px 24px; }
+
+/* bancada: tampo de madeira com veios, onde ficam o cartucho e o medidor */
+.bancada-inicio {
+  position: relative; margin: 0 -12px 26px; padding: 22px 12px 18px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 22px, rgba(0, 0, 0, .22) 22px 24px),
+    repeating-linear-gradient(90deg, transparent 0 140px, rgba(0, 0, 0, .18) 140px 142px, transparent 142px 300px),
+    linear-gradient(180deg, #6E4A2C, #5A3A22);
+  border: var(--borda) solid #120B06; border-top: 8px solid #7E5634;
+  box-shadow: 0 10px 0 #2A1A0E, 0 14px 0 rgba(0, 0, 0, .35);
+}
+.painel-inicio { grid-template-columns: 1.5fr 1fr; align-items: stretch; }
+
+/* cartucho */
+.cartucho { display: grid; gap: 18px; align-content: center; padding: 0; border: 0; background: none; box-shadow: none; color: var(--creme); text-decoration: none; }
+.cartucho:hover { color: var(--creme); }
+.cartucho-corpo {
+  position: relative; display: grid; padding: 0 18px 0; background: linear-gradient(180deg, #4C3626, #3A281B);
+  box-shadow: inset 4px 0 0 rgba(255, 255, 255, .08), inset -4px 0 0 rgba(0, 0, 0, .3), inset 0 -4px 0 rgba(0, 0, 0, .35), 0 6px 0 #120B06;
+  clip-path: polygon(0 0, calc(100% - 24px) 0, calc(100% - 24px) 8px, calc(100% - 16px) 8px, calc(100% - 16px) 16px, calc(100% - 8px) 16px, calc(100% - 8px) 24px, 100% 24px, 100% 100%, 0 100%);
+  transition: transform .12s steps(2);
+}
+.cartucho:hover .cartucho-corpo, .cartucho:focus-visible .cartucho-corpo { transform: translateY(-4px); }
+.cartucho-topo { display: flex; align-items: center; gap: 10px; height: 30px; background: repeating-linear-gradient(180deg, transparent 0 4px, rgba(0, 0, 0, .3) 4px 6px) 0 8px / calc(100% - 60px) 18px no-repeat; }
+.cartucho-led { width: 10px; height: 10px; margin-left: auto; margin-right: 34px; background: var(--fosforo-esc); box-shadow: 0 0 0 2px #120B06; }
+.cartucho:hover .cartucho-led, .cartucho:focus-visible .cartucho-led { background: var(--fosforo); box-shadow: 0 0 0 2px #120B06, 0 0 10px var(--fosforo); }
+.cartucho-etiqueta {
+  display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; background: var(--creme); color: #2A1A0E;
+  box-shadow: inset 0 0 0 3px #E3D2B8, 0 3px 0 rgba(0, 0, 0, .35);
+}
+.cartucho-glifo { display: grid; place-items: center; width: 54px; height: 54px; flex: none; background: #2A1A0E; color: var(--led); box-shadow: 0 3px 0 #8A6A48; }
+.cartucho-glifo svg { width: 38px; height: 38px; }
+.cartucho-txt { display: grid; gap: 4px; }
+.cartucho .jornada-tag { color: #8A3F12; font-weight: 700; margin: 0; }
+.cartucho .jornada-tit { color: #24170B; }
+.cartucho .jornada-sub { color: #4A3420; }
+.cartucho-contatos { height: 22px; margin: 12px 8px 0; background: repeating-linear-gradient(90deg, #D9A066 0 10px, #9A6A1E 10px 12px, transparent 12px 18px); box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .25); }
+.cartucho .jornada-btn { justify-self: start; margin: 0; }
+
+/* medidor: mostrador analógico, visor de fósforo e pilha */
+.nivel-cartao { display: grid; gap: 10px; align-content: start; padding: 20px 22px; }
+.nivel-cartao .sobre { margin: 0; }
+.mostrador { width: 100%; max-width: 260px; justify-self: center; height: auto; }
+.mostrador-fundo { fill: #EADBC4; stroke: #120B06; stroke-width: 2; }
+.marca-m { fill: #B49C7E; }
+.marca-m.on { fill: var(--cobre); }
+.marca-m.maior { fill: #5A3A22; }
+.marca-m.maior.on { fill: #8A3F12; }
+.marca-n { font: 700 6px var(--mono); fill: #8C7358; }
+.marca-n.on { fill: #24170B; }
+.ponteiro { transform-origin: 50px 50px; transform: rotate(var(--ang, -180deg)); animation: ponteiro-entra 1.1s cubic-bezier(.3, 1.6, .5, 1) both; }
+.ponteiro-haste { fill: #A8321E; }
+.ponteiro-ponta { fill: #A8321E; }
+.eixo { fill: #24170B; }
+.eixo-brilho { fill: var(--parafuso); }
+@keyframes ponteiro-entra { from { transform: rotate(-180deg); } }
+.visor { padding: 10px 12px; background: #0E1F12; border: var(--borda) solid #120B06; box-shadow: inset 0 0 0 2px #1B3A22, inset 0 0 18px rgba(124, 217, 146, .12); }
+.visor .nivel-nome { color: var(--fosforo); margin-bottom: 8px; font-size: 1.35rem; text-shadow: 0 0 8px rgba(124, 217, 146, .35); }
+.visor .nivel-num { background: var(--fosforo); color: #0E1F12; box-shadow: 0 3px 0 var(--fosforo-esc); }
+.visor .xp-barra { border-color: #1B3A22; background: #071009; }
+.visor .xp-barra span { background: repeating-linear-gradient(90deg, var(--fosforo) 0 10px, #4FAF67 10px 12px); }
+.visor-xp { margin: 0; font: 500 .9rem var(--mono); color: #B9EBC5; }
+.pilha-linha { display: flex; align-items: center; gap: 12px; }
+.pilha-linha .small { margin: 0; }
+.pilha { position: relative; display: inline-flex; gap: 2px; padding: 3px; flex: none; border: var(--borda) solid #120B06; background: #120B06; margin-right: 6px; }
+.pilha::after { content: ""; position: absolute; right: -9px; top: 6px; width: 5px; height: 10px; background: #120B06; }
+.celula { width: 7px; height: 16px; background: #2A1C12; }
+.celula.on { background: var(--led); }
+.pilha.carregando .celula.on:last-of-type { animation: carrega 1.2s steps(2) infinite; }
+@keyframes carrega { 50% { background: #FFE19A; } }
+
+/* chave de atalho ("Já sei um pouco") */
+.chave-atalho { display: flex; align-items: center; gap: 16px; padding: 16px 22px; margin: 18px 0 0; color: var(--creme); text-decoration: none; }
+.chave-atalho:hover { color: var(--creme); }
+.chave-atalho b { color: var(--silex); }
+.chave-txt { flex: 1; }
+.chave-atalho .retrato { width: 40px; height: 40px; }
+.alavanca { position: relative; width: 26px; height: 46px; flex: none; background: #120B06; box-shadow: inset 0 0 0 3px #2A1C12; }
+.alavanca-cabo { position: absolute; left: 7px; top: 4px; width: 12px; height: 22px; background: var(--silex); box-shadow: inset -3px 0 0 var(--silex-esc), 0 3px 0 #0B0704; transition: top .12s steps(2); }
+.chave-atalho:hover .alavanca-cabo, .chave-atalho:focus-visible .alavanca-cabo { top: 20px; background: var(--fosforo); box-shadow: inset -3px 0 0 var(--fosforo-esc), 0 3px 0 #0B0704; }
+
+/* atalhos pendurados na chapa */
+.atalho.placa { position: relative; padding: 16px 22px; }
+.atalho.placa::before { content: ""; position: absolute; left: 50%; top: -11px; width: 14px; height: 8px; margin-left: -7px; border: 3px solid var(--parafuso); border-bottom: 0; }
+.atalho.placa:hover { border-color: var(--led); }
+
+/* botões são interruptores: um LED no primário acende ao passar e ao focar */
+.btn.primario::before { content: ""; width: 8px; height: 8px; flex: none; background: #8A5A12; box-shadow: 0 0 0 2px rgba(36, 23, 11, .5); }
+.btn.primario:hover::before, .btn.primario:focus-visible::before, a:hover > .btn.primario::before, a:focus-visible > .btn.primario::before { background: #1F6B32; box-shadow: 0 0 0 2px rgba(36, 23, 11, .5), 0 0 6px var(--fosforo); }
+.btn.primario[disabled]::before { background: var(--madeira); box-shadow: none; }
+
+/* ---------- trilha: a Sílex-8 por dentro ---------- */
+.trilha-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 4px; }
+.trilha-cab .trilha-tit { margin: 0; }
+.trilha-cab .small { margin: 0; }
+.trilha-lista { gap: 16px; }
+.trilha-lista > .ato h2 { border: 0; padding: 0; margin: 16px 0 0; }
+.fita { display: inline-block; padding: 6px 14px; background: var(--creme-2); color: #2A1A0E; font: 700 .85rem var(--mono); letter-spacing: .1em; box-shadow: 3px 3px 0 rgba(0, 0, 0, .35); }
+.trilha-lista > .ato:first-child h2 { margin-top: 6px; }
+
+.modulo-placa { padding: 22px 26px 24px; }
+.modulo-placa .mundo-cab { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; margin-bottom: 18px; }
+.modulo-placa .mundo-glifo { width: 60px; height: 60px; background: #120B06; border: var(--borda) solid #5A3A22; box-shadow: inset 0 0 0 3px #2A1C12; }
+.modulo-placa.meio .mundo-glifo { border-color: var(--led-esc); }
+.modulo-placa.completo .mundo-glifo { border-color: var(--fosforo-esc); color: var(--fosforo); box-shadow: inset 0 0 0 3px #173A22, 0 0 12px rgba(124, 217, 146, .25); }
+.mundo-info h3 { margin: 0 0 4px; }
+.mundo-info .mundo-resumo { margin: 0; }
+.mundo-leds { display: grid; justify-items: end; gap: 6px; }
+.leds { display: flex; gap: 6px; padding: 5px 6px; background: #120B06; }
+.led-m { width: 12px; height: 12px; background: #3A2A1C; }
+.led-m.on { background: var(--fosforo); box-shadow: 0 0 8px rgba(124, 217, 146, .55); }
+.mundo-leds .mundo-prog { white-space: nowrap; }
+
+/* chips das missões ligados por uma trilha de cobre */
+.slots { --fio: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 0; position: relative; }
+.slots::before { content: ""; position: absolute; left: 16%; right: 16%; top: 34px; height: 6px; background: repeating-linear-gradient(90deg, var(--cobre-esc) 0 10px, #4A2A14 10px 12px); }
+.slots::after { content: ""; position: absolute; left: 16%; top: 34px; height: 6px; width: calc(68% * var(--fio)); background: repeating-linear-gradient(90deg, var(--led) 0 10px, #E0A43A 10px 12px); box-shadow: 0 0 8px rgba(242, 181, 68, .45); }
+.modulo-placa.completo .slots::after { background: repeating-linear-gradient(90deg, var(--fosforo) 0 10px, #4FAF67 10px 12px); box-shadow: 0 0 8px rgba(124, 217, 146, .45); }
+.slot { position: relative; z-index: 1; }
+.slot .degrau-link { display: grid; justify-items: center; align-content: start; gap: 10px; height: 100%; min-height: 0; padding: 0 8px 14px; text-align: center; background: #241811; border: var(--borda) solid #120B06; box-shadow: 0 4px 0 #0B0704; }
+.slot a.degrau-link:hover { background: #2E1F15; }
+.slot a.degrau-link:hover b { text-decoration: underline; }
+.slot .chip { margin-top: 12px; width: 52px; height: 52px; background: var(--led); border: var(--borda) solid #120B06; box-shadow: 0 4px 0 var(--led-esc); }
+.slot .chip::after { content: ""; position: absolute; top: 6px; bottom: 6px; left: -12px; right: -12px; z-index: auto; pointer-events: none;
+  background: repeating-linear-gradient(180deg, var(--parafuso) 0 4px, transparent 4px 8px) left top / 7px 100% no-repeat, repeating-linear-gradient(180deg, var(--parafuso) 0 4px, transparent 4px 8px) right top / 7px 100% no-repeat; }
+.modulo-placa { position: relative; }
+.modulo-placa + .modulo-placa::before { content: ""; position: absolute; left: 52px; top: -22px; width: 10px; height: 20px; background: #120B06; box-shadow: 30px 0 0 #6B3A1A; }
+.modulo-placa.completo + .modulo-placa::before { box-shadow: 30px 0 0 var(--fosforo-esc); }
+.slot.concluida .chip { background: var(--fosforo); box-shadow: 0 4px 0 var(--fosforo-esc), 0 0 12px rgba(124, 217, 146, .4); }
+.slot.andamento .chip { background: var(--ambar); }
+.slot.trancada .chip { background: #2A1C12; color: var(--apagado); box-shadow: 0 4px 0 #0B0704; }
+.slot.trancada .chip::after { opacity: .45; }
+.slot.trancada .degrau-link { background: #1E140D; }
+.slot .degrau-txt b { font-size: 1rem; }
+.slot .degrau-txt span { display: block; margin-top: 2px; font-size: .86rem; }
+.slot.aqui .degrau-link { border-color: var(--led); }
+.slot .degrau-aqui { position: absolute; top: -18px; right: -6px; margin: 0; }
+.slot .degrau-aqui .retrato { width: 40px; height: 40px; }
+
+/* prateleira dos mundos que ainda não chegaram: módulos sob a lona */
+.prateleira { padding: 0 0 12px; border-bottom: 8px solid #5A3A22; box-shadow: 0 6px 0 #2A1A0E; }
+.lonas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.mundo.futuro.lona-placa {
+  padding: 14px 16px; border: var(--borda) solid #120B06; box-shadow: 0 4px 0 var(--noite);
+  background: repeating-linear-gradient(135deg, #4D3B2A 0 14px, #463525 14px 28px);
+}
+.lona-placa .mundo-cab { display: flex; gap: 12px; align-items: center; margin: 0; }
+.lona-placa .mundo-glifo { width: 44px; height: 44px; background: #2A1C12; border: var(--borda) solid #120B06; color: #C9AE8A; }
+.lona-placa .mundo-glifo svg { width: 28px; height: 28px; }
+.lona-placa h3 { margin: 0 0 2px; font-size: 1.02rem; }
+.lona-placa .mundo-n { color: var(--creme-2); }
+.lona-placa .mundo-resumo { margin: 0; font-size: .9rem; color: var(--creme); }
+.lona-placa .selo-breve { display: table; margin-top: 6px;  background: #2A1C12; border-color: #120B06; color: var(--creme-2); }
+.lona-placa .planejadas { padding: 0; margin-top: 10px; }
+.planejadas summary { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; cursor: pointer; font: 700 .88rem var(--mono); color: var(--led); }
+.planejadas summary::marker { content: ""; }
+.planejadas summary::before { content: "▸"; }
+.planejadas[open] summary::before { content: "▾"; }
+.planejadas[open] { background: rgba(18, 11, 6, .82); margin: 10px -8px 0; padding: 4px 8px 10px; }
+.planejadas[open] .small { color: var(--creme); margin: 6px 0; }
+.planejadas[open] li { border-color: var(--madeira-2); color: var(--creme); }
+
+@media (max-width: 760px) {
+  .bancada-inicio { margin: 0 -8px 22px; padding: 16px 8px 14px; }
+  .painel-inicio { grid-template-columns: 1fr; }
+  .cartucho-corpo { padding: 0 10px; }
+  .cartucho-etiqueta { padding: 12px; gap: 10px; }
+  .cartucho-glifo { width: 44px; height: 44px; }
+  .cartucho-glifo svg { width: 30px; height: 30px; }
+  .cartucho .jornada-btn { justify-self: stretch; }
+  .modulo-placa { padding: 18px 16px 20px; }
+  .modulo-placa .mundo-cab { grid-template-columns: auto 1fr; }
+  .mundo-leds { grid-column: 1 / -1; justify-items: start; grid-auto-flow: column; align-items: center; justify-content: start; gap: 10px; }
+  .slots { grid-template-columns: 1fr; gap: 10px; }
+  .slots::before, .slots::after { left: 37px; right: auto; top: 30px; bottom: 30px; width: 6px; height: auto; background: repeating-linear-gradient(180deg, var(--cobre-esc) 0 10px, #4A2A14 10px 12px); }
+  .slots::after { bottom: auto; height: calc((100% - 60px) * var(--fio)); background: repeating-linear-gradient(180deg, var(--led) 0 10px, #E0A43A 10px 12px); }
+  .modulo-placa.completo .slots::after { background: repeating-linear-gradient(180deg, var(--fosforo) 0 10px, #4FAF67 10px 12px); }
+  .slot .degrau-link { grid-auto-flow: column; grid-template-columns: auto 1fr; justify-items: start; align-items: center; text-align: left; padding: 8px 14px 8px 10px; gap: 14px; }
+  .slot .chip { margin: 0; width: 46px; height: 46px; }
+  .slot .degrau-aqui { top: 50%; right: 6px; margin-top: -20px; }
+  .slot.aqui .degrau-txt { padding-right: 40px; }
+  .chave-atalho { padding: 14px 16px; gap: 12px; }
+  .chave-atalho .retrato { display: none; }
+}

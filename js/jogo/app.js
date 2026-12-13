@@ -184,6 +184,41 @@ function cenaOficina() {
   return svg;
 }
 
+// ---------- medidor da oficina: o nível é um mostrador analógico em pixel, a sequência é uma pilha carregando ----------
+const XP_MAX = NIVEIS[NIVEIS.length - 1].xp;
+function medidor(total, nv, seq) {
+  const C0 = { x: 50, y: 50 }, R = 38;
+  const dial = s('svg', { viewBox: '0 0 100 58', class: 'mostrador', 'aria-hidden': 'true', 'shape-rendering': 'crispEdges' });
+  dial.append(s('rect', { x: 4, y: 4, width: 92, height: 50, class: 'mostrador-fundo' }));
+  const frac = Math.min(1, total / XP_MAX);
+  for (let i = 0; i <= 30; i++) {
+    const a = Math.PI * (1 - i / 30), maior = NIVEIS.some(n => Math.round((n.xp / XP_MAX) * 30) === i);
+    const tam = maior ? 4 : 2, r = maior ? R - 1 : R;
+    dial.append(s('rect', { x: Math.round(C0.x + Math.cos(a) * r - tam / 2), y: Math.round(C0.y - Math.sin(a) * r - tam / 2), width: tam, height: tam,
+      class: `marca-m ${i / 30 <= frac ? 'on' : ''} ${maior ? 'maior' : ''}` }));
+  }
+  NIVEIS.forEach((n, k) => {
+    const a = Math.PI * (1 - n.xp / XP_MAX);
+    const t = s('text', { x: Math.round(C0.x + Math.cos(a) * (R - 9)), y: Math.round(C0.y - Math.sin(a) * (R - 9)) + 2, class: `marca-n ${k <= nv.k ? 'on' : ''}`, 'text-anchor': 'middle' });
+    t.textContent = k + 1;
+    dial.append(t);
+  });
+  const ponteiro = s('g', { class: 'ponteiro' }, s('rect', { x: 50, y: 49, width: 31, height: 2, class: 'ponteiro-haste' }), s('rect', { x: 78, y: 48, width: 4, height: 4, class: 'ponteiro-ponta' }));
+  ponteiro.style.setProperty('--ang', `${-180 * (1 - frac)}deg`);
+  dial.append(ponteiro, s('rect', { x: 46, y: 46, width: 8, height: 8, class: 'eixo' }), s('rect', { x: 48, y: 48, width: 4, height: 4, class: 'eixo-brilho' }));
+  const cel = Math.min(seq, 7);
+  return h('section', { class: 'nivel-cartao placa', 'aria-labelledby': 'nv-t' },
+    h('p', { class: 'sobre', id: 'nv-t' }, L('Seu nível', 'Your level')),
+    dial,
+    h('div', { class: 'visor' },
+      h('p', { class: 'nivel-nome' }, h('span', { class: 'nivel-num' }, nv.k + 1), nv.nome),
+      h('div', { class: 'xp-barra', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(nv.pct), 'aria-label': L('Progresso até o próximo nível', 'Progress to the next level') }, h('span', { style: `width:${nv.pct}%` })),
+      h('p', { class: 'visor-xp' }, nv.prox ? L(`${total} XP · faltam ${nv.falta} para ${nv.prox.pt}`, `${total} XP · ${nv.falta} to ${nv.prox.en}`) : L(`${total} XP · nível máximo`, `${total} XP · top level`))),
+    h('div', { class: 'pilha-linha' },
+      h('span', { class: `pilha ${seq ? 'carregando' : ''}`, 'aria-hidden': 'true' }, Array.from({ length: 7 }, (_, i) => h('span', { class: `celula ${i < cel ? 'on' : ''}` }))),
+      h('span', { class: 'small' }, seq ? L(`${seq} ${seq === 1 ? 'dia seguido' : 'dias seguidos'}: a pilha carrega um gomo por dia`, `${seq} ${seq === 1 ? 'day in a row' : 'days in a row'}: the battery gains a cell each day`) : L('Jogue hoje para começar a carregar a pilha', 'Play today to start charging the battery'))));
+}
+
 // ---------- oficina (tela inicial) ----------
 function telaInicio() {
   const st = E.estado();
@@ -203,85 +238,104 @@ function telaInicio() {
     : seq > 1 ? L(`${seq} dias seguidos na oficina! A Sílex-8 agradece.`, `${seq} days in a row at the workshop! The Sílex-8 thanks you.`)
     : L('Que bom ver você de volta. A bancada está do jeito que você deixou.', 'Good to see you back. The bench is just as you left it.');
 
+  // A próxima missão é um cartucho pronto para encaixar na Sílex-8: etiqueta com o mundo, contatos dourados embaixo.
+  const glifoMundo = n => h('span', { class: 'cartucho-glifo', 'aria-hidden': 'true' }, s('svg', { viewBox: '0 0 12 12', 'shape-rendering': 'crispEdges' }, s('use', { href: `img/glifos.svg#g${n}` })));
+  const cartucho = (href, tag, tit, sub, rotulo, n) => h('a', { class: 'jornada cartucho', href },
+    h('span', { class: 'cartucho-corpo' },
+      h('span', { class: 'cartucho-topo', 'aria-hidden': 'true' }, h('span', { class: 'cartucho-led' })),
+      h('span', { class: 'cartucho-etiqueta' }, glifoMundo(n),
+        h('span', { class: 'cartucho-txt' }, h('span', { class: 'jornada-tag' }, tag), h('span', { class: 'jornada-tit' }, tit), sub ? h('span', { class: 'jornada-sub' }, sub) : null)),
+      h('span', { class: 'cartucho-contatos', 'aria-hidden': 'true' })),
+    h('span', { class: 'btn primario grande jornada-btn' }, rotulo, h('span', { 'aria-hidden': 'true' }, ' ▸')));
   const cartao = alvo
-    ? h('a', { class: 'jornada', href: `#/missao/${alvo}` },
-        h('span', { class: 'jornada-tag' }, !comecou ? L('Primeira missão', 'First mission') : emAndamento ? t('continuarDeOnde') : L('Próxima missão', 'Next mission')),
-        h('span', { class: 'jornada-tit' }, tx(C.missoes[alvo].titulo)),
-        h('span', { class: 'jornada-sub' }, `${t('mundo', { n: C.missoes[alvo].mundo })} · ${tx(C.mundos.find(m => m.numero === C.missoes[alvo].mundo).tema)} · ${L('missão', 'mission')} ${idxAlvo}/${C.ordem.length}`),
-        h('span', { class: 'btn primario grande jornada-btn' }, !comecou ? L('Começar a jornada', 'Start the journey') : L('Continuar', 'Continue'), h('span', { 'aria-hidden': 'true' }, ' ▸')))
-    : h('a', { class: 'jornada', href: '#/certificado' },
-        h('span', { class: 'jornada-tag' }, L('Tudo pronto', 'All done')),
-        h('span', { class: 'jornada-tit' }, L('Você religou os quatro módulos!', 'You switched on all four modules!')),
-        h('span', { class: 'btn primario grande jornada-btn' }, L('Ver o certificado', 'See the certificate')));
+    ? cartucho(`#/missao/${alvo}`, !comecou ? L('Primeira missão', 'First mission') : emAndamento ? t('continuarDeOnde') : L('Próxima missão', 'Next mission'),
+        tx(C.missoes[alvo].titulo),
+        `${t('mundo', { n: C.missoes[alvo].mundo })} · ${tx(C.mundos.find(m => m.numero === C.missoes[alvo].mundo).tema)} · ${L('missão', 'mission')} ${idxAlvo}/${C.ordem.length}`,
+        !comecou ? L('Começar a jornada', 'Start the journey') : L('Continuar', 'Continue'), C.missoes[alvo].mundo)
+    : cartucho('#/certificado', L('Tudo pronto', 'All done'), L('Você religou os quatro módulos!', 'You switched on all four modules!'), null, L('Ver o certificado', 'See the certificate'), '04');
 
   limpar(raiz).append(h('div', { class: 'inicio' },
     h('section', { class: 'heroi' },
       cenaOficina(),
       h('div', { class: 'heroi-fala envelope' }, h('div', { class: 'balao-pixel' }, h('p', { class: 'fala-quem' }, 'Bison'), h('p', {}, falaBison)))),
-    h('div', { class: 'envelope inicio-corpo' },
+    h('div', { class: 'parede' }, h('div', { class: 'envelope inicio-corpo' },
       h('h1', { class: 'visualmente-oculto', tabindex: '-1' }, L('Bison.sys: a oficina', 'Bison.sys: the workshop')),
       trava ? h('div', { class: 'retorno retorno-aviso aviso-trava', role: 'status' },
         h('p', { class: 'retorno-titulo' }, L(`“${tx(C.missoes[trava].titulo)}” ainda está trancada`, `“${tx(C.missoes[trava].titulo)}” is still locked`)),
         h('p', {}, L(`Ela fica no Mundo ${C.missoes[trava].mundo}, e as missões abrem em ordem. Se você já conhece o começo, faça o teste rápido e pule direto.`, `It's in World ${C.missoes[trava].mundo}, and missions open in order. If you already know the basics, take the quick test and skip ahead.`)),
         h('div', { class: 'acoes esq' }, h('a', { class: 'btn primario', href: '#/diagnostico' }, L('Já sei um pouco: fazer o teste', 'I know a bit: take the test')))) : null,
-      h('div', { class: 'painel-inicio' },
-        cartao,
-        h('section', { class: 'nivel-cartao', 'aria-labelledby': 'nv-t' },
-          h('p', { class: 'sobre', id: 'nv-t' }, L('Seu nível', 'Your level')),
-          h('p', { class: 'nivel-nome' }, h('span', { class: 'nivel-num' }, nv.k + 1), nv.nome),
-          h('div', { class: 'xp-barra', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(nv.pct), 'aria-label': L('Progresso até o próximo nível', 'Progress to the next level') }, h('span', { style: `width:${nv.pct}%` })),
-          h('p', { class: 'small' }, nv.prox ? L(`${total} XP · faltam ${nv.falta} para ${nv.prox.pt}`, `${total} XP · ${nv.falta} to ${nv.prox.en}`) : L(`${total} XP · nível máximo`, `${total} XP · top level`)),
-          h('p', { class: 'small seq-linha' }, h('span', { class: 'ico-fogo', 'aria-hidden': 'true' }), seq ? L(` ${seq} ${seq === 1 ? 'dia seguido' : 'dias seguidos'}`, ` ${seq} ${seq === 1 ? 'day in a row' : 'days in a row'}`) : L(' Jogue hoje para começar uma sequência', ' Play today to start a streak')))),
-      !comecou ? h('a', { class: 'ja-sei', href: '#/diagnostico' }, retrato('quartzo'),
-        h('span', {}, h('b', {}, L('Já sei um pouco', 'I know a bit')), h('span', {}, L('Faça um teste rápido e pule o que já domina.', 'Take a quick test and skip what you already know.')))) : null,
+      h('div', { class: 'bancada-inicio' },
+        h('div', { class: 'painel-inicio' }, cartao, medidor(total, nv, seq)),
+        !comecou ? h('a', { class: 'ja-sei chave-atalho placa', href: '#/diagnostico' },
+          h('span', { class: 'alavanca', 'aria-hidden': 'true' }, h('span', { class: 'alavanca-cabo' })),
+          h('span', { class: 'chave-txt' }, h('b', {}, L('Já sei um pouco', 'I know a bit')), h('span', {}, L('Puxe a chave de atalho: um teste rápido pula o que você já domina.', 'Pull the shortcut lever: a quick test skips what you already know.'))),
+          retrato('quartzo')) : null),
       comecou ? cartaoRevisao(C) : null,
       trilha(),
       h('div', { class: 'atalhos' },
-        h('a', { class: 'atalho', href: '#/diario' }, h('span', { class: 'ico-livro', 'aria-hidden': 'true' }), h('span', {}, h('b', {}, t('diario')), h('span', {}, L('As regras que você já descobriu', 'The rules you have found')))),
-        h('a', { class: 'atalho', href: 'ementa/' }, h('span', { class: 'ico-mapa', 'aria-hidden': 'true' }), h('span', {}, h('b', {}, L('Ementa', 'Syllabus')), h('span', {}, L('Os 12 mundos, para quem ensina e quem aprende', 'The 12 worlds, for teachers and learners'))))),
+        h('a', { class: 'atalho placa', href: '#/diario' }, h('span', { class: 'ico-livro', 'aria-hidden': 'true' }), h('span', {}, h('b', {}, t('diario')), h('span', {}, L('As regras que você já descobriu', 'The rules you have found')))),
+        h('a', { class: 'atalho placa', href: 'ementa/' }, h('span', { class: 'ico-mapa', 'aria-hidden': 'true' }), h('span', {}, h('b', {}, L('Ementa', 'Syllabus')), h('span', {}, L('Os 12 mundos, para quem ensina e quem aprende', 'The 12 worlds, for teachers and learners'))))),
       secaoConquistas(C, st),
       h('footer', { class: 'rodape-jogo' }, h('p', {}, t('rodape'), ' ', h('a', { href: 'ementa/' }, L('Ementa completa', 'Full syllabus')), ' · ',
         h('a', { href: '/code-fauna/privacidade/' + L('', '#en') }, L('Privacidade', 'Privacy')), ' · ',
         h('a', { href: '/code-fauna/termos/' + L('', '#en') }, L('Termos de uso', 'Terms of use')), ' · ',
-        h('a', { href: 'https://github.com/YUCAVALCANTE/bison-sys' }, L('Código no GitHub', 'Code on GitHub')))))));
+        h('a', { href: 'https://github.com/YUCAVALCANTE/bison-sys' }, L('Código no GitHub', 'Code on GitHub'))))))));
 }
 
-// Trilha: todos os 12 mundos, com as missões como degraus. Mundos 05 a 12 aparecem trancados, com as missões planejadas.
+// Trilha: a Sílex-8 por dentro. Cada mundo pronto é um módulo parafusado no rack, com as missões como chips ligados
+// por uma trilha de cobre que acende conforme a pessoa avança. Os mundos 05 a 12 ficam numa prateleira, sob a lona,
+// com as missões planejadas num "ver o que vem".
 function trilha() {
   const st = E.estado();
   const alvo = proximaMissao();
   const atos = [L('Ato I · Do bit à decisão', 'Act I · From bit to decision'), L('Ato II · A máquina pensa', 'Act II · The machine thinks'), L('Ato III · A máquina fala com o mundo', 'Act III · The machine talks to the world'), L('Ato IV · A máquina inteira', 'Act IV · The whole machine')];
-  let atoAtual = 0, n = 0;
-  const itens = [];
-  C.mundos.forEach(m => {
-    if (m.ato !== atoAtual) { atoAtual = m.ato; itens.push(h('li', { class: 'ato' }, h('h2', {}, atos[m.ato - 1] || ''))); }
-    const pronto = m.missoes.length > 0;
+  const glifo = n => h('span', { class: 'mundo-glifo' }, s('svg', { viewBox: '0 0 12 12', 'aria-hidden': 'true', 'shape-rendering': 'crispEdges' }, s('use', { href: `img/glifos.svg#g${n}` })));
+  let n = 0;
+  const modulo = m => {
     const feitos = m.missoes.filter(id => st.missoes[id]?.concluida).length;
     const lib = st.liberado?.[m.numero];
-    const cab = h('div', { class: 'mundo-cab' },
-      h('span', { class: 'mundo-glifo' }, s('svg', { viewBox: '0 0 12 12', 'aria-hidden': 'true', 'shape-rendering': 'crispEdges' }, s('use', { href: `img/glifos.svg#g${m.numero}` }))),
-      h('div', {}, h('h3', {}, h('span', { class: 'mundo-n' }, t('mundo', { n: m.numero })), ' ', h('span', { lang: 'en' }, m.nome), ' · ', tx(m.tema)),
-        h('p', { class: 'mundo-resumo' }, tx(m.resumo)),
-        h('p', { class: 'mundo-prog' }, pronto ? L(`${feitos} de ${m.missoes.length} missões`, `${feitos} of ${m.missoes.length} missions`) + (lib && feitos < m.missoes.length ? L(' · liberado pelo teste', ' · unlocked by the test') : '') : h('span', { class: 'selo-breve' }, t('emBreve')))));
-    const degraus = pronto
-      ? m.missoes.map(id => {
-          n++;
-          const sm = statusMissao(id);
-          const aqui = id === alvo;
-          const conteudo = [h('span', { class: 'degrau-no', 'aria-hidden': 'true' }, sm.classe === 'concluida' ? '★' : sm.classe === 'trancada' ? '' : n),
-            h('span', { class: 'degrau-txt' }, h('b', {}, tx(C.missoes[id].titulo)), h('span', {}, sm.texto)),
-            aqui ? h('span', { class: 'degrau-aqui', 'aria-hidden': 'true' }, retrato('bison')) : null];
-          return h('li', { class: `degrau ${sm.classe} ${aqui ? 'aqui' : ''}` }, sm.classe === 'trancada'
-            ? h('span', { class: 'degrau-link', 'aria-disabled': 'true' }, ...conteudo, h('span', { class: 'visualmente-oculto' }, L(' (trancada)', ' (locked)')))
-            : h('a', { class: 'degrau-link', href: `#/missao/${id}`, 'aria-current': aqui ? 'step' : null }, ...conteudo));
-        })
-      : null;
-    const lista = pronto ? h('ol', { class: 'degraus' }, degraus)
-      : h('div', { class: 'planejadas' }, h('p', { class: 'small' }, L('Missões planejadas:', 'Planned missions:')), h('ul', {}, (m.planejadas || []).map(p => h('li', {}, tx(p)))));
-    itens.push(h('li', { class: `mundo ${pronto ? '' : 'futuro'} ${pronto && feitos === m.missoes.length ? 'completo' : ''}`, id: `mundo-${m.numero}` }, cab, lista));
+    const completo = feitos === m.missoes.length;
+    const slots = h('ol', { class: 'degraus slots' }, m.missoes.map(id => {
+      n++;
+      const sm = statusMissao(id);
+      const aqui = id === alvo;
+      const conteudo = [h('span', { class: 'degrau-no chip', 'aria-hidden': 'true' }, sm.classe === 'concluida' ? '★' : sm.classe === 'trancada' ? '' : n),
+        h('span', { class: 'degrau-txt' }, h('b', {}, tx(C.missoes[id].titulo)), h('span', {}, sm.texto)),
+        aqui ? h('span', { class: 'degrau-aqui', 'aria-hidden': 'true' }, retrato('bison')) : null];
+      return h('li', { class: `degrau slot ${sm.classe} ${aqui ? 'aqui' : ''}` }, sm.classe === 'trancada'
+        ? h('span', { class: 'degrau-link', 'aria-disabled': 'true' }, ...conteudo, h('span', { class: 'visualmente-oculto' }, L(' (trancada)', ' (locked)')))
+        : h('a', { class: 'degrau-link', href: `#/missao/${id}`, 'aria-current': aqui ? 'step' : null }, ...conteudo));
+    }));
+    slots.style.setProperty('--fio', String(m.missoes.length > 1 ? Math.min(1, feitos / (m.missoes.length - 1)) : 0));
+    return h('li', { class: `mundo modulo-placa placa ${completo ? 'completo' : feitos ? 'meio' : ''}`, id: `mundo-${m.numero}` },
+      h('div', { class: 'mundo-cab' }, glifo(m.numero),
+        h('div', { class: 'mundo-info' }, h('h3', {}, h('span', { class: 'mundo-n' }, t('mundo', { n: m.numero })), ' ', h('span', { lang: 'en' }, m.nome), ' · ', tx(m.tema)),
+          h('p', { class: 'mundo-resumo' }, tx(m.resumo))),
+        h('div', { class: 'mundo-leds' },
+          h('span', { class: 'leds', 'aria-hidden': 'true' }, m.missoes.map(id => h('span', { class: `led-m ${st.missoes[id]?.concluida ? 'on' : ''}` }))),
+          h('p', { class: 'mundo-prog' }, L(`${feitos} de ${m.missoes.length} missões`, `${feitos} of ${m.missoes.length} missions`) + (lib && feitos < m.missoes.length ? L(' · liberado pelo teste', ' · unlocked by the test') : '')))),
+      slots);
+  };
+  const lona = m => h('li', { class: 'mundo futuro lona-placa', id: `mundo-${m.numero}` },
+    h('div', { class: 'mundo-cab' }, glifo(m.numero),
+      h('div', { class: 'mundo-info' }, h('h3', {}, h('span', { class: 'mundo-n' }, t('mundo', { n: m.numero })), ' ', h('span', { lang: 'en' }, m.nome)),
+        h('p', { class: 'mundo-resumo' }, tx(m.tema), h('span', { class: 'selo-breve' }, t('emBreve'))))),
+    (m.planejadas || []).length ? h('details', { class: 'planejadas' }, h('summary', {}, m.planejadas.length === 1 ? L('1 missão planejada', '1 planned mission') : L(`${m.planejadas.length} missões planejadas`, `${m.planejadas.length} planned missions`)),
+      h('p', { class: 'small' }, tx(m.resumo)),
+      h('ul', {}, m.planejadas.map(p => h('li', {}, tx(p))))) : null);
+  const itens = [];
+  [1, 2, 3, 4].forEach(ato => {
+    const ms = C.mundos.filter(m => m.ato === ato);
+    if (!ms.length) return;
+    const prontos = ms.filter(m => m.missoes.length), futuros = ms.filter(m => !m.missoes.length);
+    itens.push(h('li', { class: 'ato' }, h('h2', {}, h('span', { class: 'fita' }, atos[ato - 1]))));
+    prontos.forEach(m => itens.push(modulo(m)));
+    if (futuros.length) itens.push(h('li', { class: 'prateleira' }, h('ul', { class: 'lonas' }, futuros.map(lona))));
   });
   return h('section', { class: 'trilha', 'aria-labelledby': 'trilha-t' },
-    h('h2', { id: 'trilha-t', class: 'trilha-tit' }, L('Sua trilha pela máquina', 'Your trail through the machine')),
+    h('div', { class: 'trilha-cab' },
+      h('h2', { id: 'trilha-t', class: 'trilha-tit' }, L('Sua trilha pela máquina', 'Your trail through the machine')),
+      h('p', { class: 'small' }, L('Cada módulo que você religa acende na Sílex-8 lá em cima.', 'Every module you switch back on lights up in the Sílex-8 above.'))),
     h('ol', { class: 'trilha-lista' }, itens));
 }
 
@@ -370,6 +424,11 @@ async function iniciar() {
   addEventListener('hashchange', rota);
   rota();
   iniciarMetricas();
+  // na oficina, todo controle é um interruptor: estalo de relé ao apertar (as missões têm os próprios sons)
+  raiz.addEventListener('pointerdown', e => {
+    if (document.body.classList.contains('em-missao')) return;
+    if (e.target.closest('a.jornada, .chave-atalho, a.degrau-link, .atalho, .btn, summary')) som.rele();
+  });
   addEventListener('pointerdown', () => tocarAmbiente(E.estado().ajustes.ambiente && E.estado().ajustes.som !== false), { once: true });
   iniciarConta(() => {
     const tela = (location.hash.match(/^#\/([\w-]+)/) || [])[1];
