@@ -133,7 +133,6 @@ def pagina():
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="{URL}">
 <link rel="alternate" hreflang="pt-BR" href="{URL}">
-<link rel="alternate" hreflang="en" href="{URL}?lang=en">
 <link rel="icon" href="../img/icone.svg" type="image/svg+xml">
 <link rel="icon" href="../img/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
