@@ -56,6 +56,7 @@ Os geradores têm `--conferir`, usado no CI para garantir que os arquivos gerado
 - Código: [GNU AGPL-3.0](LICENSE).
 - Conteúdo, textos e arte: [CC BY-NC-SA 4.0](LICENSE-CONTEUDO).
 - Fontes Pixelify Sans, Atkinson Hyperlegible e IBM Plex Mono: SIL Open Font License (em `fontes/`).
+- supabase-js 2.119.2 (só para a conta opcional): MIT, em `js/vendor/`.
 - Nomes e logos da Code Fauna seguem a [política de marca](https://github.com/YUCAVALCANTE/code-fauna/blob/main/MARCA.md).
 
 A referência oficial é o GDD conceitual, no hub da Code Fauna: [docs/gdd/bison-sys.md](https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/bison-sys.md).
