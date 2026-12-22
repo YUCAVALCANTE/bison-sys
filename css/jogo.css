@@ -138,9 +138,9 @@ body.em-missao .topo { display: none; }
 
 /* ---------- oficina (início) ---------- */
 .heroi { position: relative; border-bottom: var(--borda) solid var(--couro); background: var(--noite); }
-.heroi { background: #2A1C12; }
+.heroi { background: #123336; }
 .cena { width: 100%; max-width: 900px; margin: 0 auto; height: auto; aspect-ratio: 320 / 150; max-height: 420px; }
-.cena .pedra { fill: #2A1C12; }
+.cena .pedra { fill: #1C4A4C; }
 .cena .chao { fill: #3A2516; }
 .cena .tabua { fill: #2A1A0E; }
 .cena .janela { fill: #1B2A3D; }
@@ -271,7 +271,7 @@ a.degrau-link:hover b { text-decoration: underline; text-underline-offset: .2em;
 .rodape-jogo a { display: inline-block; padding: 6px 0; }
 
 /* ---------- missão em tela focada ---------- */
-.tela-missao { min-height: 100vh; display: flex; flex-direction: column; }
+.tela-missao { isolation: isolate; min-height: 100vh; display: flex; flex-direction: column; }
 .missao-barra { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 14px; padding: 10px max(16px, calc((100vw - 900px) / 2)); background: rgba(23, 15, 9, .96); border-bottom: var(--borda) solid var(--couro); }
 .missao-fechar { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; color: var(--creme-2); text-decoration: none; font: 700 1.3rem var(--pixel); border: 2px solid var(--linha-forte); }
 .missao-fechar:hover { color: var(--creme); border-color: var(--led); }
@@ -279,8 +279,8 @@ a.degrau-link:hover b { text-decoration: underline; text-underline-offset: .2em;
 .missao-onde { margin: 0 0 6px; font: 500 .8rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ambar); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .missao-progresso { height: 14px; background: var(--noite); border: 2px solid var(--madeira); }
 .missao-progresso span { display: block; height: 100%; width: 0; background: repeating-linear-gradient(90deg, var(--fosforo) 0 12px, #5FC277 12px 14px); transition: width .4s steps(6); }
-.missao-corpo { flex: 1; outline: none; }
-.missao-palco { max-width: 900px; margin: 0 auto; padding: 26px 20px 140px; }
+.missao-corpo { flex: 1; outline: none; display: flex; flex-direction: column; }
+.missao-palco { width: 100%; max-width: 900px; margin: 0 auto; padding: 26px 20px 28px; }
 .missao-titulo { font-size: clamp(1.5rem, 3.2vw, 2.1rem); }
 .missao-pe { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: rgba(23, 15, 9, .97); border-top: var(--borda) solid var(--couro); padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
 .missao-pe-in { max-width: 900px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
@@ -634,8 +634,8 @@ hr { border: 0; border-top: 2px dashed var(--madeira); margin: 14px 0; }
 .parede {
   background:
     linear-gradient(rgba(0, 0, 0, .35), transparent 28px),
-    radial-gradient(circle at 11px 11px, #120B06 2px, transparent 2.5px) 0 0 / 22px 22px,
-    #241811;
+    radial-gradient(circle at 11px 11px, #0C2224 2px, transparent 2.5px) 0 0 / 22px 22px,
+    #163A3D;
 }
 html.alto-contraste .parede { background: #0E0905; }
 
@@ -1001,3 +1001,31 @@ html.alto-contraste .parede { background: #0E0905; }
 @media (max-width: 330px) {
   .maq-regs { grid-template-columns: 1fr; }
 }
+
+/* ---------- a oficina por trás das missões (js/jogo/cenario.js) ----------
+   No celular fica no fluxo, depois do texto. Numa tela larga ocupa o fundo todo e a missão vira uma placa
+   aparafusada na frente dele, com fundo próprio, para o texto nunca ficar em cima do desenho. */
+.missao-cenario { --px: 2px; position: relative; flex: none; height: calc(124 * var(--px)); margin: auto 0 calc(68px + env(safe-area-inset-bottom)); overflow: hidden; background: #1C4A4C; }
+.missao-cenario canvas { position: absolute; left: 50%; bottom: 0; width: calc(480 * var(--px)); height: calc(270 * var(--px)); margin-left: calc(-240 * var(--px)); max-width: none; image-rendering: pixelated; }
+.cenario-bison { position: absolute; bottom: calc(49 * var(--px)); left: calc(50% - 118 * var(--px)); width: calc(34 * var(--px)); height: calc(22 * var(--px)); animation: respira 2.6s steps(2) infinite; transform-origin: 50% 100%; }
+@media (max-width: 999px) { .cenario-bison { left: 8px; bottom: calc(40 * var(--px)); width: calc(51 * var(--px)); height: calc(33 * var(--px)); } }
+@media (min-width: 1000px) {
+  .missao-cenario { --px: 4px; position: fixed; inset: 0; z-index: -1; height: auto; margin: 0; }
+  .missao-cenario canvas { bottom: -6px; }
+  .cenario-bison { bottom: calc(49 * var(--px) - 6px); left: max(8px, calc(50% - 158 * var(--px))); }
+  .missao-corpo { padding: 26px 0 110px; }
+  .missao-palco { padding: 30px 34px 32px; border: var(--borda) solid #0C1214; background: linear-gradient(#A88B68, #A88B68) left 9px top 9px / 6px 6px no-repeat, linear-gradient(#A88B68, #A88B68) right 9px top 9px / 6px 6px no-repeat, linear-gradient(#A88B68, #A88B68) left 9px bottom 9px / 6px 6px no-repeat, linear-gradient(#A88B68, #A88B68) right 9px bottom 9px / 6px 6px no-repeat, #170F09; box-shadow: inset 0 0 0 3px #5A3A22, 0 8px 0 #0C121480; }
+}
+@media (min-width: 1921px), (min-width: 1000px) and (min-height: 1140px) { .missao-cenario { --px: 6px; } }
+html.alto-contraste .missao-cenario { opacity: .45; }
+
+/* cada opção tem a cor de uma faixa de resistor */
+.opcao:nth-child(4n+1) .opcao-letra { color: #FF9A85; box-shadow: inset 4px 0 0 #E5533D; }
+.opcao:nth-child(4n+2) .opcao-letra { box-shadow: inset 4px 0 0 #F2B544; }
+.opcao:nth-child(4n+3) .opcao-letra { color: #7CD992; box-shadow: inset 4px 0 0 #2B9A68; }
+.opcao:nth-child(4n+4) .opcao-letra { color: #8CC4FA; box-shadow: inset 4px 0 0 #3E8EDE; }
+.opcao.certa .opcao-letra, .opcao.errada .opcao-letra { color: transparent; box-shadow: none; }
+
+/* os glifos dos mundos acesos com a cor de cada ato, em vez de tudo em marrom */
+.modulo-placa .mundo-glifo { background: #10302A; border-color: #2B9A68; box-shadow: inset 0 0 0 3px #17694A; }
+@media print { .missao-cenario { display: none; } }

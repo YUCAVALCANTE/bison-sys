@@ -1,6 +1,7 @@
 // Bison.sys: "Já sei um pouco". Duas perguntas por mundo, uma por vez, na mesma tela focada das missões.
 // Acertou as duas de um mundo: o mundo é liberado e o teste segue para o próximo. Errou uma: para ali,
 // e a pessoa começa naquele mundo. Ninguém perde nada: as missões liberadas continuam disponíveis para jogar.
+import { cenario } from './cenario.js';
 import { t, L, tx } from './i18n.js';
 import { h, limpar, fala, escolha, retorno, anunciar } from './ui.js';
 import * as E from './estado.js';
@@ -85,6 +86,7 @@ export function telaDiagnostico(C, raiz, { aoSair }) {
   document.body.classList.add('em-missao');
   const barra = h('div', { class: 'missao-progresso', role: 'progressbar', 'aria-label': L('Progresso do teste', 'Test progress'), 'aria-valuemin': '0', 'aria-valuemax': '100' }, h('span'));
   const palco = h('div', { class: 'missao-palco' });
+  const cena = cenario('12');
   const rotuloPe = h('span');
   const botaoPe = h('button', { class: 'btn primario grande', type: 'button' }, rotuloPe);
   let acao = null;
@@ -97,10 +99,10 @@ export function telaDiagnostico(C, raiz, { aoSair }) {
       h('a', { class: 'missao-fechar', href: '#/', 'aria-label': L('Sair do teste', 'Leave the test') }, '✕'),
       h('div', { class: 'missao-cab' }, h('p', { class: 'missao-onde' }, L('Já sei um pouco', 'I know a bit')), barra),
       h('span')),
-    h('div', { class: 'missao-corpo', tabindex: '-1' }, palco),
+    h('div', { class: 'missao-corpo', tabindex: '-1' }, palco, cena.el),
     h('footer', { class: 'missao-pe' }, h('div', { class: 'missao-pe-in' }, h('div', { class: 'missao-pe-status' }), botaoPe))));
 
-  const progresso = () => { const pct = Math.round((i / fila.length) * 100); barra.firstChild.style.width = `${pct}%`; barra.setAttribute('aria-valuenow', String(pct)); };
+  const progresso = () => { cena.acender(i / fila.length); const pct = Math.round((i / fila.length) * 100); barra.firstChild.style.width = `${pct}%`; barra.setAttribute('aria-valuenow', String(pct)); };
 
   function abertura() {
     progresso();
