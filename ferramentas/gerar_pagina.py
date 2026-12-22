@@ -60,7 +60,7 @@ def json_ld():
         "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"},
         "author": {"@type": "Person", "name": "Yury Cavalcante", "url": "https://yucavalcante.com/"},
         "offers": {"@type": "Offer", "price": 0, "priceCurrency": "BRL", "category": "Free"},
-        "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "PT6H"},
+        "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "PT18H"},
         "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
         "syllabusSections": secoes,
     }
@@ -109,6 +109,7 @@ def ato_html(k, ato, jog):
 
 def pagina():
     jog = missoes_jogaveis()
+    total = sum(len(l) for l, _p in jog.values())
     atos = "\n".join(ato_html(k, a, jog) for k, a in enumerate(ATOS))
     ciclo = "\n".join(f'        <li class="etapa"><span class="etapa-no">0{k + 1}</span>{P(n, "h3")}{P(d, "p")}</li>' for k, (n, d) in enumerate(CICLO))
     pers = "\n".join(f'''        <li class="pers pers-{s}">
@@ -198,7 +199,7 @@ def pagina():
     <ul>
       <li><strong>12</strong><span data-pt="mundos" data-en="worlds">mundos</span></li>
       <li><strong>4</strong><span data-pt="atos" data-en="acts">atos</span></li>
-      <li><strong>12</strong><span data-pt="missões jogáveis" data-en="playable missions">missões jogáveis</span></li>
+      <li><strong>{total}</strong><span data-pt="missões jogáveis" data-en="playable missions">missões jogáveis</span></li>
       <li><strong>0</strong><span data-pt="eletrônica exigida" data-en="electronics required">eletrônica exigida</span></li>
       <li><strong>R$ 0</strong><span data-pt="para sempre" data-en="forever">para sempre</span></li>
     </ul>

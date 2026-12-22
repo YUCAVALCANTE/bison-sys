@@ -1,0 +1,423 @@
+{
+ "id": "multiplicar-somando",
+ "mundo": "08",
+ "quem": "bison",
+ "titulo": {
+  "pt": "Multiplicar somando",
+  "en": "Multiplying by adding"
+ },
+ "seo": {
+  "slug": "multiplicacao-em-assembly",
+  "titulo": {
+   "pt": "Multiplicação em assembly com somas repetidas e contador",
+   "en": "Multiplication in assembly with repeated addition and a counter"
+  },
+  "descricao": {
+   "pt": "A Sílex-8 não tem instrução de multiplicar. Aprenda a multiplicar com um laço de somas, um contador e variáveis na memória, e a achar o bug de um laço infinito.",
+   "en": "The Sílex-8 has no multiply instruction. Learn to multiply with a loop of additions, a counter and variables in memory, and to find the bug in an endless loop."
+  }
+ },
+ "abertura": {
+  "pt": "A Faísca procura na tabela uma instrução **MUL**. Não tem. “Então a Sílex-8 não multiplica?” O Bison escreve no quadro: **3 × 4 = 4 + 4 + 4**. “Multiplica, sim. Do jeito dela.”",
+  "en": "Faísca looks in the table for a **MUL** instruction. There isn't one. “So the Sílex-8 can't multiply?” Bison writes on the board: **3 × 4 = 4 + 4 + 4**. “Yes it can. In its own way.”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Multiplicar **a × cont** é somar **a** num resultado, **cont** vezes. O programa precisa de três **variáveis** na memória: o número (**a**), quantas vezes ainda faltam (**cont**) e o resultado (**res**).",
+    "en": "Multiplying **a × count** is adding **a** to a result, **count** times. The program needs three **variables** in memory: the number (**a**), how many times are left (**count**) and the result (**res**)."
+   },
+   {
+    "pt": "Como só existe um ACC, o programa vive **trazendo e guardando**: LDA res, ADD a, STA res; depois LDA cont, SUB um, STA cont. Esquecer um STA é um bug clássico: o valor muda no ACC, mas não na memória.",
+    "en": "Since there's only one ACC, the program keeps **loading and storing**: LDA res, ADD a, STA res; then LDA count, SUB one, STA count. Forgetting a STA is a classic bug: the value changes in ACC, but not in memory."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Variável",
+     "en": "Variable"
+    },
+    "def": {
+     "pt": "Um endereço com nome, onde o programa guarda um valor que muda.",
+     "en": "A named address where the program keeps a changing value."
+    },
+    "maquina": {
+     "pt": "res: DB 0 é o resultado, começando em 0.",
+     "en": "res: DB 0 is the result, starting at 0."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Contador",
+     "en": "Counter"
+    },
+    "def": {
+     "pt": "Variável que diz quantas voltas faltam no laço.",
+     "en": "A variable saying how many laps of the loop are left."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Laço infinito",
+     "en": "Infinite loop"
+    },
+    "def": {
+     "pt": "Laço cuja condição de saída nunca acontece.",
+     "en": "A loop whose exit condition never happens."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "3 × 4, volta a volta.",
+    "en": "3 × 4, lap by lap."
+   },
+   "passos": [
+    {
+     "pt": "Volta 1: res = 0 + 4 = **4**; cont = 3 − 1 = 2.",
+     "en": "Lap 1: res = 0 + 4 = **4**; count = 3 − 1 = 2."
+    },
+    {
+     "pt": "Volta 2: res = **8**; cont = 1.",
+     "en": "Lap 2: res = **8**; count = 1."
+    },
+    {
+     "pt": "Volta 3: res = **12**; cont = 0 → sai do laço e mostra 12.",
+     "en": "Lap 3: res = **12**; count = 0 → leaves the loop and outputs 12."
+    }
+   ],
+   "conclusao": {
+    "pt": "Uma operação que a máquina não tem virou um laço com as que ela tem.",
+    "en": "An operation the machine lacks became a loop of the ones it has."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Para calcular 5 × 3 somando, quantas somas são feitas?",
+    "en": "To compute 5 × 3 by adding, how many additions are done?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "3 (ou 5, trocando a ordem)",
+      "en": "3 (or 5, swapping the order)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "5 + 5 + 5, ou 3 + 3 + 3 + 3 + 3.",
+      "en": "5 + 5 + 5, or 3 + 3 + 3 + 3 + 3."
+     }
+    },
+    {
+     "texto": {
+      "pt": "15",
+      "en": "15"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "15 é o resultado, não o número de somas.",
+      "en": "15 is the result, not the number of additions."
+     }
+    },
+    {
+     "texto": {
+      "pt": "1",
+      "en": "1"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Uma soma só daria 5 + 3.",
+      "en": "A single addition would give 5 + 3."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "Rode a multiplicação 3 × 4 e veja o resultado crescer na memória (o endereço de **res**).",
+     "en": "Run the 3 × 4 multiplication and watch the result grow in memory (the **res** address)."
+    }
+   ],
+   "bancada": {
+    "tipo": "maquina",
+    "asm": "laco: LDA res     ; res = res + a\n      ADD a\n      STA res\n      LDA cont    ; cont = cont - 1\n      SUB um\n      STA cont\n      JZ fim      ; acabou a contagem?\n      JMP laco\nfim:  LDA res\n      OUT\n      HLT\na:    DB 4\ncont: DB 3\num:   DB 1\nres:  DB 0",
+    "metas": [
+     {
+      "texto": {
+       "pt": "Ver res = 4 na memória",
+       "en": "See res = 4 in memory"
+      },
+      "cond": {
+       "mem": {
+        "14": 4
+       }
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ver res = 8",
+       "en": "See res = 8"
+      },
+      "cond": {
+       "mem": {
+        "14": 8
+       }
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ver 12 na fita",
+       "en": "See 12 on the tape"
+      },
+      "cond": {
+       "saida": [
+        12
+       ]
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "res é o último endereço (14).",
+     "en": "res is the last address (14)."
+    },
+    {
+     "pt": "A cada volta, res ganha 4 e cont perde 1.",
+     "en": "Each lap, res gains 4 and count loses 1."
+    },
+    {
+     "pt": "Exemplo resolvido: res = 4, 8, 12; cont = 2, 1, 0; sai 12.",
+     "en": "Worked example: res = 4, 8, 12; count = 2, 1, 0; 12 comes out."
+    }
+   ],
+   "regra": {
+    "pt": "Variáveis vivem na memória: traga para o ACC, mude, guarde de volta.",
+    "en": "Variables live in memory: load into ACC, change, store back."
+   }
+  },
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "A Faísca quer **5 × 3**. Mude só os dados.",
+     "en": "Faísca wants **5 × 3**. Change only the data."
+    }
+   ],
+   "bancada": {
+    "tipo": "maquina",
+    "editavel": true,
+    "asm": "laco: LDA res     ; res = res + a\n      ADD a\n      STA res\n      LDA cont    ; cont = cont - 1\n      SUB um\n      STA cont\n      JZ fim      ; acabou a contagem?\n      JMP laco\nfim:  LDA res\n      OUT\n      HLT\na:    DB 4\ncont: DB 3\num:   DB 1\nres:  DB 0",
+    "solucao": "laco: LDA res     ; res = res + a\n      ADD a\n      STA res\n      LDA cont    ; cont = cont - 1\n      SUB um\n      STA cont\n      JZ fim      ; acabou a contagem?\n      JMP laco\nfim:  LDA res\n      OUT\n      HLT\na:    DB 5\ncont: DB 3\num:   DB 1\nres:  DB 0",
+    "metas": [
+     {
+      "texto": {
+       "pt": "Fazer a fita mostrar 15",
+       "en": "Make the tape show 15"
+      },
+      "cond": {
+       "saida": [
+        15
+       ]
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "a é o número somado; cont é quantas vezes.",
+     "en": "a is the number being added; count is how many times."
+    },
+    {
+     "pt": "cont já é 3.",
+     "en": "count is already 3."
+    },
+    {
+     "pt": "Exemplo resolvido: **a: DB 5** (e cont: DB 3).",
+     "en": "Worked example: **a: DB 5** (and count: DB 3)."
+    }
+   ],
+   "regra": {
+    "pt": "Dados separados do código: trocar a conta é trocar os DB.",
+    "en": "Data separate from code: changing the sum means changing the DBs."
+   }
+  },
+  {
+   "quem": "quartzo",
+   "pergunta": [
+    {
+     "pt": "O Quartzo pergunta: e se **cont** começar em 0? Pense no laço: ele testa antes ou depois de somar?",
+     "en": "Quartzo asks: what if **count** starts at 0? Think about the loop: does it test before or after adding?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Ele soma uma vez, cont vira 255 (0 − 1 dá a volta) e o laço roda 256 vezes",
+       "en": "It adds once, count becomes 255 (0 − 1 wraps around) and the loop runs 256 times"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "O teste vem depois da soma. Programas reais testam antes, para o caso zero.",
+       "en": "The test comes after the addition. Real programs test first, for the zero case."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Mostra 0, certinho",
+       "en": "Outputs 0, correctly"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O laço não testa antes de somar.",
+       "en": "The loop doesn't test before adding."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A máquina dá erro",
+       "en": "The machine errors"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ela não dá erro: 0 − 1 em 8 bits vira 255.",
+       "en": "It doesn't error: 0 − 1 in 8 bits becomes 255."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "A primeira instrução do laço é a soma, não o teste.",
+     "en": "The loop's first instruction is the addition, not the test."
+    },
+    {
+     "pt": "Quanto é 0 − 1 num registrador de 8 bits?",
+     "en": "What is 0 − 1 in an 8-bit register?"
+    },
+    {
+     "pt": "Exemplo resolvido: 0 − 1 = 255; o laço só sai quando cont chega de novo a 0.",
+     "en": "Worked example: 0 − 1 = 255; the loop only leaves when count reaches 0 again."
+    }
+   ],
+   "regra": {
+    "pt": "Teste o caso zero: um laço que testa depois roda pelo menos uma vez.",
+    "en": "Test the zero case: a loop that tests afterwards runs at least once."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "quartzo",
+  "pergunta": [
+   {
+    "pt": "Alguém apagou uma linha deste programa e agora ele **não para**. Ache o bug e conserte para mostrar 12.",
+    "en": "Someone deleted a line from this program and now it **never halts**. Find the bug and fix it so it outputs 12."
+   }
+  ],
+  "bancada": {
+   "tipo": "maquina",
+   "editavel": true,
+   "asm": "laco: LDA res     ; res = res + a\n      ADD a\n      STA res\n      LDA cont    ; cont = cont - 1\n      SUB um\n      JZ fim      ; acabou a contagem?\n      JMP laco\nfim:  LDA res\n      OUT\n      HLT\na:    DB 4\ncont: DB 3\num:   DB 1\nres:  DB 0",
+   "solucao": "laco: LDA res     ; res = res + a\n      ADD a\n      STA res\n      LDA cont    ; cont = cont - 1\n      SUB um\n      STA cont\n      JZ fim      ; acabou a contagem?\n      JMP laco\nfim:  LDA res\n      OUT\n      HLT\na:    DB 4\ncont: DB 3\num:   DB 1\nres:  DB 0",
+   "metas": [
+    {
+     "texto": {
+      "pt": "Fazer a fita mostrar 12 e parar",
+      "en": "Make the tape show 12 and halt"
+     },
+     "cond": {
+      "saida": [
+       12
+      ],
+      "parada": true
+     }
+    }
+   ]
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "Rode passo a passo e olhe o endereço de cont na memória.",
+    "en": "Run step by step and watch count's address in memory."
+   },
+   {
+    "pt": "O ACC vira 2, mas cont continua 3 na memória. Falta guardar.",
+    "en": "ACC becomes 2, but count stays 3 in memory. Something isn't stored."
+   },
+   {
+    "pt": "Exemplo resolvido: depois de **SUB um**, coloque **STA cont**.",
+    "en": "Worked example: after **SUB one**, add **STA count**."
+   }
+  ],
+  "regra": {
+   "pt": "Laço infinito? Confira se a variável do teste realmente muda na memória.",
+   "en": "Infinite loop? Check whether the test variable really changes in memory."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "bison",
+   "pergunta": {
+    "pt": "Num laço de multiplicação, o que faz a linha STA res?",
+    "en": "In a multiplication loop, what does the line STA res do?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Guarda o resultado parcial na memória para a próxima volta",
+       "en": "Stores the partial result in memory for the next lap"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Sem ela, a soma se perde quando o ACC for usado para o contador.",
+       "en": "Without it, the sum is lost when ACC is used for the counter."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Mostra o resultado",
+       "en": "Outputs the result"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Quem mostra é OUT.",
+       "en": "OUT outputs."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Soma a no resultado",
+       "en": "Adds a to the result"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Quem soma é ADD.",
+       "en": "ADD adds."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Multiplicar = somar num laço com contador. Variáveis ficam na memória: LDA, muda, STA. Esquecer o STA do contador dá laço infinito. Laço que testa no fim roda pelo menos uma vez: cuidado com o zero.",
+  "en": "Multiplying = adding in a loop with a counter. Variables live in memory: LDA, change, STA. Forgetting the counter's STA gives an infinite loop. A loop that tests at the end runs at least once: watch out for zero."
+ }
+}

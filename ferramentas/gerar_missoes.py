@@ -10,6 +10,8 @@ Formato de uma etapa (lido por js/jogo/motor.js):
     dados      bancada só para ler (tabela ou lâmpadas fixas), mostrada junto (opcional)
     previsao   { pergunta, opcoes, certa, explica }: escolher e dizer a certeza ANTES de mexer na bancada
     bancada    { tipo, ... } uma das bancadas de js/jogo/bancadas.js (bits, porta, circuito, somador, memoria, classificar, tabela)
+               ou de js/jogo/bancadas-maq.js (alu, maquina, cache, entrada, pipeline, nucleos); a máquina e a ALU são
+               conferidas por ferramentas/silex.py (a meta precisa ser alcançável com o programa ou a solução escrita)
     resposta   { tipo: 'meta' } | { tipo: 'escolha', opcoes } | { tipo: 'numero', valor, erros } | { tipo: 'texto', aceitas, formato, erros }
     esperarMeta  com bancada de meta e resposta de escolha: a pergunta só aparece depois da meta
     pistas     degraus; o último é sempre um exemplo resolvido
@@ -22,6 +24,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from missoes_mundos import MISSOES, MUNDOS  # noqa: E402
+import silex  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 DEST = RAIZ / "conteudo"
@@ -69,6 +72,16 @@ def validar():
             b = et.get("bancada")
             if b and b["tipo"] == "circuito":
                 erros += validar_circuito(b, onde)
+            if b and b["tipo"] == "maquina":
+                erros += silex.conferir_maquina(b, onde)
+            if b and b["tipo"] == "alu":
+                erros += silex.conferir_alu(b, onde)
+            if b and b["tipo"] in ("cache", "entrada", "pipeline", "nucleos"):
+                ids_modos = {md["id"] for md in b["modos"]}
+                erros += [f"{onde}: meta pede o modo {mt['modo']}, que não existe" for mt in b.get("metas", []) if mt["modo"] not in ids_modos]
+            if r_ := et.get("resposta"):
+                if r_["tipo"] != "meta" and et.get("esperarMeta") and not b:
+                    erros.append(f"{onde}: esperarMeta sem bancada")
             r = et.get("resposta", {"tipo": "meta"})
             if r["tipo"] == "escolha" and sum(1 for o in r["opcoes"] if o["ok"]) != 1:
                 erros.append(f"{onde}: a escolha precisa de exatamente uma opção certa")

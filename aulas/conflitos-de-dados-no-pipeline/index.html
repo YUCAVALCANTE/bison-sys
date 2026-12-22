@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Conflitos de dados no pipeline: bolhas e reordenação de instruções · Bison.sys</title>
+<meta name="description" content="Veja o que acontece quando uma instrução precisa do resultado da anterior: o pipeline espera e cria bolhas. Aprenda a reordenar instruções independentes para não perder ciclos.">
+<link rel="canonical" href="https://yucavalcante.com/bison-sys/aulas/conflitos-de-dados-no-pipeline/">
+<meta name="theme-color" content="#3B2416">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Conflitos de dados no pipeline: bolhas e reordenação de instruções">
+<meta property="og:description" content="Veja o que acontece quando uma instrução precisa do resultado da anterior: o pipeline espera e cria bolhas. Aprenda a reordenar instruções independentes para não perder ciclos.">
+<meta property="og:url" content="https://yucavalcante.com/bison-sys/aulas/conflitos-de-dados-no-pipeline/">
+<meta property="og:image" content="https://yucavalcante.com/bison-sys/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Conflitos de dados no pipeline: bolhas e reordenação de instruções",
+  "description": "Veja o que acontece quando uma instrução precisa do resultado da anterior: o pipeline espera e cria bolhas. Aprenda a reordenar instruções independentes para não perder ciclos.",
+  "url": "https://yucavalcante.com/bison-sys/aulas/conflitos-de-dados-no-pipeline/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Conflito de dados (hazard)",
+   "Bolha",
+   "Reordenar"
+  ],
+  "image": "https://yucavalcante.com/bison-sys/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de arquitetura de computadores grátis · Bison.sys",
+   "url": "https://yucavalcante.com/bison-sys/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Bison.sys",
+    "item": "https://yucavalcante.com/bison-sys/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Conflitos de dados no pipeline",
+    "item": "https://yucavalcante.com/bison-sys/aulas/conflitos-de-dados-no-pipeline/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Bison<em>.sys</em></span></a>
+    <a class="b-jogar" href="../../#/missao/esperar-o-resultado">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Bison.sys</a> › <a href="../../ementa/#ementa">Mundo 11 · <span lang="en">Parallel</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 11 · Várias mãos</p>
+    <h1>Conflitos de dados no pipeline: bolhas e reordenação de instruções</h1>
+    <p class="lead">Veja o que acontece quando uma instrução precisa do resultado da anterior: o pipeline espera e cria bolhas. Aprenda a reordenar instruções independentes para não perder ciclos.</p>
+    <p><a class="cta" href="../../#/missao/esperar-o-resultado">Praticar esta aula jogando: “Esperar o resultado”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Quando uma instrução precisa do resultado da anterior, há um <strong>conflito de dados</strong> (hazard). Ela não pode seguir até o valor ser gravado. Os ciclos em que a linha fica esperando são <strong>bolhas</strong>: estágios vazios.</p>
+      <p>Truque: se houver instruções <strong>independentes</strong> por perto, dá para <strong>reordenar</strong>, colocando uma delas entre as duas que dependem uma da outra. O resultado é o mesmo, e a linha não para. Compiladores fazem isso o tempo todo.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Conflito de dados (hazard)</dt><dd><p>Uma instrução precisa de um valor que a anterior ainda não gravou.</p></dd></div>
+        <div class="termo"><dt>Bolha</dt><dd><p>Ciclo em que um estágio fica vazio porque a instrução está esperando.</p><p class="ex"><span>No dia a dia:</span> A roupa molhada esperando a secadora liberar.</p></dd></div>
+        <div class="termo"><dt>Reordenar</dt><dd><p>Trocar a ordem de instruções independentes sem mudar o resultado.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>R1 ← 5, depois R2 ← R1 + 1.</p>
+      <ol>
+        <li>R1 ← 5 grava no ciclo 4.</li>
+        <li>R2 ← R1 + 1 só pode decodificar depois disso: começa 2 ciclos atrasada. <strong>2 bolhas</strong>.</li>
+      </ol>
+      <p class="conclusao">Uma dependência custou 2 ciclos. Duas dependências, 4.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Conflito de dados: uma instrução precisa do resultado da anterior e espera (bolhas). Reordenar instruções independentes esconde a espera sem mudar o resultado. Quem usa um valor vem sempre depois de quem o produz.</p>
+      <ul>
+        <li>Cada dependência com a instrução anterior custa bolhas no pipeline.</li>
+        <li>Intercalar instruções independentes esconde a espera.</li>
+        <li>Só se reordena o que é independente: quem usa um valor vem depois de quem o produz.</li>
+        <li>Ciclos = k + (n − 1) + bolhas. Uma corrente de dependências come o ganho do pipeline.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de mexer na bancada você faz uma previsão e diz o quanto tem certeza. Depois acende lâmpadas, encaixa portas ou soma coluna por coluna, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/missao/esperar-o-resultado">Jogar “Esperar o resultado”</a> <a class="cta fantasma" href="../../">Abrir a oficina do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Data hazards in the pipeline: bubbles and instruction reordering</summary>
+      <div>
+        <p>See what happens when an instruction needs the result of the previous one: the pipeline waits and creates bubbles. Learn to reorder independent instructions so no cycles are lost.</p>
+        <p>When an instruction needs the previous one&#x27;s result, there&#x27;s a <strong>data hazard</strong>. It can&#x27;t move on until the value is written. The cycles in which the line waits are <strong>bubbles</strong>: empty stages.</p>
+        <p>Trick: if there are <strong>independent</strong> instructions nearby, you can <strong>reorder</strong>, placing one of them between the two that depend on each other. The result is the same, and the line doesn&#x27;t stop. Compilers do this all the time.</p>
+        <p class="regra">Data hazard: an instruction needs the previous one&#x27;s result and waits (bubbles). Reordering independent instructions hides the wait without changing the result. Whoever uses a value always comes after whoever produces it.</p>
+        <p><a href="../../?lang=en#/missao/esperar-o-resultado">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Bison.sys</h2>
+      <ol>
+        <li><a href="../numeros-binarios/">Mundo 01 · Números binários</a></li>
+        <li><a href="../binario-decimal-hexadecimal/">Mundo 01 · Converter binário, decimal e hexadecimal</a></li>
+        <li><a href="../tabela-ascii/">Mundo 01 · Tabela ASCII</a></li>
+        <li><a href="../portas-logicas-and-or/">Mundo 02 · Portas lógicas E (AND) e OU (OR)</a></li>
+        <li><a href="../porta-not-nand-xor/">Mundo 02 · Portas lógicas NOT, NAND e XOR</a></li>
+        <li><a href="../circuitos-logicos/">Mundo 02 · Circuitos lógicos combinacionais</a></li>
+        <li><a href="../soma-binaria/">Mundo 03 · Soma binária com vai-um</a></li>
+        <li><a href="../meio-somador-somador-completo/">Mundo 03 · Meio-somador e somador completo</a></li>
+        <li><a href="../overflow-complemento-de-dois/">Mundo 03 · Overflow e complemento de dois</a></li>
+        <li><a href="../latch-sr/">Mundo 04 · Latch SR</a></li>
+        <li><a href="../flip-flop-d-clock/">Mundo 04 · Flip-flop D e clock</a></li>
+        <li><a href="../registrador/">Mundo 04 · Registrador</a></li>
+        <li><a href="../multiplexador/">Mundo 05 · Multiplexador (MUX)</a></li>
+        <li><a href="../subtracao-binaria/">Mundo 05 · Subtração binária com complemento de dois</a></li>
+        <li><a href="../flags-da-alu/">Mundo 05 · Flags da ALU</a></li>
+        <li><a href="../opcode-e-operando/">Mundo 06 · Opcode e operando</a></li>
+        <li><a href="../conjunto-de-instrucoes/">Mundo 06 · Conjunto de instruções (ISA)</a></li>
+        <li><a href="../programa-armazenado-von-neumann/">Mundo 06 · Programa armazenado (arquitetura de von Neumann)</a></li>
+        <li><a href="../ciclo-busca-decodifica-executa/">Mundo 07 · Ciclo de busca, decodificação e execução</a></li>
+        <li><a href="../contador-de-programa-e-saltos/">Mundo 07 · Contador de programa (PC) e saltos</a></li>
+        <li><a href="../primeiro-programa-em-linguagem-de-maquina/">Mundo 07 · Primeiro programa em linguagem de máquina</a></li>
+        <li><a href="../assembly-rotulos-e-lacos/">Mundo 08 · Assembly</a></li>
+        <li><a href="../multiplicacao-em-assembly/">Mundo 08 · Multiplicação em assembly com somas repetidas e contador</a></li>
+        <li><a href="../pilha-e-sub-rotinas/">Mundo 08 · Pilha (stack), PUSH, POP, CALL e RET</a></li>
+        <li><a href="../hierarquia-de-memoria/">Mundo 09 · Hierarquia de memória</a></li>
+        <li><a href="../localidade-espacial-e-blocos-de-cache/">Mundo 09 · Localidade espacial e blocos de cache</a></li>
+        <li><a href="../taxa-de-acerto-da-cache/">Mundo 09 · Taxa de acerto da cache e conjunto de trabalho</a></li>
+        <li><a href="../interrupcoes-e-polling/">Mundo 10 · Interrupção ou polling</a></li>
+        <li><a href="../polling-intervalo/">Mundo 10 · Intervalo de polling</a></li>
+        <li><a href="../barramento-e-entrada-saida-mapeada-em-memoria/">Mundo 10 · Barramento e entrada e saída mapeada em memória, explicados na prática</a></li>
+        <li><a href="../pipeline-do-processador/">Mundo 11 · Pipeline do processador</a></li>
+        <li aria-current="page"><span>Mundo 11 · Conflitos de dados no pipeline</span></li>
+        <li><a href="../lei-de-amdahl-e-processadores-multinucleo/">Mundo 11 · Lei de Amdahl</a></li>
+        <li><a href="../como-o-computador-funciona-do-bit-ao-programa/">Mundo 12 · Como o computador funciona, do bit ao programa</a></li>
+        <li><a href="../projeto-final-arquitetura-de-computadores/">Mundo 12 · Projeto final de arquitetura de computadores</a></li>
+      </ol>
+      <p><a href="../../ementa/">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Bison.sys faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A Sílex-8 é um modelo simplificado, feito para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

@@ -50,7 +50,7 @@ grant execute on function public.apagar_minha_conta() to authenticated;
 ------------------------------------------------------------------------------------------
 -- 3. Certificado com código (base comum do hub, docs/certificados.md). As tabelas e funções já existem
 --    (code-fauna-tudo.sql). O Bison.sys guarda as missões como objeto { id: { concluida: true, ... } }
---    em dados.missoes; o curso fecha com as 12 missões do MVP (mundos 01 a 04). Ao acrescentar missões, suba o mínimo.
+--    em dados.missoes; o curso fecha com as 35 missões dos 12 mundos (projeto final incluído). Ao acrescentar missões, suba o mínimo.
 ------------------------------------------------------------------------------------------
 -- O check de certificado_cursos.tabela (code-fauna-tudo.sql) só aceita tabelas conhecidas; recria com progresso_sys
 -- (e mantém as dos jogos que entraram junto: Finch.stat e Octopus.alg).
@@ -60,7 +60,7 @@ alter table public.certificado_cursos add constraint certificado_cursos_tabela_c
                     'progresso_sec', 'progresso_net', 'progresso_sh', 'progresso_math', 'progresso_ux', 'progresso_stat',
                     'progresso_alg', 'progresso_sys'));
 insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, chave, campo_ok, minimo)
-values ('sys', 'BSY', 'Bison.sys · Arquitetura de computadores', 'Bison.sys · Computer architecture', 'progresso_sys', 'missoes', 'concluida', 12)
+values ('sys', 'BSY', 'Bison.sys · Arquitetura de computadores', 'Bison.sys · Computer architecture', 'progresso_sys', 'missoes', 'concluida', 35)
 on conflict (jogo) do update set curso_pt = excluded.curso_pt, curso_en = excluded.curso_en,
   tabela = excluded.tabela, chave = excluded.chave, campo_ok = excluded.campo_ok, minimo = excluded.minimo;
 

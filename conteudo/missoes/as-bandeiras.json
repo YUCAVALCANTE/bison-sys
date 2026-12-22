@@ -1,0 +1,544 @@
+{
+ "id": "as-bandeiras",
+ "mundo": "05",
+ "quem": "faisca",
+ "titulo": {
+  "pt": "As bandeiras",
+  "en": "The flags"
+ },
+ "seo": {
+  "slug": "flags-da-alu",
+  "titulo": {
+   "pt": "Flags da ALU: zero, negativo, carry e overflow explicados",
+   "en": "ALU flags: zero, negative, carry and overflow explained"
+  },
+  "descricao": {
+   "pt": "Entenda os sinalizadores da ALU (Z, N, C e V): quando cada um acende, a diferença entre vai-um e estouro e como o processador usa as flags para decidir.",
+   "en": "Understand the ALU flags (Z, N, C and V): when each one lights up, the difference between carry and overflow and how the processor uses flags to decide."
+  }
+ },
+ "abertura": {
+  "pt": "Em cima da ALU há quatro LEDs que a Faísca nunca tinha reparado: **Z, N, C, V**. “Enfeite?”, ela pergunta. “Bandeiras”, diz o Bison. “São elas que contam ao resto da máquina **como foi** a conta.”",
+  "en": "On top of the ALU there are four LEDs Faísca had never noticed: **Z, N, C, V**. “Decoration?”, she asks. “Flags”, says Bison. “They tell the rest of the machine **how the sum went**.”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Toda conta da ALU acende ou apaga quatro **sinalizadores** (flags): **Z** quando o resultado é zero; **N** quando o bit da esquerda é 1 (negativo, lido com sinal); **C** quando sai um vai-um da última coluna; **V** quando o resultado **com sinal** não cabe.",
+    "en": "Every ALU operation turns four **flags** on or off: **Z** when the result is zero; **N** when the leftmost bit is 1 (negative, read as signed); **C** when a carry comes out of the last column; **V** when the **signed** result doesn't fit."
+   },
+   {
+    "pt": "C e V parecem iguais, mas não são. **C** fala de números **sem sinal** (0 a 15): 9 + 9 estoura. **V** fala de números **com sinal** (−8 a 7): 5 + 4 = 9 não cabe e vira −7. A máquina guarda os dois e o programa decide qual importa.",
+    "en": "C and V look alike, but they aren't. **C** is about **unsigned** numbers (0 to 15): 9 + 9 overflows. **V** is about **signed** numbers (−8 to 7): 5 + 4 = 9 doesn't fit and turns into −7. The machine keeps both and the program decides which one matters."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Sinalizador (flag)",
+     "en": "Flag"
+    },
+    "def": {
+     "pt": "Um bit que a ALU liga para descrever o último resultado.",
+     "en": "A bit the ALU turns on to describe the last result."
+    },
+    "dia": {
+     "pt": "A luz do painel do carro que avisa “tanque vazio”.",
+     "en": "The dashboard light that warns “tank empty”."
+    },
+    "maquina": {
+     "pt": "Z, N, C, V ficam num registrador próprio.",
+     "en": "Z, N, C, V live in a register of their own."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Estouro com sinal (V)",
+     "en": "Signed overflow (V)"
+    },
+    "def": {
+     "pt": "Quando somar dois números de mesmo sinal dá um resultado de sinal trocado.",
+     "en": "When adding two numbers of the same sign gives a result with the opposite sign."
+    },
+    "maquina": {
+     "pt": "5 + 4 em 4 bits dá 1001, que com sinal é −7.",
+     "en": "5 + 4 in 4 bits gives 1001, which signed is −7."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "**5 + 4** em 4 bits.",
+    "en": "**5 + 4** in 4 bits."
+   },
+   "passos": [
+    {
+     "pt": "0101 + 0100 = **1001**. Sem sinal: 9, certo. Nenhum vai-um saiu: **C = 0**.",
+     "en": "0101 + 0100 = **1001**. Unsigned: 9, correct. No carry came out: **C = 0**."
+    },
+    {
+     "pt": "Com sinal, 1001 vale −7. Dois positivos deram um negativo: **V = 1** e **N = 1**.",
+     "en": "Signed, 1001 is −7. Two positives gave a negative: **V = 1** and **N = 1**."
+    },
+    {
+     "pt": "O resultado não é zero: **Z = 0**.",
+     "en": "The result isn't zero: **Z = 0**."
+    }
+   ],
+   "conclusao": {
+    "pt": "A mesma conta está certa sem sinal e errada com sinal. As bandeiras contam as duas histórias.",
+    "en": "The same sum is right unsigned and wrong signed. The flags tell both stories."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Qual bandeira acende quando o resultado é 0000?",
+    "en": "Which flag turns on when the result is 0000?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Z",
+      "en": "Z"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Z de zero.",
+      "en": "Z for zero."
+     }
+    },
+    {
+     "texto": {
+      "pt": "N",
+      "en": "N"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "N acende quando o bit da esquerda é 1.",
+      "en": "N turns on when the leftmost bit is 1."
+     }
+    },
+    {
+     "texto": {
+      "pt": "C",
+      "en": "C"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "C acende quando sobra vai-um da última coluna.",
+      "en": "C turns on when a carry is left over from the last column."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "A Faísca quer ver cada bandeira acender. Encontre contas que acendam **Z**, depois **N**, depois **C**.",
+     "en": "Faísca wants to see each flag light up. Find sums that light **Z**, then **N**, then **C**."
+    }
+   ],
+   "bancada": {
+    "tipo": "alu",
+    "ops": [
+     "ADD",
+     "SUB",
+     "AND",
+     "OR"
+    ],
+    "flags": [
+     "z",
+     "n",
+     "c"
+    ],
+    "inicial": {
+     "a": 3,
+     "b": 1,
+     "op": "ADD"
+    },
+    "metas": [
+     {
+      "texto": {
+       "pt": "Acender Z (resultado zero)",
+       "en": "Light Z (zero result)"
+      },
+      "cond": {
+       "op": "SUB",
+       "z": 1
+      },
+      "sol": {
+       "a": 3,
+       "b": 3,
+       "op": "SUB"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Acender N (bit da esquerda 1)",
+       "en": "Light N (leftmost bit 1)"
+      },
+      "cond": {
+       "op": "ADD",
+       "n": 1
+      },
+      "sol": {
+       "a": 4,
+       "b": 4,
+       "op": "ADD"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Acender C (sobra vai-um)",
+       "en": "Light C (carry left over)"
+      },
+      "cond": {
+       "op": "ADD",
+       "c": 1
+      },
+      "sol": {
+       "a": 9,
+       "b": 9,
+       "op": "ADD"
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Z: qualquer número menos ele mesmo. Ou 0 E qualquer coisa.",
+     "en": "Z: any number minus itself. Or 0 AND anything."
+    },
+    {
+     "pt": "N: um resultado de 8 a 15. C: uma soma que passe de 15.",
+     "en": "N: a result from 8 to 15. C: a sum that goes past 15."
+    },
+    {
+     "pt": "Exemplo resolvido: 3 − 3 acende Z; 4 + 4 = 1000 acende N; 9 + 9 = 1 0010 acende C.",
+     "en": "Worked example: 3 − 3 lights Z; 4 + 4 = 1000 lights N; 9 + 9 = 1 0010 lights C."
+    }
+   ],
+   "regra": {
+    "pt": "Z: resultado 0. N: bit da esquerda 1. C: vai-um saindo da última coluna.",
+    "en": "Z: result 0. N: leftmost bit 1. C: carry out of the last column."
+   }
+  },
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "Agora o **V**. Some dois números **positivos com sinal** (de 1 a 7) cujo resultado não caiba no limite de 7.",
+     "en": "Now **V**. Add two **signed positive** numbers (1 to 7) whose result doesn't fit under the limit of 7."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "5 + 4 com sinal, em 4 bits, dá quanto?",
+     "en": "Signed 5 + 4, in 4 bits, gives what?"
+    },
+    "opcoes": [
+     {
+      "pt": "9",
+      "en": "9"
+     },
+     {
+      "pt": "−7",
+      "en": "−7"
+     },
+     {
+      "pt": "Erro",
+      "en": "Error"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "1001 com sinal é −8 + 1 = −7. A máquina não dá erro: ela acende V para avisar.",
+     "en": "1001 signed is −8 + 1 = −7. The machine doesn't error: it lights V to warn."
+    }
+   },
+   "bancada": {
+    "tipo": "alu",
+    "ops": [
+     "ADD"
+    ],
+    "sinal": true,
+    "flags": [
+     "n",
+     "c",
+     "v"
+    ],
+    "inicial": {
+     "a": 1,
+     "b": 1,
+     "op": "ADD"
+    },
+    "metas": [
+     {
+      "texto": {
+       "pt": "Acender V somando dois positivos",
+       "en": "Light V adding two positives"
+      },
+      "cond": {
+       "op": "ADD",
+       "v": 1
+      },
+      "sol": {
+       "a": 5,
+       "b": 4,
+       "op": "ADD"
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Os dois números precisam ter o bit da esquerda 0 (de 0 a 7).",
+     "en": "Both numbers must have a leftmost bit of 0 (0 to 7)."
+    },
+    {
+     "pt": "A soma precisa passar de 7.",
+     "en": "The sum has to go past 7."
+    },
+    {
+     "pt": "Exemplo resolvido: 5 + 4 = 1001: V = 1 (e N = 1, sinal trocado).",
+     "en": "Worked example: 5 + 4 = 1001: V = 1 (and N = 1, sign flipped)."
+    }
+   ],
+   "regra": {
+    "pt": "V acende quando dois números de mesmo sinal somados dão sinal trocado.",
+    "en": "V lights when two numbers of the same sign add up to the opposite sign."
+   }
+  },
+  {
+   "quem": "quartzo",
+   "pergunta": [
+    {
+     "pt": "O Quartzo mostra uma soma sem sinal que estourou: **12 + 6**. A Sílex-8 guardou 0010. Qual bandeira avisou?",
+     "en": "Quartzo shows an unsigned sum that overflowed: **12 + 6**. The Sílex-8 stored 0010. Which flag warned?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "C, porque sobrou um vai-um: 18 não cabe em 0 a 15",
+       "en": "C, because a carry was left over: 18 doesn't fit in 0 to 15"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Para números sem sinal, quem avisa é o C.",
+       "en": "Right. For unsigned numbers, C is the one that warns."
+      }
+     },
+     {
+      "texto": {
+       "pt": "V, porque estourou",
+       "en": "V, because it overflowed"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "V fala de números com sinal. 12 com sinal é −4; −4 + 6 = 2 está certo, então V = 0.",
+       "en": "V is about signed numbers. 12 signed is −4; −4 + 6 = 2 is correct, so V = 0."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Z, porque o resultado ficou pequeno",
+       "en": "Z, because the result got small"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Z só acende com resultado exatamente 0.",
+       "en": "Z only lights with a result of exactly 0."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Pense em 0 a 15, sem sinal.",
+     "en": "Think 0 to 15, unsigned."
+    },
+    {
+     "pt": "Na coluna do 8 entram 1 + 0 + o vai-um que chega: sai um vai-um para fora.",
+     "en": "The 8 column gets 1 + 0 + the incoming carry: a carry goes out."
+    },
+    {
+     "pt": "Exemplo resolvido: 1100 + 0110 = **1** 0010: C = 1.",
+     "en": "Worked example: 1100 + 0110 = **1** 0010: C = 1."
+    }
+   ],
+   "regra": {
+    "pt": "Sem sinal, olhe C. Com sinal, olhe V.",
+    "en": "Unsigned, look at C. Signed, look at V."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "quartzo",
+  "pergunta": [
+   {
+    "pt": "A Sílex-8 vai usar as bandeiras para **decidir**. Ela quer saber se A é **menor** que B. Subtraia 3 − 6 e responda: que bandeira diz “A é menor”?",
+    "en": "The Sílex-8 will use the flags to **decide**. It wants to know whether A is **less** than B. Subtract 3 − 6 and answer: which flag says “A is less”?"
+   }
+  ],
+  "bancada": {
+   "tipo": "alu",
+   "ops": [
+    "SUB"
+   ],
+   "sinal": true,
+   "flags": [
+    "z",
+    "n"
+   ],
+   "inicial": {
+    "a": 0,
+    "b": 0,
+    "op": "SUB"
+   },
+   "metas": [
+    {
+     "texto": {
+      "pt": "Calcular 3 − 6",
+      "en": "Compute 3 − 6"
+     },
+     "cond": {
+      "a": 3,
+      "b": 6,
+      "op": "SUB",
+      "r": 13,
+      "n": 1
+     },
+     "sol": {
+      "a": 3,
+      "b": 6,
+      "op": "SUB"
+     }
+    }
+   ]
+  },
+  "resposta": {
+   "tipo": "escolha",
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "N: o resultado é negativo, então A é menor que B",
+      "en": "N: the result is negative, so A is less than B"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Na próxima parte da oficina, a instrução JN pula exatamente quando N = 1.",
+      "en": "Right. In the next part of the workshop, the JN instruction jumps exactly when N = 1."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Z: o resultado é zero",
+      "en": "Z: the result is zero"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Z diz “iguais”. 3 − 6 não é zero.",
+      "en": "Z says “equal”. 3 − 6 isn't zero."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nenhuma: a ALU não compara",
+      "en": "None: the ALU doesn't compare"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Comparar é subtrair e olhar as bandeiras.",
+      "en": "Comparing is subtracting and looking at the flags."
+     }
+    }
+   ],
+   "pergunta": {
+    "pt": "Que bandeira diz “A é menor que B”?",
+    "en": "Which flag says “A is less than B”?"
+   }
+  },
+  "esperarMeta": true,
+  "pistas": [
+   {
+    "pt": "3 − 6 = −3.",
+    "en": "3 − 6 = −3."
+   },
+   {
+    "pt": "Que bandeira acende com resultado negativo?",
+    "en": "Which flag lights with a negative result?"
+   },
+   {
+    "pt": "Exemplo resolvido: 0011 − 0110 = 1101 (−3): **N = 1**, então A < B.",
+    "en": "Worked example: 0011 − 0110 = 1101 (−3): **N = 1**, so A < B."
+   }
+  ],
+  "regra": {
+   "pt": "Comparar: subtrair A − B. Z = 1 → iguais; N = 1 → A menor (com números pequenos, sem estouro).",
+   "en": "Comparing: subtract A − B. Z = 1 → equal; N = 1 → A is less (with small numbers, no overflow)."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "faisca",
+   "pergunta": {
+    "pt": "Numa soma **sem sinal**, qual bandeira avisa que o resultado não coube?",
+    "en": "In an **unsigned** sum, which flag warns that the result didn't fit?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "C",
+       "en": "C"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "O vai-um que sobra da última coluna.",
+       "en": "The carry left over from the last column."
+      }
+     },
+     {
+      "texto": {
+       "pt": "V",
+       "en": "V"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "V é para números com sinal.",
+       "en": "V is for signed numbers."
+      }
+     },
+     {
+      "texto": {
+       "pt": "N",
+       "en": "N"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "N só diz que o bit da esquerda é 1.",
+       "en": "N only says the leftmost bit is 1."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Bandeiras da ALU: Z (resultado zero), N (bit da esquerda 1), C (vai-um saindo: estouro sem sinal), V (estouro com sinal: dois números de mesmo sinal dão sinal trocado). Comparar = subtrair e olhar Z e N.",
+  "en": "ALU flags: Z (zero result), N (leftmost bit 1), C (carry out: unsigned overflow), V (signed overflow: two same-sign numbers give the opposite sign). Comparing = subtracting and looking at Z and N."
+ }
+}

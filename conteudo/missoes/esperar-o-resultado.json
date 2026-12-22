@@ -1,0 +1,551 @@
+{
+ "id": "esperar-o-resultado",
+ "mundo": "11",
+ "quem": "faisca",
+ "titulo": {
+  "pt": "Esperar o resultado",
+  "en": "Waiting for the result"
+ },
+ "seo": {
+  "slug": "conflitos-de-dados-no-pipeline",
+  "titulo": {
+   "pt": "Conflitos de dados no pipeline: bolhas e reordenação de instruções",
+   "en": "Data hazards in the pipeline: bubbles and instruction reordering"
+  },
+  "descricao": {
+   "pt": "Veja o que acontece quando uma instrução precisa do resultado da anterior: o pipeline espera e cria bolhas. Aprenda a reordenar instruções independentes para não perder ciclos.",
+   "en": "See what happens when an instruction needs the result of the previous one: the pipeline waits and creates bubbles. Learn to reorder independent instructions so no cycles are lost."
+  }
+ },
+ "abertura": {
+  "pt": "A linha de montagem da Faísca travou. A instrução **R2 ← R1 + 1** chegou para ser decodificada, mas **R1 ainda não foi gravado**: a instrução de cima está no meio do caminho. “Ela vai ter que esperar”, diz o Bison. “E quem espera numa linha de montagem…”",
+  "en": "Faísca's assembly line jammed. The instruction **R2 ← R1 + 1** arrived to be decoded, but **R1 hasn't been written yet**: the instruction above is halfway along. “It'll have to wait”, says Bison. “And whoever waits on an assembly line…”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Quando uma instrução precisa do resultado da anterior, há um **conflito de dados** (hazard). Ela não pode seguir até o valor ser gravado. Os ciclos em que a linha fica esperando são **bolhas**: estágios vazios.",
+    "en": "When an instruction needs the previous one's result, there's a **data hazard**. It can't move on until the value is written. The cycles in which the line waits are **bubbles**: empty stages."
+   },
+   {
+    "pt": "Truque: se houver instruções **independentes** por perto, dá para **reordenar**, colocando uma delas entre as duas que dependem uma da outra. O resultado é o mesmo, e a linha não para. Compiladores fazem isso o tempo todo.",
+    "en": "Trick: if there are **independent** instructions nearby, you can **reorder**, placing one of them between the two that depend on each other. The result is the same, and the line doesn't stop. Compilers do this all the time."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Conflito de dados (hazard)",
+     "en": "Data hazard"
+    },
+    "def": {
+     "pt": "Uma instrução precisa de um valor que a anterior ainda não gravou.",
+     "en": "An instruction needs a value the previous one hasn't written yet."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Bolha",
+     "en": "Bubble"
+    },
+    "def": {
+     "pt": "Ciclo em que um estágio fica vazio porque a instrução está esperando.",
+     "en": "A cycle in which a stage sits empty because the instruction is waiting."
+    },
+    "dia": {
+     "pt": "A roupa molhada esperando a secadora liberar.",
+     "en": "The wet laundry waiting for the dryer to free up."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Reordenar",
+     "en": "Reordering"
+    },
+    "def": {
+     "pt": "Trocar a ordem de instruções independentes sem mudar o resultado.",
+     "en": "Changing the order of independent instructions without changing the result."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "R1 ← 5, depois R2 ← R1 + 1.",
+    "en": "R1 ← 5, then R2 ← R1 + 1."
+   },
+   "passos": [
+    {
+     "pt": "R1 ← 5 grava no ciclo 4.",
+     "en": "R1 ← 5 writes back at cycle 4."
+    },
+    {
+     "pt": "R2 ← R1 + 1 só pode decodificar depois disso: começa 2 ciclos atrasada. **2 bolhas**.",
+     "en": "R2 ← R1 + 1 can only decode after that: it starts 2 cycles late. **2 bubbles**."
+    }
+   ],
+   "conclusao": {
+    "pt": "Uma dependência custou 2 ciclos. Duas dependências, 4.",
+    "en": "One dependency cost 2 cycles. Two dependencies, 4."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Qual destes pares causa conflito de dados?",
+    "en": "Which of these pairs causes a data hazard?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "R1 ← 5 e depois R2 ← R1 + 1",
+      "en": "R1 ← 5 then R2 ← R1 + 1"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "A segunda usa o R1 que a primeira ainda está gravando.",
+      "en": "The second uses the R1 the first is still writing."
+     }
+    },
+    {
+     "texto": {
+      "pt": "R1 ← 5 e depois R3 ← 7",
+      "en": "R1 ← 5 then R3 ← 7"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "São independentes.",
+      "en": "They're independent."
+     }
+    },
+    {
+     "texto": {
+      "pt": "R3 ← 7 e depois R1 ← 5",
+      "en": "R3 ← 7 then R1 ← 5"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Também independentes.",
+      "en": "Also independent."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "Rode o programa com duas dependências, sem e com pipeline.",
+     "en": "Run the program with two dependencies, without and with a pipeline."
+    }
+   ],
+   "bancada": {
+    "tipo": "pipeline",
+    "instrs": [
+     {
+      "texto": "R1 ← 5"
+     },
+     {
+      "texto": "R2 ← R1 + 1",
+      "dep": true
+     },
+     {
+      "texto": "R3 ← 7"
+     },
+     {
+      "texto": "R4 ← R3 + 2",
+      "dep": true
+     }
+    ],
+    "rotuloModos": {
+     "pt": "Processador",
+     "en": "Processor"
+    },
+    "modos": [
+     {
+      "id": "seq",
+      "nome": {
+       "pt": "Sem pipeline",
+       "en": "No pipeline"
+      },
+      "pipeline": false
+     },
+     {
+      "id": "pipe",
+      "nome": {
+       "pt": "Com pipeline",
+       "en": "With pipeline"
+      },
+      "pipeline": true
+     }
+    ],
+    "metas": [
+     {
+      "texto": {
+       "pt": "Rodar sem pipeline",
+       "en": "Run without a pipeline"
+      },
+      "modo": "seq"
+     },
+     {
+      "texto": {
+       "pt": "Rodar com pipeline",
+       "en": "Run with a pipeline"
+      },
+      "modo": "pipe"
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 4,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 2,
+      "fb": {
+       "pt": "São duas dependências, cada uma com 2 bolhas.",
+       "en": "There are two dependencies, each with 2 bubbles."
+      }
+     }
+    ],
+    "pergunta": {
+     "pt": "Quantas bolhas apareceram com pipeline?",
+     "en": "How many bubbles showed up with the pipeline?"
+    }
+   },
+   "esperarMeta": true,
+   "pistas": [
+    {
+     "pt": "As bolhas aparecem riscadas no quadro.",
+     "en": "Bubbles show up hatched in the chart."
+    },
+    {
+     "pt": "Cada instrução com “R… + …” usa o resultado da de cima.",
+     "en": "Each instruction with “R… + …” uses the result of the one above."
+    },
+    {
+     "pt": "Exemplo resolvido: 2 + 2 = **4** bolhas; 11 ciclos em vez de 7.",
+     "en": "Worked example: 2 + 2 = **4** bubbles; 11 cycles instead of 7."
+    }
+   ],
+   "regra": {
+    "pt": "Cada dependência com a instrução anterior custa bolhas no pipeline.",
+    "en": "Each dependency on the previous instruction costs bubbles in the pipeline."
+   }
+  },
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "O Bison reordenou: as duas instruções independentes foram para cima. Rode a versão reordenada.",
+     "en": "Bison reordered: the two independent instructions moved up. Run the reordered version."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Quantos ciclos a versão reordenada vai levar?",
+     "en": "How many cycles will the reordered version take?"
+    },
+    "opcoes": [
+     {
+      "pt": "11, igual",
+      "en": "11, the same"
+     },
+     {
+      "pt": "7, sem bolhas",
+      "en": "7, no bubbles"
+     },
+     {
+      "pt": "16",
+      "en": "16"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Entre R1 ← 5 e R2 ← R1 + 1 agora há outra instrução: quando R2 decodifica, R1 já está a caminho de ser gravado.",
+     "en": "Between R1 ← 5 and R2 ← R1 + 1 there's now another instruction: by the time R2 decodes, R1 is on its way to being written."
+    }
+   },
+   "bancada": {
+    "tipo": "pipeline",
+    "instrs": [
+     {
+      "texto": "R1 ← 5"
+     },
+     {
+      "texto": "R2 ← R1 + 1",
+      "dep": true
+     },
+     {
+      "texto": "R3 ← 7"
+     },
+     {
+      "texto": "R4 ← R3 + 2",
+      "dep": true
+     }
+    ],
+    "rotuloModos": {
+     "pt": "Ordem",
+     "en": "Order"
+    },
+    "modos": [
+     {
+      "id": "orig",
+      "nome": {
+       "pt": "Ordem original",
+       "en": "Original order"
+      },
+      "pipeline": true
+     },
+     {
+      "id": "reord",
+      "nome": {
+       "pt": "Reordenada",
+       "en": "Reordered"
+      },
+      "pipeline": true,
+      "instrs": [
+       {
+        "texto": "R1 ← 5"
+       },
+       {
+        "texto": "R3 ← 7"
+       },
+       {
+        "texto": "R2 ← R1 + 1"
+       },
+       {
+        "texto": "R4 ← R3 + 2"
+       }
+      ]
+     }
+    ],
+    "metas": [
+     {
+      "texto": {
+       "pt": "Rodar a ordem original",
+       "en": "Run the original order"
+      },
+      "modo": "orig"
+     },
+     {
+      "texto": {
+       "pt": "Rodar a reordenada",
+       "en": "Run the reordered one"
+      },
+      "modo": "reord"
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 7,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 11,
+      "fb": {
+       "pt": "Essa é a ordem original.",
+       "en": "That's the original order."
+      }
+     }
+    ],
+    "pergunta": {
+     "pt": "Quantos ciclos levou a versão reordenada?",
+     "en": "How many cycles did the reordered version take?"
+    }
+   },
+   "esperarMeta": true,
+   "pistas": [
+    {
+     "pt": "Olhe a tabela de comparação.",
+     "en": "Look at the comparison table."
+    },
+    {
+     "pt": "Sem bolhas, 4 instruções levam 4 + 3 ciclos.",
+     "en": "With no bubbles, 4 instructions take 4 + 3 cycles."
+    },
+    {
+     "pt": "Exemplo resolvido: **7** ciclos, mesmo resultado nos registradores.",
+     "en": "Worked example: **7** cycles, same result in the registers."
+    }
+   ],
+   "regra": {
+    "pt": "Intercalar instruções independentes esconde a espera.",
+    "en": "Interleaving independent instructions hides the wait."
+   }
+  },
+  {
+   "quem": "quartzo",
+   "pergunta": [
+    {
+     "pt": "A Faísca quer reordenar mais: pôr **R2 ← R1 + 1** antes de **R1 ← 5**. Pode?",
+     "en": "Faísca wants to reorder further: put **R2 ← R1 + 1** before **R1 ← 5**. Is that allowed?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Não: R2 usaria o R1 antigo, e o resultado mudaria",
+       "en": "No: R2 would use the old R1, and the result would change"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Reordenar só vale quando o resultado continua o mesmo.",
+       "en": "Reordering is only allowed when the result stays the same."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Sim: a ordem nunca importa",
+       "en": "Yes: order never matters"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Importa quando uma usa o resultado da outra.",
+       "en": "It matters when one uses the other's result."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Sim, desde que tenha pipeline",
+       "en": "Yes, as long as there's a pipeline"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O pipeline não muda o significado do programa.",
+       "en": "The pipeline doesn't change the program's meaning."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que R2 ← R1 + 1 calcularia se R1 ainda não fosse 5?",
+     "en": "What would R2 ← R1 + 1 compute if R1 weren't 5 yet?"
+    },
+    {
+     "pt": "Dependências definem uma ordem obrigatória.",
+     "en": "Dependencies define a required order."
+    },
+    {
+     "pt": "Exemplo resolvido: não pode; quem depende vem sempre depois de quem produz.",
+     "en": "Worked example: it can't; the consumer always comes after the producer."
+    }
+   ],
+   "regra": {
+    "pt": "Só se reordena o que é independente: quem usa um valor vem depois de quem o produz.",
+    "en": "Only independent instructions are reordered: whoever uses a value comes after whoever produces it."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "quartzo",
+  "pergunta": [
+   {
+    "pt": "Seis instruções num pipeline de 4 estágios, **cada uma dependendo da anterior** (2 bolhas por dependência). Quantos ciclos?",
+    "en": "Six instructions in a 4-stage pipeline, **each depending on the previous one** (2 bubbles per dependency). How many cycles?"
+   }
+  ],
+  "resposta": {
+   "tipo": "numero",
+   "valor": 19,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 9,
+     "fb": {
+      "pt": "9 seria sem nenhuma dependência.",
+      "en": "9 would be with no dependencies at all."
+     }
+    },
+    {
+     "valor": 24,
+     "fb": {
+      "pt": "24 é sem pipeline.",
+      "en": "24 is without a pipeline."
+     }
+    },
+    {
+     "valor": 21,
+     "fb": {
+      "pt": "A primeira instrução não depende de ninguém: são 5 dependências.",
+      "en": "The first instruction depends on nothing: there are 5 dependencies."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Sem dependências: 4 + 5 = 9 ciclos.",
+    "en": "With no dependencies: 4 + 5 = 9 cycles."
+   },
+   {
+    "pt": "São 5 dependências (da 2ª à 6ª), 2 bolhas cada.",
+    "en": "There are 5 dependencies (2nd to 6th), 2 bubbles each."
+   },
+   {
+    "pt": "Exemplo resolvido: 9 + 5 × 2 = **19** ciclos, quase o dobro.",
+    "en": "Worked example: 9 + 5 × 2 = **19** cycles, almost double."
+   }
+  ],
+  "regra": {
+   "pt": "Ciclos = k + (n − 1) + bolhas. Uma corrente de dependências come o ganho do pipeline.",
+   "en": "Cycles = k + (n − 1) + bubbles. A chain of dependencies eats the pipeline's gain."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "faisca",
+   "pergunta": {
+    "pt": "O que é uma bolha no pipeline?",
+    "en": "What is a bubble in the pipeline?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Um ciclo em que um estágio fica vazio esperando um resultado",
+       "en": "A cycle in which a stage sits empty waiting for a result"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Tempo perdido.",
+       "en": "Lost time."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Uma instrução extra",
+       "en": "An extra instruction"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Não faz trabalho nenhum: é espera.",
+       "en": "It does no work: it's waiting."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Um erro de cálculo",
+       "en": "A calculation error"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O resultado fica certo; só demora mais.",
+       "en": "The result stays right; it just takes longer."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Conflito de dados: uma instrução precisa do resultado da anterior e espera (bolhas). Reordenar instruções independentes esconde a espera sem mudar o resultado. Quem usa um valor vem sempre depois de quem o produz.",
+  "en": "Data hazard: an instruction needs the previous one's result and waits (bubbles). Reordering independent instructions hides the wait without changing the result. Whoever uses a value always comes after whoever produces it."
+ }
+}

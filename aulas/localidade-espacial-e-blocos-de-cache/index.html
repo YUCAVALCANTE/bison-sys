@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Localidade espacial e blocos de cache: por que a ordem do laço muda a velocidade · Bison.sys</title>
+<meta name="description" content="Veja por que percorrer uma matriz por linhas é mais rápido que por colunas: a cache traz blocos de endereços vizinhos. Simule as duas ordens e compare a taxa de acerto.">
+<link rel="canonical" href="https://yucavalcante.com/bison-sys/aulas/localidade-espacial-e-blocos-de-cache/">
+<meta name="theme-color" content="#3B2416">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Localidade espacial e blocos de cache: por que a ordem do laço muda a velocidade">
+<meta property="og:description" content="Veja por que percorrer uma matriz por linhas é mais rápido que por colunas: a cache traz blocos de endereços vizinhos. Simule as duas ordens e compare a taxa de acerto.">
+<meta property="og:url" content="https://yucavalcante.com/bison-sys/aulas/localidade-espacial-e-blocos-de-cache/">
+<meta property="og:image" content="https://yucavalcante.com/bison-sys/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Localidade espacial e blocos de cache: por que a ordem do laço muda a velocidade",
+  "description": "Veja por que percorrer uma matriz por linhas é mais rápido que por colunas: a cache traz blocos de endereços vizinhos. Simule as duas ordens e compare a taxa de acerto.",
+  "url": "https://yucavalcante.com/bison-sys/aulas/localidade-espacial-e-blocos-de-cache/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Bloco (linha de cache)",
+   "Localidade espacial",
+   "Mapeamento direto"
+  ],
+  "image": "https://yucavalcante.com/bison-sys/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de arquitetura de computadores grátis · Bison.sys",
+   "url": "https://yucavalcante.com/bison-sys/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Bison.sys",
+    "item": "https://yucavalcante.com/bison-sys/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Localidade espacial e blocos de cache",
+    "item": "https://yucavalcante.com/bison-sys/aulas/localidade-espacial-e-blocos-de-cache/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Bison<em>.sys</em></span></a>
+    <a class="b-jogar" href="../../#/missao/em-linha-ou-em-coluna">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Bison.sys</a> › <a href="../../ementa/#ementa">Mundo 09 · <span lang="en">Hierarchy</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 09 · Perto e longe</p>
+    <h1>Localidade espacial e blocos de cache: por que a ordem do laço muda a velocidade</h1>
+    <p class="lead">Veja por que percorrer uma matriz por linhas é mais rápido que por colunas: a cache traz blocos de endereços vizinhos. Simule as duas ordens e compare a taxa de acerto.</p>
+    <p><a class="cta" href="../../#/missao/em-linha-ou-em-coluna">Praticar esta aula jogando: “Em linha ou em coluna”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>A cache não traz um endereço sozinho: traz um <strong>bloco</strong> de vizinhos (aqui, 4 endereços). Ler o endereço 8 traz 8, 9, 10 e 11. Se o programa usa os vizinhos logo depois, eles já estão lá: é a <strong>localidade espacial</strong>.</p>
+      <p>Uma tabela é guardada <strong>linha após linha</strong> na memória. Percorrer por linha usa os vizinhos; percorrer por coluna pula de 4 em 4 e, numa cache pequena, cada bloco é expulso antes de ser reaproveitado.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Bloco (linha de cache)</dt><dd><p>Grupo de endereços vizinhos que a cache traz de uma vez.</p><p class="ex"><span>No dia a dia:</span> Pegar a caixa inteira de parafusos, não um parafuso.</p></dd></div>
+        <div class="termo"><dt>Localidade espacial</dt><dd><p>Depois de usar um endereço, o programa tende a usar os vizinhos.</p></dd></div>
+        <div class="termo"><dt>Mapeamento direto</dt><dd><p>Cada bloco da memória só pode ocupar uma linha da cache: bloco ÷ linhas, o resto.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Tabela 4 × 4 nos endereços 0 a 15; a linha 1 da tabela ocupa 4 a 7.</p>
+      <ol>
+        <li>Por linha: 0, 1, 2, 3 → uma falta (bloco 0 a 3) e três acertos. E assim em cada linha.</li>
+        <li>Por coluna: 0, 4, 8, 12, 1… cada leitura cai num bloco diferente; com só 2 linhas de cache, um expulsa o outro.</li>
+      </ol>
+      <p class="conclusao">A ordem em que se percorre os dados muda a velocidade, mesmo com o mesmo resultado.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">A cache traz blocos de endereços vizinhos (localidade espacial). Mapeamento direto: linha = bloco mod linhas. Percorrer os dados na ordem em que estão guardados aproveita os blocos; pular de longe em longe gera faltas.</p>
+      <ul>
+        <li>Leitura em sequência: uma falta por bloco, o resto acerta.</li>
+        <li>Percorra os dados na ordem em que estão guardados na memória.</li>
+        <li>Mapeamento direto: linha = bloco mod número de linhas. Blocos com o mesmo resto disputam a linha.</li>
+        <li>Mesmo cálculo, outra ordem de acesso: pode ser muito mais rápido.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de mexer na bancada você faz uma previsão e diz o quanto tem certeza. Depois acende lâmpadas, encaixa portas ou soma coluna por coluna, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/missao/em-linha-ou-em-coluna">Jogar “Em linha ou em coluna”</a> <a class="cta fantasma" href="../../">Abrir a oficina do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Spatial locality and cache blocks: why loop order changes speed</summary>
+      <div>
+        <p>See why walking a matrix by rows is faster than by columns: the cache brings in blocks of neighbouring addresses. Simulate both orders and compare the hit rate.</p>
+        <p>The cache doesn&#x27;t bring in one address alone: it brings a <strong>block</strong> of neighbours (here, 4 addresses). Reading address 8 brings 8, 9, 10 and 11. If the program uses the neighbours right after, they&#x27;re already there: that&#x27;s <strong>spatial locality</strong>.</p>
+        <p>A table is stored <strong>row after row</strong> in memory. Walking by row uses the neighbours; walking by column skips 4 at a time and, in a small cache, each block is evicted before it&#x27;s reused.</p>
+        <p class="regra">The cache brings in blocks of neighbouring addresses (spatial locality). Direct mapping: line = block mod lines. Walking data in stored order uses the blocks; jumping far apart causes misses.</p>
+        <p><a href="../../?lang=en#/missao/em-linha-ou-em-coluna">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Bison.sys</h2>
+      <ol>
+        <li><a href="../numeros-binarios/">Mundo 01 · Números binários</a></li>
+        <li><a href="../binario-decimal-hexadecimal/">Mundo 01 · Converter binário, decimal e hexadecimal</a></li>
+        <li><a href="../tabela-ascii/">Mundo 01 · Tabela ASCII</a></li>
+        <li><a href="../portas-logicas-and-or/">Mundo 02 · Portas lógicas E (AND) e OU (OR)</a></li>
+        <li><a href="../porta-not-nand-xor/">Mundo 02 · Portas lógicas NOT, NAND e XOR</a></li>
+        <li><a href="../circuitos-logicos/">Mundo 02 · Circuitos lógicos combinacionais</a></li>
+        <li><a href="../soma-binaria/">Mundo 03 · Soma binária com vai-um</a></li>
+        <li><a href="../meio-somador-somador-completo/">Mundo 03 · Meio-somador e somador completo</a></li>
+        <li><a href="../overflow-complemento-de-dois/">Mundo 03 · Overflow e complemento de dois</a></li>
+        <li><a href="../latch-sr/">Mundo 04 · Latch SR</a></li>
+        <li><a href="../flip-flop-d-clock/">Mundo 04 · Flip-flop D e clock</a></li>
+        <li><a href="../registrador/">Mundo 04 · Registrador</a></li>
+        <li><a href="../multiplexador/">Mundo 05 · Multiplexador (MUX)</a></li>
+        <li><a href="../subtracao-binaria/">Mundo 05 · Subtração binária com complemento de dois</a></li>
+        <li><a href="../flags-da-alu/">Mundo 05 · Flags da ALU</a></li>
+        <li><a href="../opcode-e-operando/">Mundo 06 · Opcode e operando</a></li>
+        <li><a href="../conjunto-de-instrucoes/">Mundo 06 · Conjunto de instruções (ISA)</a></li>
+        <li><a href="../programa-armazenado-von-neumann/">Mundo 06 · Programa armazenado (arquitetura de von Neumann)</a></li>
+        <li><a href="../ciclo-busca-decodifica-executa/">Mundo 07 · Ciclo de busca, decodificação e execução</a></li>
+        <li><a href="../contador-de-programa-e-saltos/">Mundo 07 · Contador de programa (PC) e saltos</a></li>
+        <li><a href="../primeiro-programa-em-linguagem-de-maquina/">Mundo 07 · Primeiro programa em linguagem de máquina</a></li>
+        <li><a href="../assembly-rotulos-e-lacos/">Mundo 08 · Assembly</a></li>
+        <li><a href="../multiplicacao-em-assembly/">Mundo 08 · Multiplicação em assembly com somas repetidas e contador</a></li>
+        <li><a href="../pilha-e-sub-rotinas/">Mundo 08 · Pilha (stack), PUSH, POP, CALL e RET</a></li>
+        <li><a href="../hierarquia-de-memoria/">Mundo 09 · Hierarquia de memória</a></li>
+        <li aria-current="page"><span>Mundo 09 · Localidade espacial e blocos de cache</span></li>
+        <li><a href="../taxa-de-acerto-da-cache/">Mundo 09 · Taxa de acerto da cache e conjunto de trabalho</a></li>
+        <li><a href="../interrupcoes-e-polling/">Mundo 10 · Interrupção ou polling</a></li>
+        <li><a href="../polling-intervalo/">Mundo 10 · Intervalo de polling</a></li>
+        <li><a href="../barramento-e-entrada-saida-mapeada-em-memoria/">Mundo 10 · Barramento e entrada e saída mapeada em memória, explicados na prática</a></li>
+        <li><a href="../pipeline-do-processador/">Mundo 11 · Pipeline do processador</a></li>
+        <li><a href="../conflitos-de-dados-no-pipeline/">Mundo 11 · Conflitos de dados no pipeline</a></li>
+        <li><a href="../lei-de-amdahl-e-processadores-multinucleo/">Mundo 11 · Lei de Amdahl</a></li>
+        <li><a href="../como-o-computador-funciona-do-bit-ao-programa/">Mundo 12 · Como o computador funciona, do bit ao programa</a></li>
+        <li><a href="../projeto-final-arquitetura-de-computadores/">Mundo 12 · Projeto final de arquitetura de computadores</a></li>
+      </ol>
+      <p><a href="../../ementa/">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Bison.sys faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A Sílex-8 é um modelo simplificado, feito para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

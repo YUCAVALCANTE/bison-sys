@@ -1,0 +1,659 @@
+{
+ "id": "endereco-que-e-aparelho",
+ "mundo": "10",
+ "quem": "bison",
+ "titulo": {
+  "pt": "Endereço que é aparelho",
+  "en": "An address that's a device"
+ },
+ "seo": {
+  "slug": "barramento-e-entrada-saida-mapeada-em-memoria",
+  "titulo": {
+   "pt": "Barramento e entrada e saída mapeada em memória, explicados na prática",
+   "en": "Bus and memory-mapped I/O, explained hands-on"
+  },
+  "descricao": {
+   "pt": "Entenda o barramento (endereço, dados e controle) e a E/S mapeada em memória: endereços que não são memória, mas aparelhos. Acenda um painel de lâmpadas com STA e leia um teclado com LDA.",
+   "en": "Understand the bus (address, data and control) and memory-mapped I/O: addresses that aren't memory but devices. Light a lamp panel with STA and read a keypad with LDA."
+  }
+ },
+ "abertura": {
+  "pt": "O Bison liga um painel de lâmpadas no **endereço 15** e um teclado numérico no **endereço 14**. “Não tem instrução nova”, ele diz. “Para a Sílex-8, o painel é só mais um endereço. Escreva nele e veja.”",
+  "en": "Bison wires a lamp panel to **address 15** and a numeric keypad to **address 14**. “There's no new instruction”, he says. “To the Sílex-8, the panel is just another address. Write to it and see.”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Processador, memória e aparelhos conversam por um **barramento**: fios de **endereço** (com quem falar), de **dados** (o valor) e de **controle** (ler ou escrever). Cada peça escuta os endereços que são dela.",
+    "en": "Processor, memory and devices talk over a **bus**: **address** wires (who to talk to), **data** wires (the value) and **control** wires (read or write). Each part listens for the addresses that belong to it."
+   },
+   {
+    "pt": "Na **E/S mapeada em memória**, alguns endereços não são memória: são aparelhos. **STA 15** acende o painel; **LDA 14** lê o teclado. As mesmas instruções de sempre agora conversam com o mundo.",
+    "en": "With **memory-mapped I/O**, some addresses aren't memory: they're devices. **STA 15** lights the panel; **LDA 14** reads the keypad. The usual instructions now talk to the world."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Barramento",
+     "en": "Bus"
+    },
+    "def": {
+     "pt": "Conjunto de fios compartilhado por processador, memória e aparelhos: endereço, dados e controle.",
+     "en": "A set of wires shared by processor, memory and devices: address, data and control."
+    },
+    "dia": {
+     "pt": "Uma rua com casas numeradas: o carteiro (dados) precisa do número (endereço).",
+     "en": "A street of numbered houses: the mail carrier (data) needs the number (address)."
+    }
+   },
+   {
+    "termo": {
+     "pt": "E/S mapeada em memória",
+     "en": "Memory-mapped I/O"
+    },
+    "def": {
+     "pt": "Aparelhos que respondem em endereços, como se fossem memória.",
+     "en": "Devices that answer at addresses, as if they were memory."
+    },
+    "maquina": {
+     "pt": "Endereço 15 = painel; endereço 14 = teclado.",
+     "en": "Address 15 = panel; address 14 = keypad."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "LDI 5 e depois STA 15.",
+    "en": "LDI 5 then STA 15."
+   },
+   "passos": [
+    {
+     "pt": "Endereço: 15. Dados: 5 (0000 0101). Controle: escrever.",
+     "en": "Address: 15. Data: 5 (0000 0101). Control: write."
+    },
+    {
+     "pt": "A memória ignora o endereço 15; o painel o reconhece e acende as lâmpadas do 4 e do 1.",
+     "en": "Memory ignores address 15; the panel recognises it and lights the 4 and 1 lamps."
+    }
+   ],
+   "conclusao": {
+    "pt": "Escrever num endereço de aparelho é dar uma ordem a ele.",
+    "en": "Writing to a device address is giving it an order."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Quais são os três tipos de fio do barramento?",
+    "en": "What are the three kinds of wire on the bus?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Endereço, dados e controle",
+      "en": "Address, data and control"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Com quem, o quê e ler ou escrever.",
+      "en": "Who, what, and read or write."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Entrada, saída e terra",
+      "en": "Input, output and ground"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Pense no que o processador precisa dizer: com quem, o quê e como.",
+      "en": "Think of what the processor needs to say: who, what and how."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Opcode, operando e PC",
+      "en": "Opcode, operand and PC"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso é a instrução e um registrador.",
+      "en": "That's the instruction and a register."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "Rode o programa que escreve 5 no endereço 15 e veja o painel.",
+     "en": "Run the program that writes 5 to address 15 and watch the panel."
+    }
+   ],
+   "bancada": {
+    "tipo": "maquina",
+    "asm": "LDI 5\nSTA 15\nHLT",
+    "painel": 15,
+    "metas": [
+     {
+      "texto": {
+       "pt": "Acender o painel com 5",
+       "en": "Light the panel with 5"
+      },
+      "cond": {
+       "mem": {
+        "15": 5
+       }
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "As lâmpadas do 4 e do 1: 0000 0101",
+       "en": "The 4 and 1 lamps: 0000 0101"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "O painel mostra o byte em binário.",
+       "en": "The panel shows the byte in binary."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Cinco lâmpadas",
+       "en": "Five lamps"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O painel mostra o número em binário, não em quantidade.",
+       "en": "The panel shows the number in binary, not as a count."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nenhuma: STA guarda na memória",
+       "en": "None: STA stores in memory"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O endereço 15 é do painel.",
+       "en": "Address 15 belongs to the panel."
+      }
+     }
+    ],
+    "pergunta": {
+     "pt": "Quais lâmpadas acenderam?",
+     "en": "Which lamps lit up?"
+    }
+   },
+   "esperarMeta": true,
+   "pistas": [
+    {
+     "pt": "5 em binário de 8 bits.",
+     "en": "5 in 8-bit binary."
+    },
+    {
+     "pt": "5 = 4 + 1.",
+     "en": "5 = 4 + 1."
+    },
+    {
+     "pt": "Exemplo resolvido: 0000 0101: lâmpadas do 4 e do 1.",
+     "en": "Worked example: 0000 0101: the 4 and 1 lamps."
+    }
+   ],
+   "regra": {
+    "pt": "STA num endereço de aparelho manda o valor para o aparelho.",
+    "en": "STA to a device address sends the value to the device."
+   }
+  },
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "O teclado (endereço 14) está com **6**. Escreva um programa que acenda no painel (endereço 15) **o número do teclado mais 1**.",
+     "en": "The keypad (address 14) holds **6**. Write a program that lights on the panel (address 15) **the keypad number plus 1**."
+    }
+   ],
+   "dados": {
+    "legenda": {
+     "pt": "A tabela de opcodes da Sílex-8, pregada na parede",
+     "en": "The Sílex-8 opcode table, pinned to the wall"
+    },
+    "colunas": [
+     {
+      "pt": "Opcode",
+      "en": "Opcode"
+     },
+     {
+      "pt": "Nome",
+      "en": "Name"
+     },
+     {
+      "pt": "O que faz",
+      "en": "What it does"
+     }
+    ],
+    "linhas": [
+     [
+      "0001 (1)",
+      "LDA a",
+      {
+       "pt": "carrega no ACC o valor do endereço a",
+       "en": "loads the value at address a into ACC"
+      }
+     ],
+     [
+      "0010 (2)",
+      "ADD a",
+      {
+       "pt": "soma ao ACC o valor do endereço a",
+       "en": "adds the value at address a to ACC"
+      }
+     ],
+     [
+      "0011 (3)",
+      "SUB a",
+      {
+       "pt": "subtrai do ACC o valor do endereço a",
+       "en": "subtracts the value at address a from ACC"
+      }
+     ],
+     [
+      "0100 (4)",
+      "STA a",
+      {
+       "pt": "guarda o ACC no endereço a",
+       "en": "stores ACC at address a"
+      }
+     ],
+     [
+      "0101 (5)",
+      "LDI n",
+      {
+       "pt": "põe o número n (0 a 15) no ACC",
+       "en": "puts the number n (0 to 15) in ACC"
+      }
+     ],
+     [
+      "0110 (6)",
+      "JMP a",
+      {
+       "pt": "pula para o endereço a",
+       "en": "jumps to address a"
+      }
+     ],
+     [
+      "0111 (7)",
+      "JZ a",
+      {
+       "pt": "pula para a se o último resultado foi zero",
+       "en": "jumps to a if the last result was zero"
+      }
+     ],
+     [
+      "1110 (14)",
+      "OUT",
+      {
+       "pt": "escreve o ACC na fita de saída",
+       "en": "writes ACC to the output tape"
+      }
+     ],
+     [
+      "1111 (15)",
+      "HLT",
+      {
+       "pt": "para a máquina",
+       "en": "halts the machine"
+      }
+     ]
+    ]
+   },
+   "bancada": {
+    "tipo": "maquina",
+    "editavel": true,
+    "painel": 15,
+    "teclado": 14,
+    "teclas": {
+     "14": 6
+    },
+    "asm": "; leia o teclado, some 1 e escreva no painel\n\nHLT\num: DB 1",
+    "solucao": "LDA 14\nADD um\nSTA 15\nHLT\num: DB 1",
+    "metas": [
+     {
+      "texto": {
+       "pt": "Acender 7 no painel (teclado em 6)",
+       "en": "Light 7 on the panel (keypad at 6)"
+      },
+      "cond": {
+       "mem": {
+        "15": 7
+       }
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Ler o teclado é carregar do endereço 14.",
+     "en": "Reading the keypad is loading from address 14."
+    },
+    {
+     "pt": "Para somar 1, use o endereço do rótulo um.",
+     "en": "To add 1, use the address of the label one."
+    },
+    {
+     "pt": "Exemplo resolvido: LDA 14 / ADD um / STA 15 / HLT.",
+     "en": "Worked example: LDA 14 / ADD one / STA 15 / HLT."
+    }
+   ],
+   "regra": {
+    "pt": "LDA num endereço de aparelho lê o aparelho; STA escreve nele.",
+    "en": "LDA from a device address reads the device; STA writes to it."
+   }
+  },
+  {
+   "quem": "quartzo",
+   "pergunta": [
+    {
+     "pt": "No barramento, quando a Sílex-8 executa **LDA 14**, o que viaja em cada grupo de fios?",
+     "en": "On the bus, when the Sílex-8 runs **LDA 14**, what travels on each group of wires?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Endereço: 14 (vai). Controle: ler. Dados: o número do teclado (volta)",
+       "en": "Address: 14 (out). Control: read. Data: the keypad number (back)"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "O processador diz com quem e o quê; o aparelho responde nos fios de dados.",
+       "en": "The processor says who and what; the device answers on the data wires."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Endereço: o número do teclado. Dados: 14",
+       "en": "Address: the keypad number. Data: 14"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Trocou: 14 é o endereço; o número digitado é o dado.",
+       "en": "Swapped: 14 is the address; the typed number is the data."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Só os fios de dados são usados",
+       "en": "Only the data wires are used"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Sem endereço, o teclado não saberia que é com ele.",
+       "en": "Without an address, the keypad wouldn't know it's being addressed."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Endereço = com quem. Controle = ler ou escrever. Dados = o valor.",
+     "en": "Address = who. Control = read or write. Data = the value."
+    },
+    {
+     "pt": "Numa leitura, o valor vem do aparelho para o processador.",
+     "en": "In a read, the value comes from the device to the processor."
+    },
+    {
+     "pt": "Exemplo resolvido: endereço 14, controle “ler”, dados = o número do teclado.",
+     "en": "Worked example: address 14, control “read”, data = the keypad number."
+    }
+   ],
+   "regra": {
+    "pt": "Barramento: endereço (com quem), dados (o valor), controle (ler ou escrever).",
+    "en": "Bus: address (who), data (the value), control (read or write)."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "quartzo",
+  "pergunta": [
+   {
+    "pt": "Junte o Mundo 08 com este: faça o **painel** contar 3, 2, 1, 0 (em vez da fita). Parta da contagem regressiva.",
+    "en": "Combine World 08 with this one: make the **panel** count 3, 2, 1, 0 (instead of the tape). Start from the countdown."
+   }
+  ],
+  "dados": {
+   "legenda": {
+    "pt": "A tabela de opcodes da Sílex-8, pregada na parede",
+    "en": "The Sílex-8 opcode table, pinned to the wall"
+   },
+   "colunas": [
+    {
+     "pt": "Opcode",
+     "en": "Opcode"
+    },
+    {
+     "pt": "Nome",
+     "en": "Name"
+    },
+    {
+     "pt": "O que faz",
+     "en": "What it does"
+    }
+   ],
+   "linhas": [
+    [
+     "0001 (1)",
+     "LDA a",
+     {
+      "pt": "carrega no ACC o valor do endereço a",
+      "en": "loads the value at address a into ACC"
+     }
+    ],
+    [
+     "0010 (2)",
+     "ADD a",
+     {
+      "pt": "soma ao ACC o valor do endereço a",
+      "en": "adds the value at address a to ACC"
+     }
+    ],
+    [
+     "0011 (3)",
+     "SUB a",
+     {
+      "pt": "subtrai do ACC o valor do endereço a",
+      "en": "subtracts the value at address a from ACC"
+     }
+    ],
+    [
+     "0100 (4)",
+     "STA a",
+     {
+      "pt": "guarda o ACC no endereço a",
+      "en": "stores ACC at address a"
+     }
+    ],
+    [
+     "0101 (5)",
+     "LDI n",
+     {
+      "pt": "põe o número n (0 a 15) no ACC",
+      "en": "puts the number n (0 to 15) in ACC"
+     }
+    ],
+    [
+     "0110 (6)",
+     "JMP a",
+     {
+      "pt": "pula para o endereço a",
+      "en": "jumps to address a"
+     }
+    ],
+    [
+     "0111 (7)",
+     "JZ a",
+     {
+      "pt": "pula para a se o último resultado foi zero",
+      "en": "jumps to a if the last result was zero"
+     }
+    ],
+    [
+     "1110 (14)",
+     "OUT",
+     {
+      "pt": "escreve o ACC na fita de saída",
+      "en": "writes ACC to the output tape"
+     }
+    ],
+    [
+     "1111 (15)",
+     "HLT",
+     {
+      "pt": "para a máquina",
+      "en": "halts the machine"
+     }
+    ]
+   ]
+  },
+  "bancada": {
+   "tipo": "maquina",
+   "editavel": true,
+   "painel": 15,
+   "asm": "      LDA n\nlaco: OUT        ; mostra o número\n      SUB um\n      JZ fim     ; chegou a zero? sai do laço\n      JMP laco   ; senão, volta\nfim:  HLT\nn:    DB 3\num:   DB 1",
+   "solucao": "      LDA n\nlaco: STA 15\n      SUB um\n      JZ fim\n      JMP laco\nfim:  STA 15\n      HLT\nn:    DB 3\num:   DB 1",
+   "metas": [
+    {
+     "texto": {
+      "pt": "Painel mostra 3",
+      "en": "Panel shows 3"
+     },
+     "cond": {
+      "mem": {
+       "15": 3
+      }
+     }
+    },
+    {
+     "texto": {
+      "pt": "Painel mostra 2",
+      "en": "Panel shows 2"
+     },
+     "cond": {
+      "mem": {
+       "15": 2
+      }
+     }
+    },
+    {
+     "texto": {
+      "pt": "Painel mostra 1",
+      "en": "Panel shows 1"
+     },
+     "cond": {
+      "mem": {
+       "15": 1
+      }
+     }
+    },
+    {
+     "texto": {
+      "pt": "Painel termina em 0",
+      "en": "Panel ends at 0"
+     },
+     "cond": {
+      "mem": {
+       "15": 0
+      },
+      "parada": true
+     }
+    }
+   ]
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "Troque o OUT por STA 15.",
+    "en": "Swap the OUT for STA 15."
+   },
+   {
+    "pt": "Para o 0 aparecer, escreva no painel também depois de sair do laço.",
+    "en": "For the 0 to show, also write to the panel after leaving the loop."
+   },
+   {
+    "pt": "Exemplo resolvido: laco: STA 15 … fim: STA 15 / HLT.",
+    "en": "Worked example: loop: STA 15 … end: STA 15 / HLT."
+   }
+  ],
+  "regra": {
+   "pt": "Com E/S mapeada em memória, qualquer programa vira programa de aparelho trocando o endereço.",
+   "en": "With memory-mapped I/O, any program becomes a device program by changing the address."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "bison",
+   "pergunta": {
+    "pt": "Na E/S mapeada em memória, como o programa acende o painel?",
+    "en": "With memory-mapped I/O, how does a program light the panel?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Escrevendo (STA) no endereço do painel",
+       "en": "Writing (STA) to the panel's address"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Sem instrução especial.",
+       "en": "No special instruction."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Com uma instrução LIGAR",
+       "en": "With a TURN-ON instruction"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A Sílex-8 não tem; nem precisa.",
+       "en": "The Sílex-8 has none; it doesn't need one."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Somando 15 no ACC",
+       "en": "Adding 15 to ACC"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "15 é o endereço, não um valor para somar.",
+       "en": "15 is the address, not a value to add."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Barramento: endereço (com quem), dados (o valor), controle (ler ou escrever). E/S mapeada em memória: aparelhos respondem em endereços; STA escreve no aparelho, LDA lê dele.",
+  "en": "Bus: address (who), data (the value), control (read or write). Memory-mapped I/O: devices answer at addresses; STA writes to the device, LDA reads from it."
+ }
+}

@@ -1,0 +1,515 @@
+{
+ "id": "a-taxa-de-acerto",
+ "mundo": "09",
+ "quem": "quartzo",
+ "titulo": {
+  "pt": "A taxa de acerto",
+  "en": "The hit rate"
+ },
+ "seo": {
+  "slug": "taxa-de-acerto-da-cache",
+  "titulo": {
+   "pt": "Taxa de acerto da cache e conjunto de trabalho: quando os dados não cabem",
+   "en": "Cache hit rate and working set: when the data doesn't fit"
+  },
+  "descricao": {
+   "pt": "Calcule a taxa de acerto da cache e veja o que acontece quando o conjunto de dados que o programa usa não cabe nela: a taxa despenca e o tempo médio dispara.",
+   "en": "Compute the cache hit rate and see what happens when the set of data a program uses doesn't fit in it: the rate collapses and average time shoots up."
+  }
+ },
+ "abertura": {
+  "pt": "O Quartzo dobrou o tamanho da tabela de um programa e ele ficou **dez vezes** mais lento, não duas. “Não é a conta que ficou maior”, ele diz. “É que agora os dados **não cabem na mesa**.”",
+  "en": "Quartzo doubled the size of a program's table and it got **ten times** slower, not twice. “It's not that the sum got bigger”, he says. “It's that the data **no longer fits on the desk**.”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "**Taxa de acerto** = acertos ÷ leituras. 6 acertos em 8 leituras dão 75%. Ela decide o tempo médio: com falta custando 100 vezes mais, cada ponto percentual conta.",
+    "en": "**Hit rate** = hits ÷ reads. 6 hits in 8 reads give 75%. It decides the average time: with a miss costing 100 times more, every percentage point counts."
+   },
+   {
+    "pt": "O **conjunto de trabalho** é o que o programa usa repetidamente. Se cabe na cache, depois da primeira volta tudo acerta. Se não cabe, cada bloco expulsa outro que logo será necessário, e a taxa pode cair a **zero**.",
+    "en": "The **working set** is what a program uses repeatedly. If it fits in the cache, after the first pass everything hits. If not, each block evicts another that will soon be needed, and the rate can drop to **zero**."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Taxa de acerto",
+     "en": "Hit rate"
+    },
+    "def": {
+     "pt": "Fração das leituras que encontram o dado na cache.",
+     "en": "The fraction of reads that find the data in the cache."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Conjunto de trabalho",
+     "en": "Working set"
+    },
+    "def": {
+     "pt": "Os dados que o programa usa repetidamente num trecho.",
+     "en": "The data a program uses repeatedly in a stretch of time."
+    },
+    "dia": {
+     "pt": "As ferramentas que você usa no conserto de hoje.",
+     "en": "The tools you use for today's repair."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Cache de 4 linhas. Um laço lê um endereço de cada bloco, três voltas.",
+    "en": "A 4-line cache. A loop reads one address per block, three passes."
+   },
+   "passos": [
+    {
+     "pt": "4 blocos: 1ª volta só faltas (4); 2ª e 3ª só acertos (8). Taxa 8 ÷ 12 ≈ 67%.",
+     "en": "4 blocks: 1st pass only misses (4); 2nd and 3rd only hits (8). Rate 8 ÷ 12 ≈ 67%."
+    },
+    {
+     "pt": "8 blocos: dois disputam cada linha. Cada leitura expulsa o próximo da volta. Taxa **0%**.",
+     "en": "8 blocks: two fight over each line. Each read evicts the next one in the pass. Rate **0%**."
+    }
+   ],
+   "conclusao": {
+    "pt": "Dobrar os dados pode zerar os acertos.",
+    "en": "Doubling the data can wipe out the hits."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Um laço faz 20 leituras e 15 acertam. Qual é a taxa de acerto?",
+    "en": "A loop makes 20 reads and 15 hit. What is the hit rate?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "75%",
+      "en": "75%"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "15 ÷ 20 = 0,75.",
+      "en": "15 ÷ 20 = 0.75."
+     }
+    },
+    {
+     "texto": {
+      "pt": "15%",
+      "en": "15%"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "15 é a quantidade, não a porcentagem.",
+      "en": "15 is the count, not the percentage."
+     }
+    },
+    {
+     "texto": {
+      "pt": "25%",
+      "en": "25%"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "25% é a taxa de falta.",
+      "en": "25% is the miss rate."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "quartzo",
+   "pergunta": [
+    {
+     "pt": "Numa rodada de 8 leituras, 6 acertaram. Qual a taxa de acerto, em porcentagem?",
+     "en": "In a run of 8 reads, 6 hit. What is the hit rate, as a percentage?"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 75,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 6,
+      "fb": {
+       "pt": "6 é a quantidade. Divida por 8.",
+       "en": "6 is the count. Divide by 8."
+      }
+     },
+     {
+      "valor": 25,
+      "fb": {
+       "pt": "Essa é a taxa de falta.",
+       "en": "That's the miss rate."
+      }
+     }
+    ],
+    "unidade": "%"
+   },
+   "pistas": [
+    {
+     "pt": "Taxa = acertos ÷ leituras.",
+     "en": "Rate = hits ÷ reads."
+    },
+    {
+     "pt": "6 ÷ 8 = 0,75.",
+     "en": "6 ÷ 8 = 0.75."
+    },
+    {
+     "pt": "Exemplo resolvido: **75%**.",
+     "en": "Worked example: **75%**."
+    }
+   ],
+   "regra": {
+    "pt": "Taxa de acerto = acertos ÷ leituras.",
+    "en": "Hit rate = hits ÷ reads."
+   }
+  },
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "Rode o laço de três voltas com **4 blocos** e com **8 blocos**, numa cache de 4 linhas.",
+     "en": "Run the three-pass loop with **4 blocks** and with **8 blocks**, in a 4-line cache."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Com 8 blocos (o dobro), a taxa de acerto vai…",
+     "en": "With 8 blocks (double), the hit rate will…"
+    },
+    "opcoes": [
+     {
+      "pt": "cair pela metade",
+      "en": "drop by half"
+     },
+     {
+      "pt": "ficar igual",
+      "en": "stay the same"
+     },
+     {
+      "pt": "ir a zero",
+      "en": "go to zero"
+     }
+    ],
+    "certa": 2,
+    "explica": {
+     "pt": "Cada linha recebe dois blocos que se alternam: quando um volta, o outro já o expulsou.",
+     "en": "Each line gets two blocks that take turns: when one comes back, the other has already evicted it."
+    }
+   },
+   "bancada": {
+    "tipo": "cache",
+    "linhas": 4,
+    "bloco": 4,
+    "rotuloModos": {
+     "pt": "Dados do laço",
+     "en": "Loop data"
+    },
+    "modos": [
+     {
+      "id": "cabe",
+      "nome": {
+       "pt": "4 blocos (cabem)",
+       "en": "4 blocks (they fit)"
+      },
+      "acessos": [
+       0,
+       4,
+       8,
+       12,
+       0,
+       4,
+       8,
+       12,
+       0,
+       4,
+       8,
+       12
+      ]
+     },
+     {
+      "id": "naocabe",
+      "nome": {
+       "pt": "8 blocos (não cabem)",
+       "en": "8 blocks (don't fit)"
+      },
+      "acessos": [
+       0,
+       4,
+       8,
+       12,
+       16,
+       20,
+       24,
+       28,
+       0,
+       4,
+       8,
+       12,
+       16,
+       20,
+       24,
+       28,
+       0,
+       4,
+       8,
+       12,
+       16,
+       20,
+       24,
+       28
+      ]
+     }
+    ],
+    "metas": [
+     {
+      "texto": {
+       "pt": "Rodar com 4 blocos",
+       "en": "Run with 4 blocks"
+      },
+      "modo": "cabe"
+     },
+     {
+      "texto": {
+       "pt": "Rodar com 8 blocos",
+       "en": "Run with 8 blocks"
+      },
+      "modo": "naocabe"
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Os 8 blocos não cabem nas 4 linhas: cada um expulsa outro que logo seria usado",
+       "en": "The 8 blocks don't fit in the 4 lines: each one evicts another that would soon be used"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "O conjunto de trabalho passou do tamanho da cache.",
+       "en": "The working set outgrew the cache."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A cache quebrou com dados demais",
+       "en": "The cache broke with too much data"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ela funciona igual; só que nada fica tempo bastante.",
+       "en": "It works the same; nothing just stays long enough."
+      }
+     },
+     {
+      "texto": {
+       "pt": "8 blocos leem endereços errados",
+       "en": "8 blocks read the wrong addresses"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Os endereços são certos; o problema é onde eles caem na cache.",
+       "en": "The addresses are right; the problem is where they land in the cache."
+      }
+     }
+    ],
+    "pergunta": {
+     "pt": "Por que a taxa foi a zero?",
+     "en": "Why did the rate go to zero?"
+    }
+   },
+   "esperarMeta": true,
+   "pistas": [
+    {
+     "pt": "Linha = bloco mod 4. Os blocos 0 e 4 caem na mesma linha.",
+     "en": "Line = block mod 4. Blocks 0 and 4 land in the same line."
+    },
+    {
+     "pt": "Na volta seguinte, o bloco 0 já foi expulso pelo 4.",
+     "en": "On the next pass, block 0 has already been evicted by 4."
+    },
+    {
+     "pt": "Exemplo resolvido: 4 blocos → 67%; 8 blocos → 0%: o conjunto de trabalho não cabe.",
+     "en": "Worked example: 4 blocks → 67%; 8 blocks → 0%: the working set doesn't fit."
+    }
+   ],
+   "regra": {
+    "pt": "Se o conjunto de trabalho não cabe na cache, a taxa de acerto despenca.",
+    "en": "If the working set doesn't fit in the cache, the hit rate collapses."
+   }
+  },
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "Com acerto de 1 ns e falta de mais 100 ns, quanto custa uma leitura em média se a taxa de acerto é **50%**?",
+     "en": "With a 1 ns hit and a 100 ns extra miss, what does a read cost on average if the hit rate is **50%**?"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 51,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 50,
+      "fb": {
+       "pt": "Não esqueça o 1 ns que toda leitura paga.",
+       "en": "Don't forget the 1 ns every read pays."
+      }
+     },
+     {
+      "valor": 101,
+      "fb": {
+       "pt": "Isso é com taxa de acerto 0%.",
+       "en": "That's with a 0% hit rate."
+      }
+     }
+    ],
+    "unidade": "ns"
+   },
+   "pistas": [
+    {
+     "pt": "Tempo = 1 + taxa de falta × 100.",
+     "en": "Time = 1 + miss rate × 100."
+    },
+    {
+     "pt": "Taxa de falta = 50% = 0,5.",
+     "en": "Miss rate = 50% = 0.5."
+    },
+    {
+     "pt": "Exemplo resolvido: 1 + 0,5 × 100 = **51 ns**, quase 5 vezes os 11 ns com 90% de acerto.",
+     "en": "Worked example: 1 + 0.5 × 100 = **51 ns**, almost 5 times the 11 ns at a 90% hit rate."
+    }
+   ],
+   "regra": {
+    "pt": "Pouca diferença na taxa de acerto vira muita diferença no tempo.",
+    "en": "A small difference in hit rate becomes a big difference in time."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "quartzo",
+  "pergunta": [
+   {
+    "pt": "O laço de 8 blocos zerou os acertos numa cache de 4 linhas. Sem mudar o programa, o que resolveria?",
+    "en": "The 8-block loop got zero hits in a 4-line cache. Without changing the program, what would fix it?"
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Uma cache com 8 linhas ou mais: o conjunto de trabalho passaria a caber",
+      "en": "A cache with 8 lines or more: the working set would fit"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Por isso processadores têm caches maiores em níveis (L1, L2, L3).",
+      "en": "That's why processors have bigger caches in levels (L1, L2, L3)."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Uma RAM mais rápida",
+      "en": "A faster RAM"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ajuda um pouco, mas continuaria sendo 100% de faltas.",
+      "en": "It helps a bit, but it would still be 100% misses."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Mais voltas no laço",
+      "en": "More passes of the loop"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Mais voltas, mais faltas.",
+      "en": "More passes, more misses."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "O problema é o tamanho: 8 blocos para 4 lugares.",
+    "en": "The problem is size: 8 blocks for 4 places."
+   },
+   {
+    "pt": "O que acontece se houver 8 lugares?",
+    "en": "What happens if there are 8 places?"
+   },
+   {
+    "pt": "Exemplo resolvido: com 8 linhas, cada bloco tem a sua; depois da 1ª volta, tudo acerta.",
+    "en": "Worked example: with 8 lines, each block gets its own; after the 1st pass, everything hits."
+   }
+  ],
+  "regra": {
+   "pt": "Cache maior (ou mais níveis) faz caber um conjunto de trabalho maior.",
+   "en": "A bigger cache (or more levels) fits a bigger working set."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "quartzo",
+   "pergunta": {
+    "pt": "O que é o conjunto de trabalho de um programa?",
+    "en": "What is a program's working set?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Os dados que ele usa repetidamente num trecho",
+       "en": "The data it uses repeatedly in a stretch"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Se cabe na cache, quase tudo acerta.",
+       "en": "If it fits in the cache, almost everything hits."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Todos os arquivos do disco",
+       "en": "Every file on the disk"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "É só o que está em uso agora.",
+       "en": "It's only what's in use right now."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O número de instruções",
+       "en": "The number of instructions"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Fala dos dados usados, não do tamanho do código.",
+       "en": "It's about the data used, not the code size."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Taxa de acerto = acertos ÷ leituras. Conjunto de trabalho = o que o programa reusa. Se cabe na cache, quase tudo acerta; se não cabe, a taxa pode ir a zero. Tempo médio = 1 + taxa de falta × custo da falta.",
+  "en": "Hit rate = hits ÷ reads. Working set = what the program reuses. If it fits in the cache, almost everything hits; if not, the rate can drop to zero. Average time = 1 + miss rate × miss cost."
+ }
+}

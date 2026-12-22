@@ -102,23 +102,13 @@
     "en": "The operations bench"
    },
    "resumo": {
-    "pt": "Multiplexador, subtração por complemento de dois e sinalizadores.",
-    "en": "Multiplexer, subtraction by two's complement and flags."
+    "pt": "Multiplexador, subtração por complemento de dois e sinalizadores Z, N, C e V.",
+    "en": "Multiplexer, subtraction by two's complement and the Z, N, C and V flags."
    },
-   "missoes": [],
-   "planejadas": [
-    {
-     "pt": "O seletor de caminhos",
-     "en": "The path selector"
-    },
-    {
-     "pt": "Subtrair somando",
-     "en": "Subtracting by adding"
-    },
-    {
-     "pt": "As bandeiras",
-     "en": "The flags"
-    }
+   "missoes": [
+    "o-seletor-de-caminhos",
+    "subtrair-somando",
+    "as-bandeiras"
    ]
   },
   {
@@ -137,20 +127,10 @@
     "pt": "Conjunto de instruções, opcode e operando, programa armazenado.",
     "en": "Instruction set, opcode and operand, stored program."
    },
-   "missoes": [],
-   "planejadas": [
-    {
-     "pt": "Ler uma instrução",
-     "en": "Reading an instruction"
-    },
-    {
-     "pt": "A tabela de opcodes",
-     "en": "The opcode table"
-    },
-    {
-     "pt": "Programa é dado",
-     "en": "Programs are data"
-    }
+   "missoes": [
+    "ler-uma-instrucao",
+    "a-tabela-de-opcodes",
+    "programa-e-dado"
    ]
   },
   {
@@ -169,20 +149,10 @@
     "pt": "Contador de programa, busca, decodificação e execução.",
     "en": "Program counter, fetch, decode and execute."
    },
-   "missoes": [],
-   "planejadas": [
-    {
-     "pt": "Um passo de cada vez",
-     "en": "One step at a time"
-    },
-    {
-     "pt": "Onde está o PC?",
-     "en": "Where is the PC?"
-    },
-    {
-     "pt": "O primeiro programa",
-     "en": "The first program"
-    }
+   "missoes": [
+    "um-passo-de-cada-vez",
+    "onde-esta-o-pc",
+    "o-primeiro-programa"
    ]
   },
   {
@@ -201,20 +171,10 @@
     "pt": "Rótulos, saltos, laços e pilha.",
     "en": "Labels, jumps, loops and the stack."
    },
-   "missoes": [],
-   "planejadas": [
-    {
-     "pt": "Contagem regressiva",
-     "en": "Countdown"
-    },
-    {
-     "pt": "Multiplicar somando",
-     "en": "Multiplying by adding"
-    },
-    {
-     "pt": "Guardar para depois",
-     "en": "Saving for later"
-    }
+   "missoes": [
+    "contagem-regressiva",
+    "multiplicar-somando",
+    "guardar-para-depois"
    ]
   },
   {
@@ -233,20 +193,10 @@
     "pt": "Registradores, cache, RAM, latência e localidade.",
     "en": "Registers, cache, RAM, latency and locality."
    },
-   "missoes": [],
-   "planejadas": [
-    {
-     "pt": "A mesa e o armário",
-     "en": "The desk and the cupboard"
-    },
-    {
-     "pt": "Em linha ou em coluna",
-     "en": "By row or by column"
-    },
-    {
-     "pt": "A taxa de acerto",
-     "en": "The hit rate"
-    }
+   "missoes": [
+    "a-mesa-e-o-armario",
+    "em-linha-ou-em-coluna",
+    "a-taxa-de-acerto"
    ]
   },
   {
@@ -265,20 +215,10 @@
     "pt": "Barramentos, interrupções e periféricos.",
     "en": "Buses, interrupts and peripherals."
    },
-   "missoes": [],
-   "planejadas": [
-    {
-     "pt": "O teclado que chama",
-     "en": "The keyboard that calls"
-    },
-    {
-     "pt": "Perguntar o tempo todo",
-     "en": "Asking all the time"
-    },
-    {
-     "pt": "Endereço que é aparelho",
-     "en": "An address that's a device"
-    }
+   "missoes": [
+    "o-teclado-que-chama",
+    "perguntar-o-tempo-todo",
+    "endereco-que-e-aparelho"
    ]
   },
   {
@@ -297,20 +237,10 @@
     "pt": "Pipeline, conflitos e vários núcleos.",
     "en": "Pipeline, hazards and multiple cores."
    },
-   "missoes": [],
-   "planejadas": [
-    {
-     "pt": "A linha de montagem",
-     "en": "The assembly line"
-    },
-    {
-     "pt": "Esperar o resultado",
-     "en": "Waiting for the result"
-    },
-    {
-     "pt": "Dois núcleos não dobram tudo",
-     "en": "Two cores don't double everything"
-    }
+   "missoes": [
+    "a-linha-de-montagem",
+    "esperar-o-resultado",
+    "dois-nucleos-nao-dobram-tudo"
    ]
   },
   {
@@ -326,15 +256,12 @@
     "en": "The complete Sílex-8"
    },
    "resumo": {
-    "pt": "Integrar tudo, rodar um programa e explicar os limites.",
-    "en": "Put it all together, run a program and explain the limits."
+    "pt": "Integrar tudo, rodar um programa e explicar os limites; projeto final com rubrica.",
+    "en": "Put it all together, run a program and explain the limits; final project with a rubric."
    },
-   "missoes": [],
-   "planejadas": [
-    {
-     "pt": "Projeto final: a máquina roda",
-     "en": "Final project: the machine runs"
-    }
+   "missoes": [
+    "do-fio-ao-programa",
+    "projeto-final-a-maquina-roda"
    ]
   }
  ]

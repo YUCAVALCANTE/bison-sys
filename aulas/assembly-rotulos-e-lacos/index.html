@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Assembly: rótulos e laços (loops) explicados com uma contagem regressiva · Bison.sys</title>
+<meta name="description" content="Aprenda a escrever laços em assembly com rótulos, salto condicional e salto de volta. Monte uma contagem regressiva no processador Sílex-8 e entenda o que o montador faz.">
+<link rel="canonical" href="https://yucavalcante.com/bison-sys/aulas/assembly-rotulos-e-lacos/">
+<meta name="theme-color" content="#3B2416">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Assembly: rótulos e laços (loops) explicados com uma contagem regressiva">
+<meta property="og:description" content="Aprenda a escrever laços em assembly com rótulos, salto condicional e salto de volta. Monte uma contagem regressiva no processador Sílex-8 e entenda o que o montador faz.">
+<meta property="og:url" content="https://yucavalcante.com/bison-sys/aulas/assembly-rotulos-e-lacos/">
+<meta property="og:image" content="https://yucavalcante.com/bison-sys/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Assembly: rótulos e laços (loops) explicados com uma contagem regressiva",
+  "description": "Aprenda a escrever laços em assembly com rótulos, salto condicional e salto de volta. Monte uma contagem regressiva no processador Sílex-8 e entenda o que o montador faz.",
+  "url": "https://yucavalcante.com/bison-sys/aulas/assembly-rotulos-e-lacos/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Laço (loop)",
+   "Rótulo",
+   "Montador (assembler)"
+  ],
+  "image": "https://yucavalcante.com/bison-sys/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de arquitetura de computadores grátis · Bison.sys",
+   "url": "https://yucavalcante.com/bison-sys/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Bison.sys",
+    "item": "https://yucavalcante.com/bison-sys/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Assembly",
+    "item": "https://yucavalcante.com/bison-sys/aulas/assembly-rotulos-e-lacos/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Bison<em>.sys</em></span></a>
+    <a class="b-jogar" href="../../#/missao/contagem-regressiva">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Bison.sys</a> › <a href="../../ementa/#ementa">Mundo 08 · <span lang="en">Assembly</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 08 · Escrever para a máquina</p>
+    <h1>Assembly: rótulos e laços (loops) explicados com uma contagem regressiva</h1>
+    <p class="lead">Aprenda a escrever laços em assembly com rótulos, salto condicional e salto de volta. Monte uma contagem regressiva no processador Sílex-8 e entenda o que o montador faz.</p>
+    <p><a class="cta" href="../../#/missao/contagem-regressiva">Praticar esta aula jogando: “Contagem regressiva”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Um <strong>laço</strong> repete um trecho: no fim do trecho, um <strong>JMP</strong> volta para o começo. Para não repetir para sempre, um <strong>JZ</strong> testa a condição de saída. Contar até zero é o laço mais simples.</p>
+      <p>Contar endereços à mão dá erro. No <strong>assembly</strong> escrevemos <strong>rótulos</strong> (laco:, fim:) e o <strong>montador</strong> troca cada nome pelo endereço certo. Se você acrescenta uma linha, ele recalcula tudo.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Laço (loop)</dt><dd><p>Trecho que se repete até uma condição mandar sair.</p><p class="ex"><span>No dia a dia:</span> Dar voltas na quadra até completar 5.</p></dd></div>
+        <div class="termo"><dt>Rótulo</dt><dd><p>Um nome para um endereço. O montador troca o nome pelo número.</p><p class="ex"><span>Na Sílex-8:</span> laco: OUT → laco vale 1.</p></dd></div>
+        <div class="termo"><dt>Montador (assembler)</dt><dd><p>Programa que traduz assembly (LDA n) para os bytes da máquina.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>O laço da contagem, de dentro para fora.</p>
+      <ol>
+        <li><strong>laco: OUT</strong> mostra o ACC.</li>
+        <li><strong>SUB um</strong> tira 1. Se deu zero, Z acende.</li>
+        <li><strong>JZ fim</strong> sai do laço quando Z = 1; senão <strong>JMP laco</strong> volta.</li>
+      </ol>
+      <p class="conclusao">Seis linhas contam de qualquer número: só muda o DB.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Laço: corpo + teste de saída (JZ) + volta (JMP). Rótulo = nome de um endereço; o montador troca pelo número. Separe o dado (DB) do código para mudar o laço sem reescrevê-lo.</p>
+      <ul>
+        <li>O montador troca cada rótulo pelo endereço da linha marcada.</li>
+        <li>Laço = corpo + teste de saída (JZ) + volta (JMP).</li>
+        <li>Um bom laço separa o dado (quantas vezes) do código (o que repetir).</li>
+        <li>Mudar o passo de um laço é mudar o valor subtraído a cada volta.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de mexer na bancada você faz uma previsão e diz o quanto tem certeza. Depois acende lâmpadas, encaixa portas ou soma coluna por coluna, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/missao/contagem-regressiva">Jogar “Contagem regressiva”</a> <a class="cta fantasma" href="../../">Abrir a oficina do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Assembly: labels and loops explained with a countdown</summary>
+      <div>
+        <p>Learn to write loops in assembly with labels, a conditional jump and a jump back. Build a countdown on the Sílex-8 processor and understand what the assembler does.</p>
+        <p>A <strong>loop</strong> repeats a section: at the end of it, a <strong>JMP</strong> goes back to the start. To avoid repeating forever, a <strong>JZ</strong> tests the exit condition. Counting down to zero is the simplest loop.</p>
+        <p>Counting addresses by hand is error-prone. In <strong>assembly</strong> we write <strong>labels</strong> (loop:, end:) and the <strong>assembler</strong> replaces each name with the right address. Add a line and it recalculates everything.</p>
+        <p class="regra">Loop: body + exit test (JZ) + jump back (JMP). Label = name of an address; the assembler swaps it for the number. Keep data (DB) separate from code so you can change the loop without rewriting it.</p>
+        <p><a href="../../?lang=en#/missao/contagem-regressiva">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Bison.sys</h2>
+      <ol>
+        <li><a href="../numeros-binarios/">Mundo 01 · Números binários</a></li>
+        <li><a href="../binario-decimal-hexadecimal/">Mundo 01 · Converter binário, decimal e hexadecimal</a></li>
+        <li><a href="../tabela-ascii/">Mundo 01 · Tabela ASCII</a></li>
+        <li><a href="../portas-logicas-and-or/">Mundo 02 · Portas lógicas E (AND) e OU (OR)</a></li>
+        <li><a href="../porta-not-nand-xor/">Mundo 02 · Portas lógicas NOT, NAND e XOR</a></li>
+        <li><a href="../circuitos-logicos/">Mundo 02 · Circuitos lógicos combinacionais</a></li>
+        <li><a href="../soma-binaria/">Mundo 03 · Soma binária com vai-um</a></li>
+        <li><a href="../meio-somador-somador-completo/">Mundo 03 · Meio-somador e somador completo</a></li>
+        <li><a href="../overflow-complemento-de-dois/">Mundo 03 · Overflow e complemento de dois</a></li>
+        <li><a href="../latch-sr/">Mundo 04 · Latch SR</a></li>
+        <li><a href="../flip-flop-d-clock/">Mundo 04 · Flip-flop D e clock</a></li>
+        <li><a href="../registrador/">Mundo 04 · Registrador</a></li>
+        <li><a href="../multiplexador/">Mundo 05 · Multiplexador (MUX)</a></li>
+        <li><a href="../subtracao-binaria/">Mundo 05 · Subtração binária com complemento de dois</a></li>
+        <li><a href="../flags-da-alu/">Mundo 05 · Flags da ALU</a></li>
+        <li><a href="../opcode-e-operando/">Mundo 06 · Opcode e operando</a></li>
+        <li><a href="../conjunto-de-instrucoes/">Mundo 06 · Conjunto de instruções (ISA)</a></li>
+        <li><a href="../programa-armazenado-von-neumann/">Mundo 06 · Programa armazenado (arquitetura de von Neumann)</a></li>
+        <li><a href="../ciclo-busca-decodifica-executa/">Mundo 07 · Ciclo de busca, decodificação e execução</a></li>
+        <li><a href="../contador-de-programa-e-saltos/">Mundo 07 · Contador de programa (PC) e saltos</a></li>
+        <li><a href="../primeiro-programa-em-linguagem-de-maquina/">Mundo 07 · Primeiro programa em linguagem de máquina</a></li>
+        <li aria-current="page"><span>Mundo 08 · Assembly</span></li>
+        <li><a href="../multiplicacao-em-assembly/">Mundo 08 · Multiplicação em assembly com somas repetidas e contador</a></li>
+        <li><a href="../pilha-e-sub-rotinas/">Mundo 08 · Pilha (stack), PUSH, POP, CALL e RET</a></li>
+        <li><a href="../hierarquia-de-memoria/">Mundo 09 · Hierarquia de memória</a></li>
+        <li><a href="../localidade-espacial-e-blocos-de-cache/">Mundo 09 · Localidade espacial e blocos de cache</a></li>
+        <li><a href="../taxa-de-acerto-da-cache/">Mundo 09 · Taxa de acerto da cache e conjunto de trabalho</a></li>
+        <li><a href="../interrupcoes-e-polling/">Mundo 10 · Interrupção ou polling</a></li>
+        <li><a href="../polling-intervalo/">Mundo 10 · Intervalo de polling</a></li>
+        <li><a href="../barramento-e-entrada-saida-mapeada-em-memoria/">Mundo 10 · Barramento e entrada e saída mapeada em memória, explicados na prática</a></li>
+        <li><a href="../pipeline-do-processador/">Mundo 11 · Pipeline do processador</a></li>
+        <li><a href="../conflitos-de-dados-no-pipeline/">Mundo 11 · Conflitos de dados no pipeline</a></li>
+        <li><a href="../lei-de-amdahl-e-processadores-multinucleo/">Mundo 11 · Lei de Amdahl</a></li>
+        <li><a href="../como-o-computador-funciona-do-bit-ao-programa/">Mundo 12 · Como o computador funciona, do bit ao programa</a></li>
+        <li><a href="../projeto-final-arquitetura-de-computadores/">Mundo 12 · Projeto final de arquitetura de computadores</a></li>
+      </ol>
+      <p><a href="../../ementa/">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Bison.sys faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A Sílex-8 é um modelo simplificado, feito para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

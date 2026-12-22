@@ -1,4 +1,4 @@
-// Bison.sys: certificado do MVP (mundos 01 a 04), com código de validação e QR pela base comum do hub
+// Bison.sys: certificado do curso completo (12 mundos e projeto final), com código de validação e QR pela base comum do hub
 // (docs/certificados.md da Code Fauna: sigla BSY, emissão só para quem entrou e concluiu, conferida no banco).
 // Sem conta, o certificado aparece sem código, com o aviso de que só o emitido pela conta é validável.
 import { t, tx, L, getLang } from './i18n.js';
@@ -96,7 +96,7 @@ export function telaCertificado(C, raiz) {
     h('p', { class: 'cert-marca' }, 'Code Fauna · Bison.sys'),
     h('h2', { id: 'cert-h' }, L('Certificado de conclusão', 'Certificate of completion')),
     h('p', { class: 'cert-texto' }, L('Certificamos que', 'This certifies that'), ' ', nomeTxt, ' ',
-      L(`concluiu as ${total} missões dos quatro primeiros mundos de Bison.sys · Arquitetura de computadores: bits e bases numéricas, portas lógicas e circuitos combinacionais, soma binária com estouro e complemento de dois, latches, flip-flops e registradores.`, `completed all ${total} missions in the first four worlds of Bison.sys · Computer architecture: bits and number bases, logic gates and combinational circuits, binary addition with overflow and two's complement, latches, flip-flops and registers.`)),
+      L(`concluiu as ${total} missões dos doze mundos de Bison.sys · Arquitetura de computadores, com o projeto final: bits e bases numéricas, portas lógicas, aritmética binária, memória sequencial, ALU, conjunto de instruções, ciclo da CPU, assembly, hierarquia de memória e cache, entrada e saída, pipeline e paralelismo.`, `completed all ${total} missions in the twelve worlds of Bison.sys · Computer architecture, including the final project: bits and number bases, logic gates, binary arithmetic, sequential memory, ALU, instruction set, CPU cycle, assembly, memory hierarchy and cache, input/output, pipelining and parallelism.`)),
     h('ul', { class: 'cert-labs' }, C.mundos.map(m => h('li', {}, h('b', {}, L(`Mundo ${m.numero}`, `World ${m.numero}`)), ' · ', h('span', { lang: 'en' }, m.nome), ` · ${tx(m.tema)}`))),
     carga,
     conquistas.length ? h('div', { class: 'cert-selos' }, conquistas.map(c => h('span', { class: 'selo' }, seloSVG(c, true), h('small', {}, L(c.nome.pt, c.nome.en))))) : null,

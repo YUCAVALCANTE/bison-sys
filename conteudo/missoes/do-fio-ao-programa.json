@@ -1,0 +1,899 @@
+{
+ "id": "do-fio-ao-programa",
+ "mundo": "12",
+ "quem": "bison",
+ "titulo": {
+  "pt": "Do fio ao programa",
+  "en": "From wire to program"
+ },
+ "seo": {
+  "slug": "como-o-computador-funciona-do-bit-ao-programa",
+  "titulo": {
+   "pt": "Como o computador funciona, do bit ao programa: revisão completa",
+   "en": "How a computer works, from bit to program: full review"
+  },
+  "descricao": {
+   "pt": "Junte todas as peças: bits, portas, somador, registradores, ALU, instruções, ciclo da CPU, memória e entrada e saída. Rode um programa que decide sozinho qual número é maior.",
+   "en": "Put all the parts together: bits, gates, adder, registers, ALU, instructions, CPU cycle, memory and input/output. Run a program that decides on its own which number is larger."
+  }
+ },
+ "abertura": {
+  "pt": "A Sílex-8 está montada. O Bison apaga as luzes da oficina e deixa só os LEDs piscando. “Lembra da primeira lâmpada que você acendeu? **Tudo isto** é feito daquilo. Vamos seguir uma instrução do fio até o programa.”",
+  "en": "The Sílex-8 is assembled. Bison turns off the workshop lights and leaves only the LEDs blinking. “Remember the first lamp you lit? **All of this** is made of that. Let's follow one instruction from wire to program.”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Cada mundo construiu uma camada: **bits** (01) viram **portas** (02), que viram **somadores** (03) e **registradores** (04); juntos formam a **ALU** (05). As **instruções** (06) dizem à **CPU** (07) o que fazer, e o **assembly** (08) torna isso escrevível.",
+    "en": "Each world built a layer: **bits** (01) become **gates** (02), which become **adders** (03) and **registers** (04); together they make the **ALU** (05). **Instructions** (06) tell the **CPU** (07) what to do, and **assembly** (08) makes that writable."
+   },
+   {
+    "pt": "Em volta, a **cache** (09) deixa a memória perto, a **E/S** (10) conversa com o mundo e o **paralelismo** (11) faz várias coisas ao mesmo tempo. A última instrução nova, **JN** (pula se negativo), usa a bandeira N para decidir.",
+    "en": "Around it, the **cache** (09) keeps memory close, **I/O** (10) talks to the world and **parallelism** (11) does several things at once. The last new instruction, **JN** (jump if negative), uses the N flag to decide."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Camadas de abstração",
+     "en": "Layers of abstraction"
+    },
+    "def": {
+     "pt": "Cada camada usa a de baixo sem precisar pensar nos detalhes dela.",
+     "en": "Each layer uses the one below without thinking about its details."
+    },
+    "dia": {
+     "pt": "Dirigir sem saber como funciona o motor.",
+     "en": "Driving without knowing how the engine works."
+    }
+   },
+   {
+    "termo": {
+     "pt": "JN (salto se negativo)",
+     "en": "JN (jump if negative)"
+    },
+    "def": {
+     "pt": "Salta se a bandeira N estiver acesa.",
+     "en": "Jumps if the N flag is on."
+    },
+    "maquina": {
+     "pt": "Com SUB, compara dois números.",
+     "en": "With SUB, compares two numbers."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Seguindo **SUB b** pelas camadas.",
+    "en": "Following **SUB b** through the layers."
+   },
+   "passos": [
+    {
+     "pt": "O PC aponta o endereço; a memória entrega o byte pelo barramento (busca).",
+     "en": "The PC points to the address; memory delivers the byte over the bus (fetch)."
+    },
+    {
+     "pt": "A unidade de controle lê o opcode 3 e escolhe Subtrair na ALU (decodifica).",
+     "en": "The control unit reads opcode 3 and chooses Subtract on the ALU (decode)."
+    },
+    {
+     "pt": "A ALU soma A + NÃO B + 1 com somadores de portas; o ACC, feito de flip-flops, guarda; as bandeiras acendem (executa).",
+     "en": "The ALU adds A + NOT B + 1 with gate-built adders; ACC, made of flip-flops, stores it; the flags light up (execute)."
+    }
+   ],
+   "bancada": {
+    "tipo": "tabela",
+    "legenda": {
+     "pt": "A Sílex-8 completa: todas as instruções",
+     "en": "The complete Sílex-8: every instruction"
+    },
+    "colunas": [
+     {
+      "pt": "Opcode",
+      "en": "Opcode"
+     },
+     {
+      "pt": "Nome",
+      "en": "Name"
+     },
+     {
+      "pt": "O que faz",
+      "en": "What it does"
+     }
+    ],
+    "linhas": [
+     [
+      "0001 (1)",
+      "LDA a",
+      {
+       "pt": "carrega no ACC o valor do endereço a",
+       "en": "loads the value at address a into ACC"
+      }
+     ],
+     [
+      "0010 (2)",
+      "ADD a",
+      {
+       "pt": "soma ao ACC o valor do endereço a",
+       "en": "adds the value at address a to ACC"
+      }
+     ],
+     [
+      "0011 (3)",
+      "SUB a",
+      {
+       "pt": "subtrai do ACC o valor do endereço a",
+       "en": "subtracts the value at address a from ACC"
+      }
+     ],
+     [
+      "0100 (4)",
+      "STA a",
+      {
+       "pt": "guarda o ACC no endereço a",
+       "en": "stores ACC at address a"
+      }
+     ],
+     [
+      "0101 (5)",
+      "LDI n",
+      {
+       "pt": "põe o número n (0 a 15) no ACC",
+       "en": "puts the number n (0 to 15) in ACC"
+      }
+     ],
+     [
+      "0110 (6)",
+      "JMP a",
+      {
+       "pt": "pula para o endereço a",
+       "en": "jumps to address a"
+      }
+     ],
+     [
+      "0111 (7)",
+      "JZ a",
+      {
+       "pt": "pula para a se o último resultado foi zero",
+       "en": "jumps to a if the last result was zero"
+      }
+     ],
+     [
+      "1000 (8)",
+      "JN a",
+      {
+       "pt": "pula para a se o último resultado foi negativo (N = 1)",
+       "en": "jumps to a if the last result was negative (N = 1)"
+      }
+     ],
+     [
+      "1001 (9)",
+      "PUSH",
+      {
+       "pt": "guarda o ACC na pilha",
+       "en": "pushes ACC onto the stack"
+      }
+     ],
+     [
+      "1010 (10)",
+      "POP",
+      {
+       "pt": "tira o topo da pilha para o ACC",
+       "en": "pops the top of the stack into ACC"
+      }
+     ],
+     [
+      "1011 (11)",
+      "CALL a",
+      {
+       "pt": "chama a sub-rotina em a",
+       "en": "calls the subroutine at a"
+      }
+     ],
+     [
+      "1100 (12)",
+      "RET",
+      {
+       "pt": "volta da sub-rotina",
+       "en": "returns from the subroutine"
+      }
+     ],
+     [
+      "1110 (14)",
+      "OUT",
+      {
+       "pt": "escreve o ACC na fita de saída",
+       "en": "writes ACC to the output tape"
+      }
+     ],
+     [
+      "1111 (15)",
+      "HLT",
+      {
+       "pt": "para a máquina",
+       "en": "halts the machine"
+      }
+     ]
+    ]
+   },
+   "conclusao": {
+    "pt": "Uma linha de assembly atravessa todos os mundos.",
+    "en": "One line of assembly crosses every world."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Do que é feito o ACC?",
+    "en": "What is ACC made of?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "De flip-flops, que são portas com realimentação",
+      "en": "Flip-flops, which are gates with feedback"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Mundo 04.",
+      "en": "World 04."
+     }
+    },
+    {
+     "texto": {
+      "pt": "De cache",
+      "en": "Cache"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A cache é outra memória, fora do processador.",
+      "en": "The cache is another memory, outside the processor."
+     }
+    },
+    {
+     "texto": {
+      "pt": "De instruções",
+      "en": "Instructions"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Instruções são bytes guardados; o ACC é circuito.",
+      "en": "Instructions are stored bytes; ACC is circuitry."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "Ligue cada peça da Sílex-8 ao que ela faz.",
+     "en": "Match each Sílex-8 part to what it does."
+    }
+   ],
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "guarda",
+      "texto": {
+       "pt": "Guarda valores",
+       "en": "Stores values"
+      }
+     },
+     {
+      "id": "calcula",
+      "texto": {
+       "pt": "Calcula",
+       "en": "Computes"
+      }
+     },
+     {
+      "id": "escolhe",
+      "texto": {
+       "pt": "Escolhe caminhos ou instruções",
+       "en": "Chooses paths or instructions"
+      }
+     },
+     {
+      "id": "liga",
+      "texto": {
+       "pt": "Liga as peças entre si",
+       "en": "Connects the parts"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Registrador (ACC)",
+       "en": "Register (ACC)"
+      },
+      "certa": "guarda",
+      "fb": {
+       "pt": "Feito de flip-flops: lembra um número.",
+       "en": "Made of flip-flops: remembers a number."
+      }
+     },
+     {
+      "texto": {
+       "pt": "ALU",
+       "en": "ALU"
+      },
+      "certa": "calcula",
+      "fb": {
+       "pt": "Soma, subtrai, E, OU.",
+       "en": "Adds, subtracts, AND, OR."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Unidade de controle",
+       "en": "Control unit"
+      },
+      "certa": "escolhe",
+      "fb": {
+       "pt": "Lê o opcode e escolhe os caminhos.",
+       "en": "Reads the opcode and picks the paths."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Barramento",
+       "en": "Bus"
+      },
+      "certa": "liga",
+      "fb": {
+       "pt": "Fios de endereço, dados e controle.",
+       "en": "Address, data and control wires."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Multiplexador",
+       "en": "Multiplexer"
+      },
+      "certa": "escolhe",
+      "fb": {
+       "pt": "Escolhe qual entrada passa.",
+       "en": "Picks which input passes."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Memória",
+       "en": "Memory"
+      },
+      "certa": "guarda",
+      "fb": {
+       "pt": "Guarda programa e dados.",
+       "en": "Stores program and data."
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Pergunte: a peça lembra, calcula, decide ou conecta?",
+     "en": "Ask: does the part remember, compute, decide or connect?"
+    },
+    {
+     "pt": "Há duas peças que guardam e duas que escolhem.",
+     "en": "There are two parts that store and two that choose."
+    },
+    {
+     "pt": "Exemplo resolvido: ACC e memória guardam; ALU calcula; controle e MUX escolhem; barramento liga.",
+     "en": "Worked example: ACC and memory store; ALU computes; control and MUX choose; bus connects."
+    }
+   ],
+   "regra": {
+    "pt": "Um computador é feito de peças que guardam, calculam, escolhem e ligam.",
+    "en": "A computer is made of parts that store, compute, choose and connect."
+   }
+  },
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "Rode o programa que mostra o **maior** de dois números. Ele subtrai e usa **JN** para decidir.",
+     "en": "Run the program that outputs the **larger** of two numbers. It subtracts and uses **JN** to decide."
+    }
+   ],
+   "dados": {
+    "legenda": {
+     "pt": "A Sílex-8 completa: todas as instruções",
+     "en": "The complete Sílex-8: every instruction"
+    },
+    "colunas": [
+     {
+      "pt": "Opcode",
+      "en": "Opcode"
+     },
+     {
+      "pt": "Nome",
+      "en": "Name"
+     },
+     {
+      "pt": "O que faz",
+      "en": "What it does"
+     }
+    ],
+    "linhas": [
+     [
+      "0001 (1)",
+      "LDA a",
+      {
+       "pt": "carrega no ACC o valor do endereço a",
+       "en": "loads the value at address a into ACC"
+      }
+     ],
+     [
+      "0010 (2)",
+      "ADD a",
+      {
+       "pt": "soma ao ACC o valor do endereço a",
+       "en": "adds the value at address a to ACC"
+      }
+     ],
+     [
+      "0011 (3)",
+      "SUB a",
+      {
+       "pt": "subtrai do ACC o valor do endereço a",
+       "en": "subtracts the value at address a from ACC"
+      }
+     ],
+     [
+      "0100 (4)",
+      "STA a",
+      {
+       "pt": "guarda o ACC no endereço a",
+       "en": "stores ACC at address a"
+      }
+     ],
+     [
+      "0101 (5)",
+      "LDI n",
+      {
+       "pt": "põe o número n (0 a 15) no ACC",
+       "en": "puts the number n (0 to 15) in ACC"
+      }
+     ],
+     [
+      "0110 (6)",
+      "JMP a",
+      {
+       "pt": "pula para o endereço a",
+       "en": "jumps to address a"
+      }
+     ],
+     [
+      "0111 (7)",
+      "JZ a",
+      {
+       "pt": "pula para a se o último resultado foi zero",
+       "en": "jumps to a if the last result was zero"
+      }
+     ],
+     [
+      "1000 (8)",
+      "JN a",
+      {
+       "pt": "pula para a se o último resultado foi negativo (N = 1)",
+       "en": "jumps to a if the last result was negative (N = 1)"
+      }
+     ],
+     [
+      "1001 (9)",
+      "PUSH",
+      {
+       "pt": "guarda o ACC na pilha",
+       "en": "pushes ACC onto the stack"
+      }
+     ],
+     [
+      "1010 (10)",
+      "POP",
+      {
+       "pt": "tira o topo da pilha para o ACC",
+       "en": "pops the top of the stack into ACC"
+      }
+     ],
+     [
+      "1011 (11)",
+      "CALL a",
+      {
+       "pt": "chama a sub-rotina em a",
+       "en": "calls the subroutine at a"
+      }
+     ],
+     [
+      "1100 (12)",
+      "RET",
+      {
+       "pt": "volta da sub-rotina",
+       "en": "returns from the subroutine"
+      }
+     ],
+     [
+      "1110 (14)",
+      "OUT",
+      {
+       "pt": "escreve o ACC na fita de saída",
+       "en": "writes ACC to the output tape"
+      }
+     ],
+     [
+      "1111 (15)",
+      "HLT",
+      {
+       "pt": "para a máquina",
+       "en": "halts the machine"
+      }
+     ]
+    ]
+   },
+   "bancada": {
+    "tipo": "maquina",
+    "asm": "        LDA a\n        SUB b       ; a - b: negativo se a < b\n        JN bmaior\n        LDA a\n        OUT\n        HLT\nbmaior: LDA b\n        OUT\n        HLT\na:      DB 3\nb:      DB 8",
+    "metas": [
+     {
+      "texto": {
+       "pt": "Executar SUB b: a − b dá negativo e N acende",
+       "en": "Run SUB b: a − b is negative and N lights"
+      },
+      "cond": {
+       "acc": 251,
+       "pc": 2
+      }
+     },
+     {
+      "texto": {
+       "pt": "O JN pula para bmaior",
+       "en": "JN jumps to bmaior"
+      },
+      "cond": {
+       "pc": 6,
+       "fase": "busca"
+      }
+     },
+     {
+      "texto": {
+       "pt": "A fita mostra o maior: 8",
+       "en": "The tape shows the larger one: 8"
+      },
+      "cond": {
+       "saida": [
+        8
+       ]
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "3 − 8 em 8 bits dá 251 (que, com sinal, é −5): N = 1.",
+     "en": "3 − 8 in 8 bits gives 251 (which, signed, is −5): N = 1."
+    },
+    {
+     "pt": "JN só pula se N = 1.",
+     "en": "JN only jumps if N = 1."
+    },
+    {
+     "pt": "Exemplo resolvido: ACC = 251, N = 1, JN pula para 6, LDA b, OUT 8.",
+     "en": "Worked example: ACC = 251, N = 1, JN jumps to 6, LDA b, OUT 8."
+    }
+   ],
+   "regra": {
+    "pt": "Comparar = subtrair + saltar pela bandeira (JZ para igual, JN para menor).",
+    "en": "Comparing = subtracting + jumping on a flag (JZ for equal, JN for less)."
+   }
+  },
+  {
+   "quem": "quartzo",
+   "pergunta": [
+    {
+     "pt": "Quando a Sílex-8 executa **ADD 15**, que mundos estão trabalhando ao mesmo tempo?",
+     "en": "When the Sílex-8 runs **ADD 15**, which worlds are at work at the same time?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Todos os de baixo: bits e portas formam o somador da ALU, flip-flops guardam no ACC, a CPU faz busca, decodificação e execução",
+       "en": "All the ones below: bits and gates make the ALU's adder, flip-flops store into ACC, the CPU fetches, decodes and executes"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Cada camada se apoia na de baixo.",
+       "en": "Each layer rests on the one below."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Só o Mundo 06, porque é uma instrução",
+       "en": "Only World 06, because it's an instruction"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A instrução só funciona porque as camadas de baixo existem.",
+       "en": "The instruction only works because the lower layers exist."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Só a ALU",
+       "en": "Only the ALU"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Antes de somar, alguém buscou e decodificou; depois, alguém guardou.",
+       "en": "Before adding, something fetched and decoded; afterwards, something stored."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Pense no caminho: buscar, decodificar, somar, guardar.",
+     "en": "Think of the path: fetch, decode, add, store."
+    },
+    {
+     "pt": "O somador é feito de portas; o ACC, de flip-flops.",
+     "en": "The adder is made of gates; ACC, of flip-flops."
+    },
+    {
+     "pt": "Exemplo resolvido: busca (memória, PC), decodifica (controle), soma (ALU = portas), guarda (ACC = flip-flops).",
+     "en": "Worked example: fetch (memory, PC), decode (control), add (ALU = gates), store (ACC = flip-flops)."
+    }
+   ],
+   "regra": {
+    "pt": "Uma instrução usa todas as camadas, do bit ao ciclo da CPU.",
+    "en": "One instruction uses every layer, from the bit to the CPU cycle."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "quartzo",
+  "pergunta": [
+   {
+    "pt": "Mude o programa para mostrar o **menor** dos dois números.",
+    "en": "Change the program to output the **smaller** of the two numbers."
+   }
+  ],
+  "dados": {
+   "legenda": {
+    "pt": "A Sílex-8 completa: todas as instruções",
+    "en": "The complete Sílex-8: every instruction"
+   },
+   "colunas": [
+    {
+     "pt": "Opcode",
+     "en": "Opcode"
+    },
+    {
+     "pt": "Nome",
+     "en": "Name"
+    },
+    {
+     "pt": "O que faz",
+     "en": "What it does"
+    }
+   ],
+   "linhas": [
+    [
+     "0001 (1)",
+     "LDA a",
+     {
+      "pt": "carrega no ACC o valor do endereço a",
+      "en": "loads the value at address a into ACC"
+     }
+    ],
+    [
+     "0010 (2)",
+     "ADD a",
+     {
+      "pt": "soma ao ACC o valor do endereço a",
+      "en": "adds the value at address a to ACC"
+     }
+    ],
+    [
+     "0011 (3)",
+     "SUB a",
+     {
+      "pt": "subtrai do ACC o valor do endereço a",
+      "en": "subtracts the value at address a from ACC"
+     }
+    ],
+    [
+     "0100 (4)",
+     "STA a",
+     {
+      "pt": "guarda o ACC no endereço a",
+      "en": "stores ACC at address a"
+     }
+    ],
+    [
+     "0101 (5)",
+     "LDI n",
+     {
+      "pt": "põe o número n (0 a 15) no ACC",
+      "en": "puts the number n (0 to 15) in ACC"
+     }
+    ],
+    [
+     "0110 (6)",
+     "JMP a",
+     {
+      "pt": "pula para o endereço a",
+      "en": "jumps to address a"
+     }
+    ],
+    [
+     "0111 (7)",
+     "JZ a",
+     {
+      "pt": "pula para a se o último resultado foi zero",
+      "en": "jumps to a if the last result was zero"
+     }
+    ],
+    [
+     "1000 (8)",
+     "JN a",
+     {
+      "pt": "pula para a se o último resultado foi negativo (N = 1)",
+      "en": "jumps to a if the last result was negative (N = 1)"
+     }
+    ],
+    [
+     "1001 (9)",
+     "PUSH",
+     {
+      "pt": "guarda o ACC na pilha",
+      "en": "pushes ACC onto the stack"
+     }
+    ],
+    [
+     "1010 (10)",
+     "POP",
+     {
+      "pt": "tira o topo da pilha para o ACC",
+      "en": "pops the top of the stack into ACC"
+     }
+    ],
+    [
+     "1011 (11)",
+     "CALL a",
+     {
+      "pt": "chama a sub-rotina em a",
+      "en": "calls the subroutine at a"
+     }
+    ],
+    [
+     "1100 (12)",
+     "RET",
+     {
+      "pt": "volta da sub-rotina",
+      "en": "returns from the subroutine"
+     }
+    ],
+    [
+     "1110 (14)",
+     "OUT",
+     {
+      "pt": "escreve o ACC na fita de saída",
+      "en": "writes ACC to the output tape"
+     }
+    ],
+    [
+     "1111 (15)",
+     "HLT",
+     {
+      "pt": "para a máquina",
+      "en": "halts the machine"
+     }
+    ]
+   ]
+  },
+  "bancada": {
+   "tipo": "maquina",
+   "editavel": true,
+   "asm": "        LDA a\n        SUB b       ; a - b: negativo se a < b\n        JN bmaior\n        LDA a\n        OUT\n        HLT\nbmaior: LDA b\n        OUT\n        HLT\na:      DB 3\nb:      DB 8",
+   "solucao": "        LDA a\n        SUB b       ; a - b: negativo se a < b\n        JN bmaior\n        LDA b\n        OUT\n        HLT\nbmaior: LDA a\n        OUT\n        HLT\na:      DB 3\nb:      DB 8",
+   "metas": [
+    {
+     "texto": {
+      "pt": "Fazer a fita mostrar 3",
+      "en": "Make the tape show 3"
+     },
+     "cond": {
+      "saida": [
+       3
+      ]
+     }
+    }
+   ]
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "A comparação continua a mesma: se a − b é negativo, a é o menor.",
+    "en": "The comparison stays the same: if a − b is negative, a is the smaller one."
+   },
+   {
+    "pt": "Troque o que cada ramo carrega antes do OUT.",
+    "en": "Swap what each branch loads before OUT."
+   },
+   {
+    "pt": "Exemplo resolvido: no ramo de cima LDA b; em bmaior, LDA a.",
+    "en": "Worked example: in the top branch LDA b; at bmaior, LDA a."
+   }
+  ],
+  "regra": {
+   "pt": "A decisão (o salto) e a ação (o que carregar) são partes separadas do programa.",
+   "en": "The decision (the jump) and the action (what to load) are separate parts of the program."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "bison",
+   "pergunta": {
+    "pt": "Qual instrução salta quando o último resultado foi negativo?",
+    "en": "Which instruction jumps when the last result was negative?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "JN",
+       "en": "JN"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Pula se N = 1.",
+       "en": "Jumps if N = 1."
+      }
+     },
+     {
+      "texto": {
+       "pt": "JZ",
+       "en": "JZ"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "JZ pula com resultado zero.",
+       "en": "JZ jumps on a zero result."
+      }
+     },
+     {
+      "texto": {
+       "pt": "JMP",
+       "en": "JMP"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "JMP pula sempre.",
+       "en": "JMP always jumps."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Camadas: bits → portas → somador e flip-flops → ALU → instruções → CPU → assembly, com cache, E/S e paralelismo em volta. Comparar = SUB + JZ (iguais) ou JN (menor).",
+  "en": "Layers: bits → gates → adder and flip-flops → ALU → instructions → CPU → assembly, with cache, I/O and parallelism around them. Comparing = SUB + JZ (equal) or JN (less)."
+ }
+}

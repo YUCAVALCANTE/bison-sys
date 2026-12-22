@@ -77,7 +77,7 @@
  "hasCourseInstance": {
   "@type": "CourseInstance",
   "courseMode": "Online",
-  "courseWorkload": "PT6H"
+  "courseWorkload": "PT18H"
  },
  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
  "syllabusSections": [
@@ -139,7 +139,7 @@
   {
    "@type": "Syllabus",
    "name": "12 · Machine",
-   "description": "Integração, limites do modelo, eficiência e energia."
+   "description": "Integração das camadas, salto por bandeira (JN), limites do modelo e projeto final com rubrica."
   }
  ]
 }
@@ -188,7 +188,7 @@
     <ul>
       <li><strong>12</strong><span data-pt="mundos" data-en="worlds">mundos</span></li>
       <li><strong>4</strong><span data-pt="atos" data-en="acts">atos</span></li>
-      <li><strong>12</strong><span data-pt="missões jogáveis" data-en="playable missions">missões jogáveis</span></li>
+      <li><strong>35</strong><span data-pt="missões jogáveis" data-en="playable missions">missões jogáveis</span></li>
       <li><strong>0</strong><span data-pt="eletrônica exigida" data-en="electronics required">eletrônica exigida</span></li>
       <li><strong>R$ 0</strong><span data-pt="para sempre" data-en="forever">para sempre</span></li>
     </ul>
@@ -250,33 +250,33 @@
           <p class="ato-meta" data-pt="Juntar as peças numa ALU, dar à máquina um idioma de instruções e ver a Sílex-8 executar um programa, passo a passo." data-en="Put the parts together into an ALU, give the machine a language of instructions and watch the Sílex-8 run a program, step by step.">Juntar as peças numa ALU, dar à máquina um idioma de instruções e ver a Sílex-8 executar um programa, passo a passo.</p>
         </header>
         <ol class="mundos">
-          <li class="mundo">
-            <div class="mundo-topo"><svg class="glifo" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/glifos.svg#g05"/></svg><span class="mundo-no">05</span><span class="selo-breve" data-pt="Em breve" data-en="Coming soon">Em breve</span></div>
+          <li class="mundo jogavel">
+            <div class="mundo-topo"><svg class="glifo" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/glifos.svg#g05"/></svg><span class="mundo-no">05</span><span class="selo-jogavel" data-pt="Jogável" data-en="Playable">Jogável</span></div>
             <h4><span lang="en">ALU</span> · <span data-pt="A bancada de operações" data-en="The operations bench">A bancada de operações</span></h4>
             <p class="comp" data-pt="Multiplexador, seleção de operação, soma, subtração por complemento de dois, AND e OR; sinalizadores zero, negativo, vai-um e estouro." data-en="Multiplexer, operation select, addition, subtraction by two&#x27;s complement, AND and OR; zero, negative, carry and overflow flags.">Multiplexador, seleção de operação, soma, subtração por complemento de dois, AND e OR; sinalizadores zero, negativo, vai-um e estouro.</p>
             <p class="dominio"><span class="dom-rot" data-pt="Missão prática" data-en="Practical mission">Missão prática</span> <span data-pt="Selecionar a função de uma ALU e prever as bandeiras." data-en="Select an ALU function and predict the flags.">Selecionar a função de uma ALU e prever as bandeiras.</span></p>
-            <ul class="mundo-missoes"><li><span data-pt="O seletor de caminhos" data-en="The path selector">O seletor de caminhos</span></li><li><span data-pt="Subtrair somando" data-en="Subtracting by adding">Subtrair somando</span></li><li><span data-pt="As bandeiras" data-en="The flags">As bandeiras</span></li></ul>
+            <ul class="mundo-missoes"><li><a href="../#/missao/o-seletor-de-caminhos"><span data-pt="O seletor de caminhos" data-en="The path selector">O seletor de caminhos</span></a> <a class="aula-link" href="../aulas/multiplexador/"><span data-pt="aula" data-en="lesson">aula</span></a></li><li><a href="../#/missao/subtrair-somando"><span data-pt="Subtrair somando" data-en="Subtracting by adding">Subtrair somando</span></a> <a class="aula-link" href="../aulas/subtracao-binaria/"><span data-pt="aula" data-en="lesson">aula</span></a></li><li><a href="../#/missao/as-bandeiras"><span data-pt="As bandeiras" data-en="The flags">As bandeiras</span></a> <a class="aula-link" href="../aulas/flags-da-alu/"><span data-pt="aula" data-en="lesson">aula</span></a></li></ul>
           </li>
-          <li class="mundo">
-            <div class="mundo-topo"><svg class="glifo" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/glifos.svg#g06"/></svg><span class="mundo-no">06</span><span class="selo-breve" data-pt="Em breve" data-en="Coming soon">Em breve</span></div>
+          <li class="mundo jogavel">
+            <div class="mundo-topo"><svg class="glifo" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/glifos.svg#g06"/></svg><span class="mundo-no">06</span><span class="selo-jogavel" data-pt="Jogável" data-en="Playable">Jogável</span></div>
             <h4><span lang="en">Instructions</span> · <span data-pt="O idioma da máquina" data-en="The machine&#x27;s language">O idioma da máquina</span></h4>
             <p class="comp" data-pt="Conjunto de instruções (ISA), opcode e operando, formato da instrução, programa armazenado." data-en="Instruction set (ISA), opcode and operand, instruction format, stored program.">Conjunto de instruções (ISA), opcode e operando, formato da instrução, programa armazenado.</p>
             <p class="dominio"><span class="dom-rot" data-pt="Missão prática" data-en="Practical mission">Missão prática</span> <span data-pt="Decodificar instruções da Sílex-8 e ver que programa também é dado." data-en="Decode Sílex-8 instructions and see that a program is also data.">Decodificar instruções da Sílex-8 e ver que programa também é dado.</span></p>
-            <ul class="mundo-missoes"><li><span data-pt="Ler uma instrução" data-en="Reading an instruction">Ler uma instrução</span></li><li><span data-pt="A tabela de opcodes" data-en="The opcode table">A tabela de opcodes</span></li><li><span data-pt="Programa é dado" data-en="Programs are data">Programa é dado</span></li></ul>
+            <ul class="mundo-missoes"><li><a href="../#/missao/ler-uma-instrucao"><span data-pt="Ler uma instrução" data-en="Reading an instruction">Ler uma instrução</span></a> <a class="aula-link" href="../aulas/opcode-e-operando/"><span data-pt="aula" data-en="lesson">aula</span></a></li><li><a href="../#/missao/a-tabela-de-opcodes"><span data-pt="A tabela de opcodes" data-en="The opcode table">A tabela de opcodes</span></a> <a class="aula-link" href="../aulas/conjunto-de-instrucoes/"><span data-pt="aula" data-en="lesson">aula</span></a></li><li><a href="../#/missao/programa-e-dado"><span data-pt="Programa é dado" data-en="Programs are data">Programa é dado</span></a> <a class="aula-link" href="../aulas/programa-armazenado-von-neumann/"><span data-pt="aula" data-en="lesson">aula</span></a></li></ul>
           </li>
-          <li class="mundo">
-            <div class="mundo-topo"><svg class="glifo" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/glifos.svg#g07"/></svg><span class="mundo-no">07</span><span class="selo-breve" data-pt="Em breve" data-en="Coming soon">Em breve</span></div>
+          <li class="mundo jogavel">
+            <div class="mundo-topo"><svg class="glifo" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/glifos.svg#g07"/></svg><span class="mundo-no">07</span><span class="selo-jogavel" data-pt="Jogável" data-en="Playable">Jogável</span></div>
             <h4><span lang="en">CPU</span> · <span data-pt="O ciclo da máquina" data-en="The machine cycle">O ciclo da máquina</span></h4>
             <p class="comp" data-pt="Contador de programa, registrador de instrução, acumulador; busca, decodificação e execução; sinais de controle." data-en="Program counter, instruction register, accumulator; fetch, decode and execute; control signals.">Contador de programa, registrador de instrução, acumulador; busca, decodificação e execução; sinais de controle.</p>
             <p class="dominio"><span class="dom-rot" data-pt="Missão prática" data-en="Practical mission">Missão prática</span> <span data-pt="Simular ciclos de instrução com cada registrador à vista." data-en="Simulate instruction cycles with every register in view.">Simular ciclos de instrução com cada registrador à vista.</span></p>
-            <ul class="mundo-missoes"><li><span data-pt="Um passo de cada vez" data-en="One step at a time">Um passo de cada vez</span></li><li><span data-pt="Onde está o PC?" data-en="Where is the PC?">Onde está o PC?</span></li><li><span data-pt="O primeiro programa" data-en="The first program">O primeiro programa</span></li></ul>
+            <ul class="mundo-missoes"><li><a href="../#/missao/um-passo-de-cada-vez"><span data-pt="Um passo de cada vez" data-en="One step at a time">Um passo de cada vez</span></a> <a class="aula-link" href="../aulas/ciclo-busca-decodifica-executa/"><span data-pt="aula" data-en="lesson">aula</span></a></li><li><a href="../#/missao/onde-esta-o-pc"><span data-pt="Onde está o PC?" data-en="Where is the PC?">Onde está o PC?</span></a> <a class="aula-link" href="../aulas/contador-de-programa-e-saltos/"><span data-pt="aula" data-en="lesson">aula</span></a></li><li><a href="../#/missao/o-primeiro-programa"><span data-pt="O primeiro programa" data-en="The first program">O primeiro programa</span></a> <a class="aula-link" href="../aulas/primeiro-programa-em-linguagem-de-maquina/"><span data-pt="aula" data-en="lesson">aula</span></a></li></ul>
           </li>
-          <li class="mundo">
-            <div class="mundo-topo"><svg class="glifo" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/glifos.svg#g08"/></svg><span class="mundo-no">08</span><span class="selo-breve" data-pt="Em breve" data-en="Coming soon">Em breve</span></div>
+          <li class="mundo jogavel">
+            <div class="mundo-topo"><svg class="glifo" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/glifos.svg#g08"/></svg><span class="mundo-no">08</span><span class="selo-jogavel" data-pt="Jogável" data-en="Playable">Jogável</span></div>
             <h4><span lang="en">Assembly</span> · <span data-pt="Escrever para a máquina" data-en="Writing for the machine">Escrever para a máquina</span></h4>
             <p class="comp" data-pt="Montador, rótulos, saltos condicionais, laços, pilha e sub-rotinas." data-en="Assembler, labels, conditional jumps, loops, stack and subroutines.">Montador, rótulos, saltos condicionais, laços, pilha e sub-rotinas.</p>
             <p class="dominio"><span class="dom-rot" data-pt="Missão prática" data-en="Practical mission">Missão prática</span> <span data-pt="Escrever um laço que multiplica somando." data-en="Write a loop that multiplies by adding.">Escrever um laço que multiplica somando.</span></p>
-            <ul class="mundo-missoes"><li><span data-pt="Contagem regressiva" data-en="Countdown">Contagem regressiva</span></li><li><span data-pt="Multiplicar somando" data-en="Multiplying by adding">Multiplicar somando</span></li><li><span data-pt="Guardar para depois" data-en="Saving for later">Guardar para depois</span></li></ul>
+            <ul class="mundo-missoes"><li><a href="../#/missao/contagem-regressiva"><span data-pt="Contagem regressiva" data-en="Countdown">Contagem regressiva</span></a> <a class="aula-link" href="../aulas/assembly-rotulos-e-lacos/"><span data-pt="aula" data-en="lesson">aula</span></a></li><li><a href="../#/missao/multiplicar-somando"><span data-pt="Multiplicar somando" data-en="Multiplying by adding">Multiplicar somando</span></a> <a class="aula-link" href="../aulas/multiplicacao-em-assembly/"><span data-pt="aula" data-en="lesson">aula</span></a></li><li><a href="../#/missao/guardar-para-depois"><span data-pt="Guardar para depois" data-en="Saving for later">Guardar para depois</span></a> <a class="aula-link" href="../aulas/pilha-e-sub-rotinas/"><span data-pt="aula" data-en="lesson">aula</span></a></li></ul>
           </li>
         </ol>
         <div class="ato-pe">
@@ -292,26 +292,26 @@
           <p class="ato-meta" data-pt="Entender por que alguns programas são mais rápidos que outros: memória perto e longe, periféricos e trabalho em paralelo." data-en="Understand why some programs are faster than others: near and far memory, peripherals and parallel work.">Entender por que alguns programas são mais rápidos que outros: memória perto e longe, periféricos e trabalho em paralelo.</p>
         </header>
         <ol class="mundos">
-          <li class="mundo">
-            <div class="mundo-topo"><svg class="glifo" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/glifos.svg#g09"/></svg><span class="mundo-no">09</span><span class="selo-breve" data-pt="Em breve" data-en="Coming soon">Em breve</span></div>
+          <li class="mundo jogavel">
+            <div class="mundo-topo"><svg class="glifo" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/glifos.svg#g09"/></svg><span class="mundo-no">09</span><span class="selo-jogavel" data-pt="Jogável" data-en="Playable">Jogável</span></div>
             <h4><span lang="en">Hierarchy</span> · <span data-pt="Perto e longe" data-en="Near and far">Perto e longe</span></h4>
             <p class="comp" data-pt="Registradores, cache, RAM e disco; latência; localidade temporal e espacial; acerto e falta de cache." data-en="Registers, cache, RAM and disk; latency; temporal and spatial locality; cache hits and misses.">Registradores, cache, RAM e disco; latência; localidade temporal e espacial; acerto e falta de cache.</p>
             <p class="dominio"><span class="dom-rot" data-pt="Missão prática" data-en="Practical mission">Missão prática</span> <span data-pt="Comparar padrões de acesso e medir a taxa de acerto." data-en="Compare access patterns and measure the hit rate.">Comparar padrões de acesso e medir a taxa de acerto.</span></p>
-            <ul class="mundo-missoes"><li><span data-pt="A mesa e o armário" data-en="The desk and the cupboard">A mesa e o armário</span></li><li><span data-pt="Em linha ou em coluna" data-en="By row or by column">Em linha ou em coluna</span></li><li><span data-pt="A taxa de acerto" data-en="The hit rate">A taxa de acerto</span></li></ul>
+            <ul class="mundo-missoes"><li><a href="../#/missao/a-mesa-e-o-armario"><span data-pt="A mesa e o armário" data-en="The desk and the cupboard">A mesa e o armário</span></a> <a class="aula-link" href="../aulas/hierarquia-de-memoria/"><span data-pt="aula" data-en="lesson">aula</span></a></li><li><a href="../#/missao/em-linha-ou-em-coluna"><span data-pt="Em linha ou em coluna" data-en="By row or by column">Em linha ou em coluna</span></a> <a class="aula-link" href="../aulas/localidade-espacial-e-blocos-de-cache/"><span data-pt="aula" data-en="lesson">aula</span></a></li><li><a href="../#/missao/a-taxa-de-acerto"><span data-pt="A taxa de acerto" data-en="The hit rate">A taxa de acerto</span></a> <a class="aula-link" href="../aulas/taxa-de-acerto-da-cache/"><span data-pt="aula" data-en="lesson">aula</span></a></li></ul>
           </li>
-          <li class="mundo">
-            <div class="mundo-topo"><svg class="glifo" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/glifos.svg#g10"/></svg><span class="mundo-no">10</span><span class="selo-breve" data-pt="Em breve" data-en="Coming soon">Em breve</span></div>
+          <li class="mundo jogavel">
+            <div class="mundo-topo"><svg class="glifo" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/glifos.svg#g10"/></svg><span class="mundo-no">10</span><span class="selo-jogavel" data-pt="Jogável" data-en="Playable">Jogável</span></div>
             <h4><span lang="en">IO</span> · <span data-pt="Conversar com o mundo" data-en="Talking to the world">Conversar com o mundo</span></h4>
             <p class="comp" data-pt="Barramentos de dados, endereço e controle; E/S mapeada em memória; polling e interrupções." data-en="Data, address and control buses; memory-mapped I/O; polling and interrupts.">Barramentos de dados, endereço e controle; E/S mapeada em memória; polling e interrupções.</p>
             <p class="dominio"><span class="dom-rot" data-pt="Missão prática" data-en="Practical mission">Missão prática</span> <span data-pt="Coordenar um teclado e um painel sem perder teclas." data-en="Coordinate a keyboard and a panel without losing keystrokes.">Coordenar um teclado e um painel sem perder teclas.</span></p>
-            <ul class="mundo-missoes"><li><span data-pt="O teclado que chama" data-en="The keyboard that calls">O teclado que chama</span></li><li><span data-pt="Perguntar o tempo todo" data-en="Asking all the time">Perguntar o tempo todo</span></li><li><span data-pt="Endereço que é aparelho" data-en="An address that&#x27;s a device">Endereço que é aparelho</span></li></ul>
+            <ul class="mundo-missoes"><li><a href="../#/missao/o-teclado-que-chama"><span data-pt="O teclado que chama" data-en="The keyboard that calls">O teclado que chama</span></a> <a class="aula-link" href="../aulas/interrupcoes-e-polling/"><span data-pt="aula" data-en="lesson">aula</span></a></li><li><a href="../#/missao/perguntar-o-tempo-todo"><span data-pt="Perguntar o tempo todo" data-en="Asking all the time">Perguntar o tempo todo</span></a> <a class="aula-link" href="../aulas/polling-intervalo/"><span data-pt="aula" data-en="lesson">aula</span></a></li><li><a href="../#/missao/endereco-que-e-aparelho"><span data-pt="Endereço que é aparelho" data-en="An address that&#x27;s a device">Endereço que é aparelho</span></a> <a class="aula-link" href="../aulas/barramento-e-entrada-saida-mapeada-em-memoria/"><span data-pt="aula" data-en="lesson">aula</span></a></li></ul>
           </li>
-          <li class="mundo">
-            <div class="mundo-topo"><svg class="glifo" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/glifos.svg#g11"/></svg><span class="mundo-no">11</span><span class="selo-breve" data-pt="Em breve" data-en="Coming soon">Em breve</span></div>
+          <li class="mundo jogavel">
+            <div class="mundo-topo"><svg class="glifo" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/glifos.svg#g11"/></svg><span class="mundo-no">11</span><span class="selo-jogavel" data-pt="Jogável" data-en="Playable">Jogável</span></div>
             <h4><span lang="en">Parallel</span> · <span data-pt="Várias mãos" data-en="Many hands">Várias mãos</span></h4>
             <p class="comp" data-pt="Pipeline, conflitos de dados, de controle e estruturais, bolhas, múltiplos núcleos e a lei de Amdahl." data-en="Pipelines, data, control and structural hazards, bubbles, multiple cores and Amdahl&#x27;s law.">Pipeline, conflitos de dados, de controle e estruturais, bolhas, múltiplos núcleos e a lei de Amdahl.</p>
             <p class="dominio"><span class="dom-rot" data-pt="Missão prática" data-en="Practical mission">Missão prática</span> <span data-pt="Analisar dependências e prever o ganho real de dois núcleos." data-en="Analyze dependencies and predict the real gain of two cores.">Analisar dependências e prever o ganho real de dois núcleos.</span></p>
-            <ul class="mundo-missoes"><li><span data-pt="A linha de montagem" data-en="The assembly line">A linha de montagem</span></li><li><span data-pt="Esperar o resultado" data-en="Waiting for the result">Esperar o resultado</span></li><li><span data-pt="Dois núcleos não dobram tudo" data-en="Two cores don&#x27;t double everything">Dois núcleos não dobram tudo</span></li></ul>
+            <ul class="mundo-missoes"><li><a href="../#/missao/a-linha-de-montagem"><span data-pt="A linha de montagem" data-en="The assembly line">A linha de montagem</span></a> <a class="aula-link" href="../aulas/pipeline-do-processador/"><span data-pt="aula" data-en="lesson">aula</span></a></li><li><a href="../#/missao/esperar-o-resultado"><span data-pt="Esperar o resultado" data-en="Waiting for the result">Esperar o resultado</span></a> <a class="aula-link" href="../aulas/conflitos-de-dados-no-pipeline/"><span data-pt="aula" data-en="lesson">aula</span></a></li><li><a href="../#/missao/dois-nucleos-nao-dobram-tudo"><span data-pt="Dois núcleos não dobram tudo" data-en="Two cores don&#x27;t double everything">Dois núcleos não dobram tudo</span></a> <a class="aula-link" href="../aulas/lei-de-amdahl-e-processadores-multinucleo/"><span data-pt="aula" data-en="lesson">aula</span></a></li></ul>
           </li>
         </ol>
         <div class="ato-pe">
@@ -327,12 +327,12 @@
           <p class="ato-meta" data-pt="Montar a Sílex-8 completa, rodar nela o seu programa e explicar os limites do modelo." data-en="Assemble the complete Sílex-8, run your program on it and explain the model&#x27;s limits.">Montar a Sílex-8 completa, rodar nela o seu programa e explicar os limites do modelo.</p>
         </header>
         <ol class="mundos">
-          <li class="mundo">
-            <div class="mundo-topo"><svg class="glifo" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/glifos.svg#g12"/></svg><span class="mundo-no">12</span><span class="selo-breve" data-pt="Em breve" data-en="Coming soon">Em breve</span></div>
+          <li class="mundo jogavel">
+            <div class="mundo-topo"><svg class="glifo" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><use href="../img/glifos.svg#g12"/></svg><span class="mundo-no">12</span><span class="selo-jogavel" data-pt="Jogável" data-en="Playable">Jogável</span></div>
             <h4><span lang="en">Machine</span> · <span data-pt="A Sílex-8 completa" data-en="The complete Sílex-8">A Sílex-8 completa</span></h4>
-            <p class="comp" data-pt="Integração, limites do modelo, eficiência e energia." data-en="Integration, model limits, efficiency and energy.">Integração, limites do modelo, eficiência e energia.</p>
-            <p class="dominio"><span class="dom-rot" data-pt="Missão prática" data-en="Practical mission">Missão prática</span> <span data-pt="Executar um programa na CPU que você construiu." data-en="Run a program on the CPU you built.">Executar um programa na CPU que você construiu.</span></p>
-            <ul class="mundo-missoes"><li><span data-pt="Projeto final: a máquina roda" data-en="Final project: the machine runs">Projeto final: a máquina roda</span></li></ul>
+            <p class="comp" data-pt="Integração das camadas, salto por bandeira (JN), limites do modelo e projeto final com rubrica." data-en="Integrating the layers, jumping on a flag (JN), model limits and a final project with a rubric.">Integração das camadas, salto por bandeira (JN), limites do modelo e projeto final com rubrica.</p>
+            <p class="dominio"><span class="dom-rot" data-pt="Missão prática" data-en="Practical mission">Missão prática</span> <span data-pt="Escrever e rodar, sem exemplo, um programa na CPU que você construiu." data-en="Write and run, with no example, a program on the CPU you built.">Escrever e rodar, sem exemplo, um programa na CPU que você construiu.</span></p>
+            <ul class="mundo-missoes"><li><a href="../#/missao/do-fio-ao-programa"><span data-pt="Do fio ao programa" data-en="From wire to program">Do fio ao programa</span></a> <a class="aula-link" href="../aulas/como-o-computador-funciona-do-bit-ao-programa/"><span data-pt="aula" data-en="lesson">aula</span></a></li><li><a href="../#/missao/projeto-final-a-maquina-roda"><span data-pt="Projeto final: a máquina roda" data-en="Final project: the machine runs">Projeto final: a máquina roda</span></a> <a class="aula-link" href="../aulas/projeto-final-arquitetura-de-computadores/"><span data-pt="aula" data-en="lesson">aula</span></a></li></ul>
           </li>
         </ol>
         <div class="ato-pe">

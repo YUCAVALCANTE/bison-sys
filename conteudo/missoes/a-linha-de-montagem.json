@@ -1,0 +1,465 @@
+{
+ "id": "a-linha-de-montagem",
+ "mundo": "11",
+ "quem": "bison",
+ "titulo": {
+  "pt": "A linha de montagem",
+  "en": "The assembly line"
+ },
+ "seo": {
+  "slug": "pipeline-do-processador",
+  "titulo": {
+   "pt": "Pipeline do processador: como várias instruções andam ao mesmo tempo",
+   "en": "Processor pipeline: how several instructions move at once"
+  },
+  "descricao": {
+   "pt": "Entenda o pipeline: enquanto uma instrução executa, a próxima já é decodificada e outra é buscada. Compare na simulação o processador sem e com pipeline e conte os ciclos.",
+   "en": "Understand the pipeline: while one instruction executes, the next is already being decoded and another fetched. Compare a processor with and without a pipeline in the simulation and count cycles."
+  }
+ },
+ "abertura": {
+  "pt": "Na lavanderia da oficina, a Faísca lava, seca e dobra **uma** roupa antes de começar a próxima. O Bison coloca a segunda peça na máquina de lavar enquanto a primeira está na secadora. “Mesmas máquinas”, ele diz. “Só que **ninguém fica parado**.”",
+  "en": "In the workshop's laundry, Faísca washes, dries and folds **one** garment before starting the next. Bison puts the second piece in the washer while the first is in the dryer. “Same machines”, he says. “Only **nobody stands idle**.”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "A Sílex-8 faz uma instrução inteira por vez: busca, decodifica, executa. Enquanto executa, a parte que busca fica parada. Um **pipeline** separa o trabalho em **estágios** (aqui: Busca, Decodifica, Executa, Grava) e põe uma instrução diferente em cada um.",
+    "en": "The Sílex-8 does one whole instruction at a time: fetch, decode, execute. While it executes, the fetching part sits idle. A **pipeline** splits the work into **stages** (here: Fetch, Decode, Execute, Write back) and puts a different instruction in each."
+   },
+   {
+    "pt": "Cada instrução continua levando 4 ciclos, mas uma **termina a cada ciclo**. Com 4 estágios, 4 instruções levam 4 + 3 = 7 ciclos, em vez de 16. Para muitas instruções, fica quase 4 vezes mais rápido.",
+    "en": "Each instruction still takes 4 cycles, but one **finishes every cycle**. With 4 stages, 4 instructions take 4 + 3 = 7 cycles, instead of 16. For many instructions, it's almost 4 times faster."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Pipeline",
+     "en": "Pipeline"
+    },
+    "def": {
+     "pt": "Dividir a execução em estágios e ter uma instrução diferente em cada um ao mesmo tempo.",
+     "en": "Splitting execution into stages and having a different instruction in each at the same time."
+    },
+    "dia": {
+     "pt": "Linha de montagem; lavar, secar e dobrar ao mesmo tempo peças diferentes.",
+     "en": "An assembly line; washing, drying and folding different pieces at the same time."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Estágio",
+     "en": "Stage"
+    },
+    "def": {
+     "pt": "Uma parte do trabalho da instrução, feita num ciclo.",
+     "en": "One part of an instruction's work, done in one cycle."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Vazão (throughput)",
+     "en": "Throughput"
+    },
+    "def": {
+     "pt": "Quantas instruções terminam por ciclo.",
+     "en": "How many instructions finish per cycle."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "4 instruções independentes, 4 estágios.",
+    "en": "4 independent instructions, 4 stages."
+   },
+   "passos": [
+    {
+     "pt": "Sem pipeline: 4 × 4 = **16** ciclos.",
+     "en": "Without a pipeline: 4 × 4 = **16** cycles."
+    },
+    {
+     "pt": "Com pipeline: a 1ª termina no ciclo 4; as outras, uma por ciclo: **7** ciclos.",
+     "en": "With a pipeline: the 1st finishes at cycle 4; the others, one per cycle: **7** cycles."
+    }
+   ],
+   "conclusao": {
+    "pt": "Nenhuma instrução ficou mais rápida; a fábrica é que produz mais.",
+    "en": "No instruction got faster; the factory just produces more."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Com pipeline, quanto tempo leva **cada** instrução, do começo ao fim?",
+    "en": "With a pipeline, how long does **each** instruction take, start to finish?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Os mesmos 4 ciclos",
+      "en": "The same 4 cycles"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "O ganho vem de sobrepor instruções, não de acelerar cada uma.",
+      "en": "The gain comes from overlapping instructions, not speeding each up."
+     }
+    },
+    {
+     "texto": {
+      "pt": "1 ciclo",
+      "en": "1 cycle"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Uma termina por ciclo, mas cada uma passou pelos 4 estágios.",
+      "en": "One finishes per cycle, but each went through all 4 stages."
+     }
+    },
+    {
+     "texto": {
+      "pt": "16 ciclos",
+      "en": "16 cycles"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "16 é o total de 4 instruções sem pipeline.",
+      "en": "16 is the total for 4 instructions without a pipeline."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "Rode as 4 instruções **sem** e **com** pipeline e compare os ciclos.",
+     "en": "Run the 4 instructions **without** and **with** a pipeline and compare the cycles."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Com pipeline, quantos ciclos?",
+     "en": "With a pipeline, how many cycles?"
+    },
+    "opcoes": [
+     {
+      "pt": "4",
+      "en": "4"
+     },
+     {
+      "pt": "7",
+      "en": "7"
+     },
+     {
+      "pt": "16",
+      "en": "16"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "A primeira leva 4 ciclos para atravessar a linha; as outras 3 saem uma por ciclo: 4 + 3.",
+     "en": "The first takes 4 cycles to cross the line; the other 3 come out one per cycle: 4 + 3."
+    }
+   },
+   "bancada": {
+    "tipo": "pipeline",
+    "instrs": [
+     {
+      "texto": "R1 ← 1"
+     },
+     {
+      "texto": "R2 ← 2"
+     },
+     {
+      "texto": "R3 ← 3"
+     },
+     {
+      "texto": "R4 ← 4"
+     }
+    ],
+    "rotuloModos": {
+     "pt": "Processador",
+     "en": "Processor"
+    },
+    "modos": [
+     {
+      "id": "seq",
+      "nome": {
+       "pt": "Sem pipeline",
+       "en": "No pipeline"
+      },
+      "pipeline": false
+     },
+     {
+      "id": "pipe",
+      "nome": {
+       "pt": "Com pipeline",
+       "en": "With pipeline"
+      },
+      "pipeline": true
+     }
+    ],
+    "metas": [
+     {
+      "texto": {
+       "pt": "Rodar sem pipeline",
+       "en": "Run without a pipeline"
+      },
+      "modo": "seq"
+     },
+     {
+      "texto": {
+       "pt": "Rodar com pipeline",
+       "en": "Run with a pipeline"
+      },
+      "modo": "pipe"
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "No quadro, cada linha é uma instrução e cada coluna é um ciclo.",
+     "en": "In the chart, each row is an instruction and each column a cycle."
+    },
+    {
+     "pt": "Com pipeline, as instruções começam em ciclos seguidos, em escada.",
+     "en": "With a pipeline, instructions start on consecutive cycles, like stairs."
+    },
+    {
+     "pt": "Exemplo resolvido: 16 ciclos sem; 7 com.",
+     "en": "Worked example: 16 cycles without; 7 with."
+    }
+   ],
+   "regra": {
+    "pt": "Pipeline de k estágios: n instruções levam k + (n − 1) ciclos.",
+    "en": "A k-stage pipeline: n instructions take k + (n − 1) cycles."
+   }
+  },
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "Com o mesmo pipeline de 4 estágios, quantos ciclos levam **10** instruções independentes?",
+     "en": "With the same 4-stage pipeline, how many cycles do **10** independent instructions take?"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 13,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 40,
+      "fb": {
+       "pt": "40 é sem pipeline.",
+       "en": "40 is without a pipeline."
+      }
+     },
+     {
+      "valor": 10,
+      "fb": {
+       "pt": "A primeira ainda precisa atravessar os 4 estágios.",
+       "en": "The first still has to cross all 4 stages."
+      }
+     },
+     {
+      "valor": 14,
+      "fb": {
+       "pt": "Quase: 4 para a primeira e mais 1 para cada uma das outras 9.",
+       "en": "Almost: 4 for the first and 1 more for each of the other 9."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "A primeira termina no ciclo 4.",
+     "en": "The first finishes at cycle 4."
+    },
+    {
+     "pt": "Depois sai uma por ciclo: mais 9.",
+     "en": "Then one per cycle: 9 more."
+    },
+    {
+     "pt": "Exemplo resolvido: 4 + 9 = **13** ciclos (sem pipeline: 40).",
+     "en": "Worked example: 4 + 9 = **13** cycles (without a pipeline: 40)."
+    }
+   ],
+   "regra": {
+    "pt": "Quanto mais instruções, mais perto o ganho chega do número de estágios.",
+    "en": "The more instructions, the closer the gain gets to the number of stages."
+   }
+  },
+  {
+   "quem": "quartzo",
+   "pergunta": [
+    {
+     "pt": "O Quartzo propõe: “E se a gente dividir em **8 estágios** menores?” O que acontece com o ganho, para muitas instruções?",
+     "en": "Quartzo suggests: “What if we split it into **8** smaller stages?” What happens to the gain, for many instructions?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Pode chegar perto de 8 vezes, se os estágios ficarem equilibrados e nada precisar esperar",
+       "en": "It can approach 8 times, if the stages stay balanced and nothing has to wait"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "É por isso que processadores reais têm muitos estágios, com limites que você verá na próxima missão.",
+       "en": "That's why real processors have many stages, with limits you'll see in the next mission."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Fica igual: o número de estágios não importa",
+       "en": "It stays the same: the number of stages doesn't matter"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Mais estágios = mais instruções ao mesmo tempo na linha.",
+       "en": "More stages = more instructions on the line at once."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Fica mais lento, sempre",
+       "en": "It always gets slower"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Cada instrução demora mais ciclos, mas sai uma por ciclo.",
+       "en": "Each instruction takes more cycles, but one comes out per cycle."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Com n grande, o tempo é quase n ciclos com pipeline e k × n sem.",
+     "en": "With large n, time is almost n cycles with a pipeline and k × n without."
+    },
+    {
+     "pt": "O ganho é perto de k.",
+     "en": "The gain is close to k."
+    },
+    {
+     "pt": "Exemplo resolvido: k = 8 → ganho perto de 8, no caso ideal.",
+     "en": "Worked example: k = 8 → gain close to 8, in the ideal case."
+    }
+   ],
+   "regra": {
+    "pt": "Ganho ideal do pipeline ≈ número de estágios.",
+    "en": "Ideal pipeline gain ≈ number of stages."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "quartzo",
+  "pergunta": [
+   {
+    "pt": "Uma lavanderia tem 3 etapas de 1 hora: lavar, secar, dobrar. Usando as três máquinas em linha, quantas horas levam **5** cestos?",
+    "en": "A laundry has 3 one-hour steps: wash, dry, fold. Using the three machines as a line, how many hours do **5** baskets take?"
+   }
+  ],
+  "resposta": {
+   "tipo": "numero",
+   "valor": 7,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 15,
+     "fb": {
+      "pt": "15 é um cesto por vez.",
+      "en": "15 is one basket at a time."
+     }
+    },
+    {
+     "valor": 5,
+     "fb": {
+      "pt": "O primeiro cesto ainda leva 3 horas para sair.",
+      "en": "The first basket still takes 3 hours to come out."
+     }
+    }
+   ],
+   "unidade": "h"
+  },
+  "pistas": [
+   {
+    "pt": "É um pipeline de 3 estágios.",
+    "en": "It's a 3-stage pipeline."
+   },
+   {
+    "pt": "k + (n − 1).",
+    "en": "k + (n − 1)."
+   },
+   {
+    "pt": "Exemplo resolvido: 3 + 4 = **7** horas.",
+    "en": "Worked example: 3 + 4 = **7** hours."
+   }
+  ],
+  "regra": {
+   "pt": "Pipeline é uma ideia geral: qualquer trabalho em etapas pode se sobrepor.",
+   "en": "Pipelining is a general idea: any work in steps can overlap."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "bison",
+   "pergunta": {
+    "pt": "O que o pipeline melhora?",
+    "en": "What does a pipeline improve?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Quantas instruções terminam por ciclo (vazão)",
+       "en": "How many instructions finish per cycle (throughput)"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Cada instrução continua levando o mesmo tempo.",
+       "en": "Each instruction still takes the same time."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O tempo de cada instrução",
+       "en": "Each instruction's time"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Esse continua igual.",
+       "en": "That stays the same."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O tamanho da memória",
+       "en": "Memory size"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Não tem relação.",
+       "en": "Unrelated."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Pipeline: estágios (Busca, Decodifica, Executa, Grava) com uma instrução diferente em cada. n instruções em k estágios: k + (n − 1) ciclos. Melhora a vazão; cada instrução leva o mesmo tempo. Ganho ideal ≈ k.",
+  "en": "Pipeline: stages (Fetch, Decode, Execute, Write back) with a different instruction in each. n instructions in k stages: k + (n − 1) cycles. It improves throughput; each instruction takes the same time. Ideal gain ≈ k."
+ }
+}

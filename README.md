@@ -9,7 +9,7 @@ A Oficina Sílex guarda uma máquina desmontada, a Sílex-8. Com o bisão Bison,
 
 ## O que já dá para jogar
 
-Os mundos 01 a 04 (o MVP do GDD), com 12 missões:
+O curso inteiro: os 12 mundos do GDD, com 35 missões e o projeto final.
 
 | Mundo | Missões |
 | --- | --- |
@@ -17,8 +17,18 @@ Os mundos 01 a 04 (o MVP do GDD), com 12 missões:
 | 02 · Logic | Interruptores em fila e lado a lado · A porta do contra · Monte o alarme |
 | 03 · Arithmetic | Somar como na escola · O meio somador · O contador que voltou a zero |
 | 04 · Memory | A luz que lembra · O tique do relógio · Guardar um número |
+| 05 · ALU | O seletor de caminhos · Subtrair somando · As bandeiras |
+| 06 · Instructions | Ler uma instrução · A tabela de opcodes · Programa é dado |
+| 07 · CPU | Um passo de cada vez · Onde está o PC? · O primeiro programa |
+| 08 · Assembly | Contagem regressiva · Multiplicar somando · Guardar para depois |
+| 09 · Hierarchy | A mesa e o armário · Em linha ou em coluna · A taxa de acerto |
+| 10 · IO | O teclado que chama · Perguntar o tempo todo · Endereço que é aparelho |
+| 11 · Parallel | A linha de montagem · Esperar o resultado · Dois núcleos não dobram tudo |
+| 12 · Machine | Do fio ao programa · Projeto final: a máquina roda |
 
-Cada missão tem uma lição curta (ideia, palavras, exemplo resolvido e uma pergunta de conferência), três etapas e um caso novo. Antes de mexer na bancada a pessoa faz uma previsão e diz o quanto tem certeza. As pistas vêm em três degraus, e o último é um exemplo resolvido. Há XP, níveis, sequência de dias, meta semanal opcional, revisão espaçada, insígnias, diário da oficina e certificado com código de validação. O teste "Já sei um pouco" libera os mundos que a pessoa já domina. Os mundos 05 a 12 aparecem na trilha como "em breve". O detalhamento dos 12 mundos e a pesquisa por trás das dinâmicas estão em [docs/mundos.md](docs/mundos.md).
+Do Mundo 06 em diante, a Sílex-8 roda de verdade: 16 bytes de memória, instruções de 8 bits (opcode + endereço), PC, IR, acumulador, bandeiras Z e N, pilha, montador com rótulos e entrada e saída mapeadas em memória. Dá para executar fase a fase, instrução a instrução ou até parar, e escrever os próprios programas em assembly.
+
+Cada missão tem uma lição curta (ideia, palavras, exemplo resolvido e uma pergunta de conferência), três etapas e um caso novo. Antes de mexer na bancada a pessoa faz uma previsão e diz o quanto tem certeza. As pistas vêm em três degraus, e o último é um exemplo resolvido. Há XP, níveis, sequência de dias, meta semanal opcional, revisão espaçada, insígnias, diário da oficina e certificado com código de validação. O teste "Já sei um pouco" libera os mundos que a pessoa já domina. O detalhamento dos 12 mundos e a pesquisa por trás das dinâmicas estão em [docs/mundos.md](docs/mundos.md).
 
 ## Como está organizado
 
@@ -35,7 +45,7 @@ Cada missão tem uma lição curta (ideia, palavras, exemplo resolvido e uma per
 python3 -m http.server 8765
 npm i --no-save playwright axe-core
 node testes/e2e.js http://localhost:8765/            # páginas estáticas (ementa, aulas, SEO)
-node testes/jogo.mjs http://localhost:8765/          # joga as 12 missões do começo ao fim
+node testes/jogo.mjs http://localhost:8765/          # joga as 35 missões do começo ao fim
 node testes/acessibilidade.mjs http://localhost:8765/  # axe (WCAG 2.2 AA), reflow, alvos de toque, teclado, reduzir movimento
 ```
 

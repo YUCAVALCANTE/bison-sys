@@ -1,0 +1,495 @@
+{
+ "id": "onde-esta-o-pc",
+ "mundo": "07",
+ "quem": "faisca",
+ "titulo": {
+  "pt": "Onde está o PC?",
+  "en": "Where is the PC?"
+ },
+ "seo": {
+  "slug": "contador-de-programa-e-saltos",
+  "titulo": {
+   "pt": "Contador de programa (PC) e saltos: como o processador decide a próxima instrução",
+   "en": "Program counter (PC) and jumps: how the processor picks the next instruction"
+  },
+  "descricao": {
+   "pt": "Entenda o contador de programa: ele anda de um em um, mas instruções de salto (JMP) e salto condicional (JZ) escrevem nele outro endereço. Pratique com a Sílex-8.",
+   "en": "Understand the program counter: it moves one at a time, but jump (JMP) and conditional jump (JZ) instructions write another address into it. Practice on the Sílex-8."
+  }
+ },
+ "abertura": {
+  "pt": "A Faísca pôs o dedo no PC como se fosse um marcador de livro. “Ele só anda para a frente?” O Bison mostra a instrução **JMP**: “Ela é a única que mexe no marcador.” E depois a **JZ**: “Esta mexe só às vezes.”",
+  "en": "Faísca put a finger on the PC as if it were a bookmark. “Does it only move forward?” Bison shows the **JMP** instruction: “This is the one that moves the bookmark.” And then **JZ**: “This one only sometimes does.”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Normalmente o PC anda **de 1 em 1** na busca, e o programa roda em sequência. **JMP a** escreve **a** no PC: a próxima busca acontece lá. Depois do endereço 15, o PC volta a 0 (4 bits).",
+    "en": "Normally the PC moves **one at a time** during fetch, and the program runs in sequence. **JMP a** writes **a** into the PC: the next fetch happens there. After address 15, the PC wraps back to 0 (4 bits)."
+   },
+   {
+    "pt": "**JZ a** só escreve **a** no PC se a bandeira **Z** estiver acesa (o último resultado foi zero). Senão, segue para a instrução de baixo. É assim que a máquina toma **decisões**.",
+    "en": "**JZ a** only writes **a** into the PC if the **Z** flag is on (the last result was zero). Otherwise, it continues to the next instruction. That's how the machine makes **decisions**."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Salto (JMP)",
+     "en": "Jump (JMP)"
+    },
+    "def": {
+     "pt": "Instrução que muda o PC para outro endereço.",
+     "en": "An instruction that changes the PC to another address."
+    },
+    "dia": {
+     "pt": "“Vá para a página 40.”",
+     "en": "“Go to page 40.”"
+    }
+   },
+   {
+    "termo": {
+     "pt": "Salto condicional (JZ)",
+     "en": "Conditional jump (JZ)"
+    },
+    "def": {
+     "pt": "Salta só se uma condição for verdadeira (na Sílex-8: Z = 1).",
+     "en": "Jumps only if a condition holds (on the Sílex-8: Z = 1)."
+    },
+    "dia": {
+     "pt": "“Se chover, vá para a página 40.”",
+     "en": "“If it rains, go to page 40.”"
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "0: LDI 1 · 1: OUT · 2: JMP 5 · 3: LDI 9 · 4: OUT · 5: HLT",
+    "en": "0: LDI 1 · 1: OUT · 2: JMP 5 · 3: LDI 9 · 4: OUT · 5: HLT"
+   },
+   "passos": [
+    {
+     "pt": "LDI 1 e OUT: a fita mostra 1.",
+     "en": "LDI 1 and OUT: the tape shows 1."
+    },
+    {
+     "pt": "JMP 5: o PC vira 5. Os endereços 3 e 4 **nunca** são executados.",
+     "en": "JMP 5: the PC becomes 5. Addresses 3 and 4 are **never** run."
+    },
+    {
+     "pt": "HLT: fim. A fita só tem o 1.",
+     "en": "HLT: done. The tape only has the 1."
+    }
+   ],
+   "conclusao": {
+    "pt": "Código depois de um JMP só roda se outro salto levar até ele.",
+    "en": "Code after a JMP only runs if another jump leads to it."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "O ACC acabou de dar 0 e a próxima instrução é JZ 9. Para onde vai o PC?",
+    "en": "ACC just became 0 and the next instruction is JZ 9. Where does the PC go?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Para 9",
+      "en": "To 9"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Z = 1, então o salto acontece.",
+      "en": "Z = 1, so the jump happens."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Para a instrução de baixo",
+      "en": "To the next instruction"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso seria com Z = 0.",
+      "en": "That would be with Z = 0."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Para 0",
+      "en": "To 0"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O endereço do salto é o operando, 9.",
+      "en": "The jump address is the operand, 9."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "A máquina acabou de **buscar** a instrução do endereço 6 (não é um salto). Quanto vale o PC agora?",
+     "en": "The machine has just **fetched** the instruction at address 6 (it's not a jump). What is the PC now?"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 7,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 6,
+      "fb": {
+       "pt": "Na busca o PC já avança: aponta para a próxima.",
+       "en": "In fetch the PC already moves on: it points at the next one."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "A busca copia a instrução e soma 1 no PC.",
+     "en": "Fetch copies the instruction and adds 1 to the PC."
+    },
+    {
+     "pt": "6 + 1.",
+     "en": "6 + 1."
+    },
+    {
+     "pt": "Exemplo resolvido: PC = **7**.",
+     "en": "Worked example: PC = **7**."
+    }
+   ],
+   "regra": {
+    "pt": "Depois da busca, o PC aponta para a instrução seguinte.",
+    "en": "After fetch, the PC points at the following instruction."
+   }
+  },
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "Rode o programa do exemplo e veja o JMP pular as linhas 3 e 4.",
+     "en": "Run the example program and watch JMP skip lines 3 and 4."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "O 9 vai aparecer na fita?",
+     "en": "Will the 9 appear on the tape?"
+    },
+    "opcoes": [
+     {
+      "pt": "Sim",
+      "en": "Yes"
+     },
+     {
+      "pt": "Não",
+      "en": "No"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "JMP 5 pula direto para o HLT: LDI 9 e o segundo OUT nunca executam.",
+     "en": "JMP 5 jumps straight to HLT: LDI 9 and the second OUT never run."
+    }
+   },
+   "bancada": {
+    "tipo": "maquina",
+    "asm": "LDI 1\nOUT\nJMP 5\nLDI 9\nOUT\nHLT",
+    "metas": [
+     {
+      "texto": {
+       "pt": "Executar o JMP: o PC vira 5",
+       "en": "Run the JMP: the PC becomes 5"
+      },
+      "cond": {
+       "pc": 5,
+       "fase": "busca"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Chegar ao HLT com só o 1 na fita",
+       "en": "Reach HLT with only the 1 on the tape"
+      },
+      "cond": {
+       "parada": true,
+       "saida": [
+        1
+       ]
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Use Uma instrução e olhe o PC depois do JMP.",
+     "en": "Use One instruction and look at the PC after the JMP."
+    },
+    {
+     "pt": "O JMP escreve o próprio operando no PC.",
+     "en": "JMP writes its own operand into the PC."
+    },
+    {
+     "pt": "Exemplo resolvido: PC 0 → 1 → 2 → **5** → para.",
+     "en": "Worked example: PC 0 → 1 → 2 → **5** → halt."
+    }
+   ],
+   "regra": {
+    "pt": "JMP a: a próxima instrução é a do endereço a.",
+    "en": "JMP a: the next instruction is the one at address a."
+   }
+  },
+  {
+   "quem": "quartzo",
+   "pergunta": [
+    {
+     "pt": "Este programa só mostra 7 se o número do endereço 14 **não** for zero. Agora ele é 0. Troque o valor (a linha DB) para o 7 aparecer.",
+     "en": "This program only shows 7 if the number at address 14 is **not** zero. Right now it's 0. Change the value (the DB line) so the 7 appears."
+    }
+   ],
+   "dados": {
+    "legenda": {
+     "pt": "A tabela de opcodes da Sílex-8, pregada na parede",
+     "en": "The Sílex-8 opcode table, pinned to the wall"
+    },
+    "colunas": [
+     {
+      "pt": "Opcode",
+      "en": "Opcode"
+     },
+     {
+      "pt": "Nome",
+      "en": "Name"
+     },
+     {
+      "pt": "O que faz",
+      "en": "What it does"
+     }
+    ],
+    "linhas": [
+     [
+      "0001 (1)",
+      "LDA a",
+      {
+       "pt": "carrega no ACC o valor do endereço a",
+       "en": "loads the value at address a into ACC"
+      }
+     ],
+     [
+      "0010 (2)",
+      "ADD a",
+      {
+       "pt": "soma ao ACC o valor do endereço a",
+       "en": "adds the value at address a to ACC"
+      }
+     ],
+     [
+      "0011 (3)",
+      "SUB a",
+      {
+       "pt": "subtrai do ACC o valor do endereço a",
+       "en": "subtracts the value at address a from ACC"
+      }
+     ],
+     [
+      "0100 (4)",
+      "STA a",
+      {
+       "pt": "guarda o ACC no endereço a",
+       "en": "stores ACC at address a"
+      }
+     ],
+     [
+      "0101 (5)",
+      "LDI n",
+      {
+       "pt": "põe o número n (0 a 15) no ACC",
+       "en": "puts the number n (0 to 15) in ACC"
+      }
+     ],
+     [
+      "0110 (6)",
+      "JMP a",
+      {
+       "pt": "pula para o endereço a",
+       "en": "jumps to address a"
+      }
+     ],
+     [
+      "0111 (7)",
+      "JZ a",
+      {
+       "pt": "pula para a se o último resultado foi zero",
+       "en": "jumps to a if the last result was zero"
+      }
+     ],
+     [
+      "1110 (14)",
+      "OUT",
+      {
+       "pt": "escreve o ACC na fita de saída",
+       "en": "writes ACC to the output tape"
+      }
+     ],
+     [
+      "1111 (15)",
+      "HLT",
+      {
+       "pt": "para a máquina",
+       "en": "halts the machine"
+      }
+     ]
+    ]
+   },
+   "bancada": {
+    "tipo": "maquina",
+    "editavel": true,
+    "asm": "LDA 14   ; Z acende se for 0\nJZ 4     ; se for zero, pula para o HLT\nLDI 7\nOUT\nHLT\nORG 14\nDB 0",
+    "solucao": "LDA 14\nJZ 4\nLDI 7\nOUT\nHLT\nORG 14\nDB 3",
+    "metas": [
+     {
+      "texto": {
+       "pt": "Fazer a fita mostrar 7",
+       "en": "Make the tape show 7"
+      },
+      "cond": {
+       "saida": [
+        7
+       ]
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Rode como está: o JZ pula o LDI 7. Por quê?",
+     "en": "Run it as it is: JZ skips LDI 7. Why?"
+    },
+    {
+     "pt": "LDA 14 carrega 0, então Z = 1 e o salto acontece.",
+     "en": "LDA 14 loads 0, so Z = 1 and the jump happens."
+    },
+    {
+     "pt": "Exemplo resolvido: troque **DB 0** por **DB 3** (qualquer número diferente de 0).",
+     "en": "Worked example: change **DB 0** to **DB 3** (any number other than 0)."
+    }
+   ],
+   "regra": {
+    "pt": "JZ salta só quando Z = 1, ou seja, quando o último resultado foi zero.",
+    "en": "JZ only jumps when Z = 1, that is, when the last result was zero."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "quartzo",
+  "pergunta": [
+   {
+    "pt": "Sem rodar: **0: LDI 2 · 1: JMP 3 · 2: OUT · 3: OUT · 4: SUB 15 · 5: JZ 7 · 6: OUT · 7: HLT**, com 2 no endereço 15. Quantos números saem na fita?",
+    "en": "Without running: **0: LDI 2 · 1: JMP 3 · 2: OUT · 3: OUT · 4: SUB 15 · 5: JZ 7 · 6: OUT · 7: HLT**, with 2 at address 15. How many numbers come out on the tape?"
+   }
+  ],
+  "resposta": {
+   "tipo": "numero",
+   "valor": 1,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 3,
+     "fb": {
+      "pt": "Nem todo OUT executa: o JMP pula o do endereço 2, e o JZ pula o do 6.",
+      "en": "Not every OUT runs: JMP skips the one at address 2, and JZ skips the one at 6."
+     }
+    },
+    {
+     "valor": 2,
+     "fb": {
+      "pt": "Confira o JZ: 2 − 2 = 0, então Z = 1 e ele pula o OUT do endereço 6.",
+      "en": "Check the JZ: 2 − 2 = 0, so Z = 1 and it skips the OUT at address 6."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Siga o PC com o dedo: 0, 1, e depois?",
+    "en": "Follow the PC with your finger: 0, 1, and then?"
+   },
+   {
+    "pt": "Depois do OUT do endereço 3, o ACC vira 2 − 2.",
+    "en": "After the OUT at address 3, ACC becomes 2 − 2."
+   },
+   {
+    "pt": "Exemplo resolvido: 0 → 1 → 3 (OUT: sai 2) → 4 (ACC = 0) → 5 (Z = 1, pula) → 7. Sai **1** número.",
+    "en": "Worked example: 0 → 1 → 3 (OUT: 2 comes out) → 4 (ACC = 0) → 5 (Z = 1, jump) → 7. **1** number comes out."
+   }
+  ],
+  "regra": {
+   "pt": "Para prever um programa, siga o PC instrução por instrução, olhando o ACC e o Z.",
+   "en": "To predict a program, follow the PC instruction by instruction, watching ACC and Z."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "faisca",
+   "pergunta": {
+    "pt": "O que JZ 8 faz quando Z = 0?",
+    "en": "What does JZ 8 do when Z = 0?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Nada: segue para a instrução de baixo",
+       "en": "Nothing: carries on to the next instruction"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Sem condição, sem salto.",
+       "en": "No condition, no jump."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Pula para 8",
+       "en": "Jumps to 8"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Só pula com Z = 1.",
+       "en": "It only jumps with Z = 1."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Para a máquina",
+       "en": "Halts the machine"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Quem para é HLT.",
+       "en": "HLT halts."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "PC: anda de 1 em 1 na busca (depois do 15 volta a 0). JMP a escreve a no PC. JZ a só salta se Z = 1. Para prever um programa, siga o PC olhando ACC e Z.",
+  "en": "PC: moves one at a time during fetch (after 15 it wraps to 0). JMP a writes a into the PC. JZ a only jumps if Z = 1. To predict a program, follow the PC watching ACC and Z."
+ }
+}
