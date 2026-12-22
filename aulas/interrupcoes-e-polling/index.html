@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Interrupção ou polling: como o processador atende o teclado · Bison.sys</title>
+<meta name="description" content="Compare as duas formas de o processador saber que uma tecla foi apertada: perguntar o tempo todo (polling) ou ser avisado (interrupção). Simule e veja quantas perguntas vão para o lixo.">
+<link rel="canonical" href="https://yucavalcante.com/bison-sys/aulas/interrupcoes-e-polling/">
+<meta name="theme-color" content="#3B2416">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Interrupção ou polling: como o processador atende o teclado">
+<meta property="og:description" content="Compare as duas formas de o processador saber que uma tecla foi apertada: perguntar o tempo todo (polling) ou ser avisado (interrupção). Simule e veja quantas perguntas vão para o lixo.">
+<meta property="og:url" content="https://yucavalcante.com/bison-sys/aulas/interrupcoes-e-polling/">
+<meta property="og:image" content="https://yucavalcante.com/bison-sys/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Interrupção ou polling: como o processador atende o teclado",
+  "description": "Compare as duas formas de o processador saber que uma tecla foi apertada: perguntar o tempo todo (polling) ou ser avisado (interrupção). Simule e veja quantas perguntas vão para o lixo.",
+  "url": "https://yucavalcante.com/bison-sys/aulas/interrupcoes-e-polling/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Polling",
+   "Interrupção"
+  ],
+  "image": "https://yucavalcante.com/bison-sys/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de arquitetura de computadores grátis · Bison.sys",
+   "url": "https://yucavalcante.com/bison-sys/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Bison.sys",
+    "item": "https://yucavalcante.com/bison-sys/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Interrupção ou polling",
+    "item": "https://yucavalcante.com/bison-sys/aulas/interrupcoes-e-polling/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Bison<em>.sys</em></span></a>
+    <a class="b-jogar" href="../../#/missao/o-teclado-que-chama">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Bison.sys</a> › <a href="../../ementa/#ementa">Mundo 10 · <span lang="en">IO</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 10 · Conversar com o mundo</p>
+    <h1>Interrupção ou polling: como o processador atende o teclado</h1>
+    <p class="lead">Compare as duas formas de o processador saber que uma tecla foi apertada: perguntar o tempo todo (polling) ou ser avisado (interrupção). Simule e veja quantas perguntas vão para o lixo.</p>
+    <p><a class="cta" href="../../#/missao/o-teclado-que-chama">Praticar esta aula jogando: “O teclado que chama”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>No <strong>polling</strong>, o processador pergunta ao aparelho de tempos em tempos se há algo novo. A maioria das perguntas volta vazia, e uma tecla pode esperar até a próxima pergunta.</p>
+      <p>Na <strong>interrupção</strong>, o aparelho avisa: um fio puxa o processador, que <strong>guarda onde estava</strong> (como um CALL), roda a <strong>rotina de atendimento</strong> e volta (como um RET). Sem perguntas à toa e sem espera.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Polling</dt><dd><p>Perguntar ao aparelho, repetidamente, se há algo novo.</p><p class="ex"><span>No dia a dia:</span> Abrir a porta a cada minuto para ver se chegou visita.</p></dd></div>
+        <div class="termo"><dt>Interrupção</dt><dd><p>Sinal do aparelho que faz o processador pausar o que fazia e atendê-lo.</p><p class="ex"><span>No dia a dia:</span> A campainha.</p><p class="ex"><span>Na Sílex-8:</span> Funciona como um CALL disparado pelo aparelho.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>24 tiques; teclas apertadas nos tiques 3, 10, 11 e 19.</p>
+      <ol>
+        <li>Polling a cada 4 tiques: 6 perguntas (0, 4, 8, 12, 16, 20), 3 delas vazias. A tecla do tique 10 espera até o 12.</li>
+        <li>Interrupção: nenhuma pergunta; cada tecla é atendida no próprio tique.</li>
+      </ol>
+      <p class="conclusao">Menos trabalho à toa e resposta na hora.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Polling: o processador pergunta de tempos em tempos (perguntas à toa, espera). Interrupção: o aparelho avisa; o processador guarda o PC (como CALL), atende e volta (como RET).</p>
+      <ul>
+        <li>Polling: perguntas à toa e espera até a próxima pergunta. Interrupção: atendimento na hora.</li>
+        <li>Interrupção = CALL disparado pelo aparelho: guarda o PC, atende, volta.</li>
+        <li>No polling, as perguntas vazias são trabalho jogado fora.</li>
+        <li>Interrupção deixa o processador livre (ou dormindo) até haver o que fazer.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de mexer na bancada você faz uma previsão e diz o quanto tem certeza. Depois acende lâmpadas, encaixa portas ou soma coluna por coluna, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/missao/o-teclado-que-chama">Jogar “O teclado que chama”</a> <a class="cta fantasma" href="../../">Abrir a oficina do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Interrupt or polling: how the processor handles the keyboard</summary>
+      <div>
+        <p>Compare the two ways a processor learns a key was pressed: asking all the time (polling) or being notified (interrupt). Simulate it and see how many checks are wasted.</p>
+        <p>With <strong>polling</strong>, the processor asks the device every so often whether there&#x27;s anything new. Most checks come back empty, and a key may wait until the next check.</p>
+        <p>With an <strong>interrupt</strong>, the device signals: a wire tugs the processor, which <strong>saves where it was</strong> (like a CALL), runs the <strong>handler</strong> and returns (like a RET). No wasted checks and no waiting.</p>
+        <p class="regra">Polling: the processor asks every so often (wasted checks, waiting). Interrupt: the device signals; the processor saves the PC (like CALL), handles it and returns (like RET).</p>
+        <p><a href="../../?lang=en#/missao/o-teclado-que-chama">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Bison.sys</h2>
+      <ol>
+        <li><a href="../numeros-binarios/">Mundo 01 · Números binários</a></li>
+        <li><a href="../binario-decimal-hexadecimal/">Mundo 01 · Converter binário, decimal e hexadecimal</a></li>
+        <li><a href="../tabela-ascii/">Mundo 01 · Tabela ASCII</a></li>
+        <li><a href="../portas-logicas-and-or/">Mundo 02 · Portas lógicas E (AND) e OU (OR)</a></li>
+        <li><a href="../porta-not-nand-xor/">Mundo 02 · Portas lógicas NOT, NAND e XOR</a></li>
+        <li><a href="../circuitos-logicos/">Mundo 02 · Circuitos lógicos combinacionais</a></li>
+        <li><a href="../soma-binaria/">Mundo 03 · Soma binária com vai-um</a></li>
+        <li><a href="../meio-somador-somador-completo/">Mundo 03 · Meio-somador e somador completo</a></li>
+        <li><a href="../overflow-complemento-de-dois/">Mundo 03 · Overflow e complemento de dois</a></li>
+        <li><a href="../latch-sr/">Mundo 04 · Latch SR</a></li>
+        <li><a href="../flip-flop-d-clock/">Mundo 04 · Flip-flop D e clock</a></li>
+        <li><a href="../registrador/">Mundo 04 · Registrador</a></li>
+        <li><a href="../multiplexador/">Mundo 05 · Multiplexador (MUX)</a></li>
+        <li><a href="../subtracao-binaria/">Mundo 05 · Subtração binária com complemento de dois</a></li>
+        <li><a href="../flags-da-alu/">Mundo 05 · Flags da ALU</a></li>
+        <li><a href="../opcode-e-operando/">Mundo 06 · Opcode e operando</a></li>
+        <li><a href="../conjunto-de-instrucoes/">Mundo 06 · Conjunto de instruções (ISA)</a></li>
+        <li><a href="../programa-armazenado-von-neumann/">Mundo 06 · Programa armazenado (arquitetura de von Neumann)</a></li>
+        <li><a href="../ciclo-busca-decodifica-executa/">Mundo 07 · Ciclo de busca, decodificação e execução</a></li>
+        <li><a href="../contador-de-programa-e-saltos/">Mundo 07 · Contador de programa (PC) e saltos</a></li>
+        <li><a href="../primeiro-programa-em-linguagem-de-maquina/">Mundo 07 · Primeiro programa em linguagem de máquina</a></li>
+        <li><a href="../assembly-rotulos-e-lacos/">Mundo 08 · Assembly</a></li>
+        <li><a href="../multiplicacao-em-assembly/">Mundo 08 · Multiplicação em assembly com somas repetidas e contador</a></li>
+        <li><a href="../pilha-e-sub-rotinas/">Mundo 08 · Pilha (stack), PUSH, POP, CALL e RET</a></li>
+        <li><a href="../hierarquia-de-memoria/">Mundo 09 · Hierarquia de memória</a></li>
+        <li><a href="../localidade-espacial-e-blocos-de-cache/">Mundo 09 · Localidade espacial e blocos de cache</a></li>
+        <li><a href="../taxa-de-acerto-da-cache/">Mundo 09 · Taxa de acerto da cache e conjunto de trabalho</a></li>
+        <li aria-current="page"><span>Mundo 10 · Interrupção ou polling</span></li>
+        <li><a href="../polling-intervalo/">Mundo 10 · Intervalo de polling</a></li>
+        <li><a href="../barramento-e-entrada-saida-mapeada-em-memoria/">Mundo 10 · Barramento e entrada e saída mapeada em memória, explicados na prática</a></li>
+        <li><a href="../pipeline-do-processador/">Mundo 11 · Pipeline do processador</a></li>
+        <li><a href="../conflitos-de-dados-no-pipeline/">Mundo 11 · Conflitos de dados no pipeline</a></li>
+        <li><a href="../lei-de-amdahl-e-processadores-multinucleo/">Mundo 11 · Lei de Amdahl</a></li>
+        <li><a href="../como-o-computador-funciona-do-bit-ao-programa/">Mundo 12 · Como o computador funciona, do bit ao programa</a></li>
+        <li><a href="../projeto-final-arquitetura-de-computadores/">Mundo 12 · Projeto final de arquitetura de computadores</a></li>
+      </ol>
+      <p><a href="../../ementa/">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Bison.sys faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A Sílex-8 é um modelo simplificado, feito para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

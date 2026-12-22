@@ -11,6 +11,7 @@ import { t, tx, L } from './i18n.js';
 import { h, s, limpar, rico, anunciar, tabelaDados } from './ui.js';
 import * as M from './logica.js';
 import { som } from './som.js';
+import { alu, maquina, cache, entrada, pipeline, nucleos } from './bancadas-maq.js';
 
 let serial = 0;
 const NOME_PORTA = {
@@ -22,18 +23,23 @@ const nomeDe = (def, nome) => (def.nomes && def.nomes[nome] ? tx(def.nomes[nome]
 const ligadoTxt = v => (v ? L('ligado (1)', 'on (1)') : L('desligado (0)', 'off (0)'));
 
 // Painel de metas: lista de objetivos com marca de feito
-function painelMetas(metas) {
+// pintar(n) marca as n primeiras; pintar(Set) marca as metas do conjunto, em qualquer ordem
+export function painelMetas(metas) {
   const lista = h('ol', { class: 'metas-lista' });
-  const pintar = feitas => limpar(lista).append(metas.map((m, i) => h('li', { class: i < feitas ? 'feita' : i === feitas ? 'atual' : '' },
-    h('span', { class: 'meta-marca', 'aria-hidden': 'true' }, i < feitas ? '■' : '□'),
-    h('span', {}, typeof m === 'string' ? m : tx(m)),
-    i < feitas ? h('span', { class: 'visualmente-oculto' }, L(' (feito)', ' (done)')) : null)));
+  const pintar = f => {
+    const feito = i => (f instanceof Set ? f.has(i) : i < f);
+    const atual = metas.findIndex((_, i) => !feito(i));
+    limpar(lista).append(metas.map((m, i) => h('li', { class: feito(i) ? 'feita' : i === atual ? 'atual' : '' },
+      h('span', { class: 'meta-marca', 'aria-hidden': 'true' }, feito(i) ? '■' : '□'),
+      h('span', {}, typeof m === 'string' ? m : tx(m)),
+      feito(i) ? h('span', { class: 'visualmente-oculto' }, L(' (feito)', ' (done)')) : null)));
+  };
   pintar(0);
   return { el: h('div', { class: 'metas' }, h('p', { class: 'metas-tit' }, L('Meta da bancada', 'Bench goal')), lista), pintar };
 }
 
 // Interruptor de alavanca em pixel (botão com role="switch")
-function interruptor(rotulo, valor, aoMudar, extra = {}) {
+export function interruptor(rotulo, valor, aoMudar, extra = {}) {
   const b = h('button', { class: 'chave', type: 'button', role: 'switch', 'aria-checked': String(!!valor), ...extra },
     h('span', { class: 'chave-trilho', 'aria-hidden': 'true' }, h('span', { class: 'chave-alavanca' })),
     h('span', { class: 'chave-rot' }, rotulo));
@@ -48,7 +54,7 @@ function interruptor(rotulo, valor, aoMudar, extra = {}) {
 }
 
 // Lâmpada em pixel
-const lampada = (acesa, classe = '') => s('svg', { viewBox: '0 0 12 14', class: `lampada ${acesa ? 'acesa' : ''} ${classe}`, 'aria-hidden': 'true', 'shape-rendering': 'crispEdges' },
+export const lampada = (acesa, classe = '') => s('svg', { viewBox: '0 0 12 14', class: `lampada ${acesa ? 'acesa' : ''} ${classe}`, 'aria-hidden': 'true', 'shape-rendering': 'crispEdges' },
   s('rect', { x: 3, y: 0, width: 6, height: 1, class: 'lp-c' }), s('rect', { x: 2, y: 1, width: 8, height: 1, class: 'lp-c' }),
   s('rect', { x: 1, y: 2, width: 10, height: 5, class: 'lp-c' }), s('rect', { x: 2, y: 7, width: 8, height: 1, class: 'lp-c' }),
   s('rect', { x: 3, y: 8, width: 6, height: 1, class: 'lp-c' }), s('rect', { x: 3, y: 2, width: 2, height: 2, class: 'lp-brilho' }),
@@ -600,7 +606,7 @@ function memoria(def, ctx) {
   pronta: () => feita };
 }
 
-const TIPOS = { tabela, classificar, bits, porta: portaBancada, circuito, somador, memoria };
+const TIPOS = { tabela, classificar, bits, porta: portaBancada, circuito, somador, memoria, alu, maquina, cache, entrada, pipeline, nucleos };
 export const tiposBancada = Object.keys(TIPOS);
 
 export function criarBancada(def, ctx = {}) {

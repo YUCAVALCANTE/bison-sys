@@ -1,0 +1,505 @@
+{
+ "id": "dois-nucleos-nao-dobram-tudo",
+ "mundo": "11",
+ "quem": "quartzo",
+ "titulo": {
+  "pt": "Dois núcleos não dobram tudo",
+  "en": "Two cores don't double everything"
+ },
+ "seo": {
+  "slug": "lei-de-amdahl-e-processadores-multinucleo",
+  "titulo": {
+   "pt": "Lei de Amdahl: por que mais núcleos não deixam tudo mais rápido",
+   "en": "Amdahl's law: why more cores don't make everything faster"
+  },
+  "descricao": {
+   "pt": "Entenda processadores com vários núcleos e a lei de Amdahl: a parte do trabalho que não se divide limita o ganho. Simule 1, 2, 4 e 8 núcleos e calcule o tempo e o ganho.",
+   "en": "Understand multicore processors and Amdahl's law: the part of the work that can't be split limits the gain. Simulate 1, 2, 4 and 8 cores and compute time and speedup."
+  }
+ },
+ "abertura": {
+  "pt": "A oficina comprou uma segunda Sílex-8. A Faísca comemora: “Agora tudo fica duas vezes mais rápido!” O Quartzo aponta para a única **chave de fenda** da oficina: “Tudo o que precisa dela continua na fila.”",
+  "en": "The workshop bought a second Sílex-8. Faísca cheers: “Now everything will be twice as fast!” Quartzo points to the workshop's only **screwdriver**: “Everything that needs it is still in line.”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Um processador com vários **núcleos** é como várias Sílex-8 lado a lado. Um trabalho que se divide em partes independentes fica mais rápido. Mas quase todo programa tem uma parte que **não se divide** (preparar, juntar os resultados, a chave de fenda única).",
+    "en": "A processor with several **cores** is like several Sílex-8s side by side. A job that splits into independent parts gets faster. But almost every program has a part that **can't be split** (preparing, joining results, the single screwdriver)."
+   },
+   {
+    "pt": "**Lei de Amdahl**: tempo = parte que não se divide + parte dividida ÷ núcleos. Com 2 s fixos e 8 s divisíveis: 1 núcleo leva 10 s; 8 núcleos levam 2 + 1 = 3 s. Nunca menos que 2 s, por mais núcleos que se ponha.",
+    "en": "**Amdahl's law**: time = part that can't be split + split part ÷ cores. With 2 s fixed and 8 s splittable: 1 core takes 10 s; 8 cores take 2 + 1 = 3 s. Never under 2 s, however many cores you add."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Núcleo",
+     "en": "Core"
+    },
+    "def": {
+     "pt": "Uma unidade de processamento completa; um processador moderno tem vários.",
+     "en": "A complete processing unit; a modern processor has several."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Lei de Amdahl",
+     "en": "Amdahl's law"
+    },
+    "def": {
+     "pt": "O ganho com mais núcleos é limitado pela parte que não se divide.",
+     "en": "The gain from more cores is limited by the part that can't be split."
+    },
+    "dia": {
+     "pt": "Dez pessoas descascam batatas mais rápido, mas a panela ferve no mesmo tempo.",
+     "en": "Ten people peel potatoes faster, but the pot boils in the same time."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Ganho (speedup)",
+     "en": "Speedup"
+    },
+    "def": {
+     "pt": "Tempo com 1 núcleo ÷ tempo com vários.",
+     "en": "Time with 1 core ÷ time with several."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "2 s que não se dividem + 8 s divisíveis.",
+    "en": "2 s that can't be split + 8 s splittable."
+   },
+   "passos": [
+    {
+     "pt": "2 núcleos: 2 + 8 ÷ 2 = **6 s** (ganho 10 ÷ 6 ≈ 1,7).",
+     "en": "2 cores: 2 + 8 ÷ 2 = **6 s** (speedup 10 ÷ 6 ≈ 1.7)."
+    },
+    {
+     "pt": "4 núcleos: 2 + 2 = **4 s** (ganho 2,5).",
+     "en": "4 cores: 2 + 2 = **4 s** (speedup 2.5)."
+    },
+    {
+     "pt": "Infinitos núcleos: 2 + 0 = **2 s** (ganho máximo 5).",
+     "en": "Infinite cores: 2 + 0 = **2 s** (maximum speedup 5)."
+    }
+   ],
+   "conclusao": {
+    "pt": "Dobrar os núcleos não dobrou a velocidade.",
+    "en": "Doubling the cores didn't double the speed."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "O que limita o ganho de pôr mais núcleos?",
+    "en": "What limits the gain from adding cores?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A parte do trabalho que não se divide",
+      "en": "The part of the work that can't be split"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Ela leva o mesmo tempo com qualquer número de núcleos.",
+      "en": "It takes the same time with any number of cores."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O tamanho da tela",
+      "en": "The screen size"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não tem relação.",
+      "en": "Unrelated."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nada: o ganho é sempre igual ao número de núcleos",
+      "en": "Nothing: the gain always equals the number of cores"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Só se tudo se dividisse perfeitamente, o que é raro.",
+      "en": "Only if everything split perfectly, which is rare."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "quartzo",
+   "pergunta": [
+    {
+     "pt": "O trabalho tem **2 s** que não se dividem e **8 s** que se dividem. Rode com 1, 2, 4 e 8 núcleos.",
+     "en": "The job has **2 s** that can't be split and **8 s** that can. Run with 1, 2, 4 and 8 cores."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Com 8 núcleos, o trabalho fica quantas vezes mais rápido?",
+     "en": "With 8 cores, how many times faster does the job get?"
+    },
+    "opcoes": [
+     {
+      "pt": "8 vezes",
+      "en": "8 times"
+     },
+     {
+      "pt": "Um pouco mais de 3 vezes",
+      "en": "A bit over 3 times"
+     },
+     {
+      "pt": "2 vezes",
+      "en": "2 times"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "10 ÷ (2 + 1) ≈ 3,3. A parte fixa pesa cada vez mais.",
+     "en": "10 ÷ (2 + 1) ≈ 3.3. The fixed part weighs more and more."
+    }
+   },
+   "bancada": {
+    "tipo": "nucleos",
+    "serial": 2,
+    "paralelo": 8,
+    "rotuloModos": {
+     "pt": "Núcleos",
+     "en": "Cores"
+    },
+    "modos": [
+     {
+      "id": "n1",
+      "nome": {
+       "pt": "1 núcleo",
+       "en": "1 core"
+      },
+      "nucleos": 1
+     },
+     {
+      "id": "n2",
+      "nome": {
+       "pt": "2 núcleos",
+       "en": "2 cores"
+      },
+      "nucleos": 2
+     },
+     {
+      "id": "n4",
+      "nome": {
+       "pt": "4 núcleos",
+       "en": "4 cores"
+      },
+      "nucleos": 4
+     },
+     {
+      "id": "n8",
+      "nome": {
+       "pt": "8 núcleos",
+       "en": "8 cores"
+      },
+      "nucleos": 8
+     }
+    ],
+    "metas": [
+     {
+      "texto": {
+       "pt": "Rodar com 1",
+       "en": "Run with 1"
+      },
+      "modo": "n1"
+     },
+     {
+      "texto": {
+       "pt": "Rodar com 2",
+       "en": "Run with 2"
+      },
+      "modo": "n2"
+     },
+     {
+      "texto": {
+       "pt": "Rodar com 4",
+       "en": "Run with 4"
+      },
+      "modo": "n4"
+     },
+     {
+      "texto": {
+       "pt": "Rodar com 8",
+       "en": "Run with 8"
+      },
+      "modo": "n8"
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 4,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 2.5,
+      "fb": {
+       "pt": "2,5 é o ganho. Pergunta-se o tempo.",
+       "en": "2.5 is the speedup. The question asks for the time."
+      }
+     },
+     {
+      "valor": 2,
+      "fb": {
+       "pt": "2 s é só a parte que não se divide.",
+       "en": "2 s is only the part that can't be split."
+      }
+     }
+    ],
+    "pergunta": {
+     "pt": "Quanto tempo levou com 4 núcleos?",
+     "en": "How long did it take with 4 cores?"
+    },
+    "unidade": "s"
+   },
+   "esperarMeta": true,
+   "pistas": [
+    {
+     "pt": "Tempo = 2 + 8 ÷ núcleos.",
+     "en": "Time = 2 + 8 ÷ cores."
+    },
+    {
+     "pt": "8 ÷ 4 = 2.",
+     "en": "8 ÷ 4 = 2."
+    },
+    {
+     "pt": "Exemplo resolvido: 2 + 2 = **4 s**.",
+     "en": "Worked example: 2 + 2 = **4 s**."
+    }
+   ],
+   "regra": {
+    "pt": "Tempo com n núcleos = parte fixa + parte divisível ÷ n.",
+    "en": "Time with n cores = fixed part + splittable part ÷ n."
+   }
+  },
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "E com **infinitos** núcleos? Qual é o menor tempo possível para esse trabalho?",
+     "en": "And with **infinite** cores? What's the shortest possible time for this job?"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 2,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 0,
+      "fb": {
+       "pt": "A parte que não se divide continua lá.",
+       "en": "The part that can't be split is still there."
+      }
+     },
+     {
+      "valor": 10,
+      "fb": {
+       "pt": "10 s é com 1 núcleo.",
+       "en": "10 s is with 1 core."
+      }
+     }
+    ],
+    "unidade": "s"
+   },
+   "pistas": [
+    {
+     "pt": "8 ÷ infinito é quase 0.",
+     "en": "8 ÷ infinity is almost 0."
+    },
+    {
+     "pt": "Sobra a parte que não se divide.",
+     "en": "What's left is the part that can't be split."
+    },
+    {
+     "pt": "Exemplo resolvido: **2 s**; ganho máximo 10 ÷ 2 = 5 vezes.",
+     "en": "Worked example: **2 s**; maximum speedup 10 ÷ 2 = 5 times."
+    }
+   ],
+   "regra": {
+    "pt": "Ganho máximo = tempo total ÷ parte que não se divide.",
+    "en": "Maximum speedup = total time ÷ part that can't be split."
+   }
+  },
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "Para deixar esse programa mais rápido em 8 núcleos, onde vale mais a pena trabalhar?",
+     "en": "To make this program faster on 8 cores, where is it most worth working?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Diminuir a parte que não se divide",
+       "en": "Shrinking the part that can't be split"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Com 8 núcleos ela já é 2 dos 3 segundos.",
+       "en": "With 8 cores it's already 2 of the 3 seconds."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Comprar 16 núcleos",
+       "en": "Buying 16 cores"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Iria de 3 s para 2,5 s: pouco.",
+       "en": "It would go from 3 s to 2.5 s: not much."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Dividir mais a parte divisível",
+       "en": "Splitting the splittable part further"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ela já está dividida; só leva 1 s.",
+       "en": "It's already split; it only takes 1 s."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Com 8 núcleos: 2 s fixos + 1 s dividido.",
+     "en": "With 8 cores: 2 s fixed + 1 s split."
+    },
+    {
+     "pt": "Qual das duas partes é a maior agora?",
+     "en": "Which of the two parts is bigger now?"
+    },
+    {
+     "pt": "Exemplo resolvido: a parte fixa (2 de 3 s) é o gargalo.",
+     "en": "Worked example: the fixed part (2 of 3 s) is the bottleneck."
+    }
+   ],
+   "regra": {
+    "pt": "Com muitos núcleos, o gargalo é a parte que não se divide.",
+    "en": "With many cores, the bottleneck is the part that can't be split."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "quartzo",
+  "pergunta": [
+   {
+    "pt": "Um relatório tem **1 min** que não se divide e **9 min** que se dividem. Com **3** núcleos, quantos minutos leva?",
+    "en": "A report has **1 min** that can't be split and **9 min** that can. With **3** cores, how many minutes does it take?"
+   }
+  ],
+  "resposta": {
+   "tipo": "numero",
+   "valor": 4,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 3.33,
+     "fb": {
+      "pt": "Tudo dividido por 3 só se nada fosse fixo.",
+      "en": "Everything divided by 3 only if nothing were fixed."
+     }
+    },
+    {
+     "valor": 10,
+     "fb": {
+      "pt": "10 min é com 1 núcleo.",
+      "en": "10 min is with 1 core."
+     }
+    }
+   ],
+   "unidade": "min"
+  },
+  "pistas": [
+   {
+    "pt": "Tempo = fixo + divisível ÷ núcleos.",
+    "en": "Time = fixed + splittable ÷ cores."
+   },
+   {
+    "pt": "9 ÷ 3 = 3.",
+    "en": "9 ÷ 3 = 3."
+   },
+   {
+    "pt": "Exemplo resolvido: 1 + 3 = **4 min** (ganho 2,5, não 3).",
+    "en": "Worked example: 1 + 3 = **4 min** (speedup 2.5, not 3)."
+   }
+  ],
+  "regra": {
+   "pt": "Amdahl vale para qualquer trabalho dividido entre várias mãos.",
+   "en": "Amdahl applies to any work divided among many hands."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "quartzo",
+   "pergunta": {
+    "pt": "Um trabalho é metade divisível e metade não. Qual o ganho máximo, com infinitos núcleos?",
+    "en": "A job is half splittable and half not. What's the maximum speedup, with infinite cores?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "2 vezes",
+       "en": "2 times"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Sobra a metade fixa: o tempo cai no máximo à metade.",
+       "en": "The fixed half remains: time drops at most by half."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Infinitas vezes",
+       "en": "Infinite times"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A parte fixa não some.",
+       "en": "The fixed part doesn't disappear."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nenhum ganho",
+       "en": "No gain"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A metade divisível fica mais rápida.",
+       "en": "The splittable half does get faster."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Vários núcleos aceleram só a parte que se divide. Amdahl: tempo = parte fixa + parte divisível ÷ núcleos. Ganho máximo = total ÷ parte fixa. Com muitos núcleos, o gargalo é a parte que não se divide.",
+  "en": "Several cores speed up only the part that splits. Amdahl: time = fixed part + splittable part ÷ cores. Maximum speedup = total ÷ fixed part. With many cores, the bottleneck is the part that can't be split."
+ }
+}

@@ -101,8 +101,8 @@ ATOS = [
                  "Assemble the complete Sílex-8, run your program on it and explain the model's limits."),
         "mundos": [
             ("12", "Machine", ("A Sílex-8 completa", "The complete Sílex-8"),
-             ("Integração, limites do modelo, eficiência e energia.", "Integration, model limits, efficiency and energy."),
-             ("Executar um programa na CPU que você construiu.", "Run a program on the CPU you built.")),
+             ("Integração das camadas, salto por bandeira (JN), limites do modelo e projeto final com rubrica.", "Integrating the layers, jumping on a flag (JN), model limits and a final project with a rubric."),
+             ("Escrever e rodar, sem exemplo, um programa na CPU que você construiu.", "Write and run, with no example, a program on the CPU you built.")),
         ],
         "checkpoint": ("O projeto final: construir a CPU didática, executar um programa e defender as escolhas e os limites.",
                        "The final project: build the teaching CPU, run a program and defend the choices and limits."),

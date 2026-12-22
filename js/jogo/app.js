@@ -53,11 +53,13 @@ function trocarIdioma(l) {
 }
 
 // ---------- topo ----------
-// Níveis da oficina: cada um é uma peça da máquina (600 XP = as 12 missões completas, com os casos novos).
+// Níveis da oficina: cada um é uma peça da máquina, na ordem em que ela é religada
+// (1750 XP = as 35 missões completas, cada uma valendo 50 com o caso novo).
 export const NIVEIS = [
-  { xp: 0, pt: 'Faísca', en: 'Spark' }, { xp: 50, pt: 'Fio', en: 'Wire' }, { xp: 120, pt: 'Lâmpada', en: 'Lamp' },
-  { xp: 220, pt: 'Porta', en: 'Gate' }, { xp: 340, pt: 'Somador', en: 'Adder' }, { xp: 480, pt: 'Registrador', en: 'Register' },
-  { xp: 600, pt: 'Processador', en: 'Processor' },
+  { xp: 0, pt: 'Faísca', en: 'Spark' }, { xp: 50, pt: 'Fio', en: 'Wire' }, { xp: 150, pt: 'Lâmpada', en: 'Lamp' },
+  { xp: 300, pt: 'Porta', en: 'Gate' }, { xp: 450, pt: 'Somador', en: 'Adder' }, { xp: 600, pt: 'Registrador', en: 'Register' },
+  { xp: 800, pt: 'ALU', en: 'ALU' }, { xp: 1050, pt: 'Processador', en: 'Processor' }, { xp: 1350, pt: 'Computador', en: 'Computer' },
+  { xp: 1750, pt: 'Técnico da Sílex-8', en: 'Sílex-8 Technician' },
 ];
 const xpTotal = () => Object.values(E.estado().missoes).reduce((n, r) => n + xp(r), 0);
 function nivelDe(total) {
@@ -148,8 +150,8 @@ function statusMissao(id) {
 }
 
 // ---------- cena da oficina (pixel art viva) ----------
-// A Sílex-8 no fundo, com quatro módulos (mundos 01 a 04) que acendem conforme a pessoa conclui;
-// os módulos 05 a 12 ficam cobertos por lona. O Bison respira e pisca; LEDs e o fio pulsam.
+// A Sílex-8 no fundo, com os 12 módulos (um por mundo) que acendem conforme a pessoa conclui;
+// um módulo sem missões ficaria coberto por lona. O Bison respira e pisca; LEDs e o fio pulsam.
 function cenaOficina() {
   const st = E.estado();
   const svg = s('svg', { viewBox: '0 0 320 150', class: 'cena', 'aria-hidden': 'true', 'shape-rendering': 'crispEdges', preserveAspectRatio: 'xMidYMid meet' });
@@ -234,7 +236,7 @@ function telaInicio() {
 
   const falaBison = !comecou
     ? L('Oi! Esta é a Sílex-8, uma máquina desmontada. Vamos religá-la juntos, peça por peça? A primeira é só um painel de lâmpadas. Não precisa saber nada antes.', 'Hi! This is the Sílex-8, a machine in pieces. Shall we switch it back on together, part by part? The first part is just a panel of lamps. You don\'t need to know anything beforehand.')
-    : completo ? L('Os quatro primeiros módulos estão acesos! A máquina já conta, decide, soma e lembra. Os próximos mundos chegam em breve.', 'The first four modules are lit! The machine can already count, decide, add and remember. The next worlds are coming soon.')
+    : completo ? L('Os doze módulos estão acesos! A Sílex-8 conta, decide, calcula, lembra, roda programas e conversa com o mundo. Você religou um computador inteiro.', 'All twelve modules are lit! The Sílex-8 counts, decides, computes, remembers, runs programs and talks to the world. You switched a whole computer back on.')
     : seq > 1 ? L(`${seq} dias seguidos na oficina! A Sílex-8 agradece.`, `${seq} days in a row at the workshop! The Sílex-8 thanks you.`)
     : L('Que bom ver você de volta. A bancada está do jeito que você deixou.', 'Good to see you back. The bench is just as you left it.');
 
@@ -252,7 +254,7 @@ function telaInicio() {
         tx(C.missoes[alvo].titulo),
         `${t('mundo', { n: C.missoes[alvo].mundo })} · ${tx(C.mundos.find(m => m.numero === C.missoes[alvo].mundo).tema)} · ${L('missão', 'mission')} ${idxAlvo}/${C.ordem.length}`,
         !comecou ? L('Começar a jornada', 'Start the journey') : L('Continuar', 'Continue'), C.missoes[alvo].mundo)
-    : cartucho('#/certificado', L('Tudo pronto', 'All done'), L('Você religou os quatro módulos!', 'You switched on all four modules!'), null, L('Ver o certificado', 'See the certificate'), '04');
+    : cartucho('#/certificado', L('Tudo pronto', 'All done'), L('Você religou a Sílex-8 inteira!', 'You switched the whole Sílex-8 back on!'), null, L('Ver o certificado', 'See the certificate'), '12');
 
   limpar(raiz).append(h('div', { class: 'inicio' },
     h('section', { class: 'heroi' },
@@ -283,8 +285,8 @@ function telaInicio() {
 }
 
 // Trilha: a Sílex-8 por dentro. Cada mundo pronto é um módulo parafusado no rack, com as missões como chips ligados
-// por uma trilha de cobre que acende conforme a pessoa avança. Os mundos 05 a 12 ficam numa prateleira, sob a lona,
-// com as missões planejadas num "ver o que vem".
+// por uma trilha de cobre que acende conforme a pessoa avança. Um mundo sem missões prontas ficaria numa prateleira,
+// sob a lona, com as missões planejadas num "ver o que vem" (hoje os 12 estão prontos).
 function trilha() {
   const st = E.estado();
   const alvo = proximaMissao();

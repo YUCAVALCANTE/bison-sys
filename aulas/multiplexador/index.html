@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Multiplexador (MUX): como o processador escolhe um caminho, aula grátis · Bison.sys</title>
+<meta name="description" content="Entenda o multiplexador, o circuito que escolhe qual entrada passa para a saída a partir de um bit seletor. Monte um MUX com portas E, OU e NÃO e veja por que ele está no coração da ALU.">
+<link rel="canonical" href="https://yucavalcante.com/bison-sys/aulas/multiplexador/">
+<meta name="theme-color" content="#3B2416">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Multiplexador (MUX): como o processador escolhe um caminho, aula grátis">
+<meta property="og:description" content="Entenda o multiplexador, o circuito que escolhe qual entrada passa para a saída a partir de um bit seletor. Monte um MUX com portas E, OU e NÃO e veja por que ele está no coração da ALU.">
+<meta property="og:url" content="https://yucavalcante.com/bison-sys/aulas/multiplexador/">
+<meta property="og:image" content="https://yucavalcante.com/bison-sys/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Multiplexador (MUX): como o processador escolhe um caminho, aula grátis",
+  "description": "Entenda o multiplexador, o circuito que escolhe qual entrada passa para a saída a partir de um bit seletor. Monte um MUX com portas E, OU e NÃO e veja por que ele está no coração da ALU.",
+  "url": "https://yucavalcante.com/bison-sys/aulas/multiplexador/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Multiplexador (MUX)",
+   "Seletor"
+  ],
+  "image": "https://yucavalcante.com/bison-sys/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de arquitetura de computadores grátis · Bison.sys",
+   "url": "https://yucavalcante.com/bison-sys/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Bison.sys",
+    "item": "https://yucavalcante.com/bison-sys/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Multiplexador (MUX)",
+    "item": "https://yucavalcante.com/bison-sys/aulas/multiplexador/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Bison<em>.sys</em></span></a>
+    <a class="b-jogar" href="../../#/missao/o-seletor-de-caminhos">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Bison.sys</a> › <a href="../../ementa/#ementa">Mundo 05 · <span lang="en">ALU</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 05 · A bancada de operações</p>
+    <h1>Multiplexador (MUX): como o processador escolhe um caminho, aula grátis</h1>
+    <p class="lead">Entenda o multiplexador, o circuito que escolhe qual entrada passa para a saída a partir de um bit seletor. Monte um MUX com portas E, OU e NÃO e veja por que ele está no coração da ALU.</p>
+    <p><a class="cta" href="../../#/missao/o-seletor-de-caminhos">Praticar esta aula jogando: “O seletor de caminhos”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>O <strong>multiplexador</strong> (MUX) é um seletor: recebe duas entradas, A e B, e um bit <strong>seletor</strong> S. Com S = 0 a saída copia A; com S = 1, copia B. Ele não calcula nada: só <strong>escolhe o caminho</strong>.</p>
+      <p>Por dentro são portas que você já conhece: <strong>A E (NÃO S)</strong> deixa A passar quando S = 0; <strong>B E S</strong> deixa B passar quando S = 1; um <strong>OU</strong> junta os dois caminhos. A ALU usa MUX para escolher qual operação sai.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Multiplexador (MUX)</dt><dd><p>Circuito que escolhe uma entrada, pelo valor do seletor, e a copia na saída.</p><p class="ex"><span>No dia a dia:</span> A chave de um trilho de trem: o trem é o mesmo, a chave escolhe o caminho.</p><p class="ex"><span>Na Sílex-8:</span> Escolhe se sai a soma ou o E.</p></dd></div>
+        <div class="termo"><dt>Seletor</dt><dd><p>O bit (ou bits) que diz ao MUX qual entrada passar.</p><p class="ex"><span>Na Sílex-8:</span> Com 2 bits de seletor, um MUX escolhe entre 4 entradas.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>A = 1, B = 0. O que sai com S = 0 e com S = 1?</p>
+      <ol>
+        <li>S = 0: NÃO S = 1, então A E 1 = <strong>1</strong> (A passa). B E 0 = 0. O OU dá <strong>1</strong>: saiu A.</li>
+        <li>S = 1: NÃO S = 0, então A E 0 = 0. B E 1 = <strong>0</strong> (B passa). O OU dá <strong>0</strong>: saiu B.</li>
+      </ol>
+      <p class="conclusao">Cada valor do seletor abre um caminho e fecha o outro.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Multiplexador: escolhe uma entrada pelo seletor (S = 0 → A; S = 1 → B). Por dentro: (A E NÃO S) OU (B E S). A ALU calcula todas as operações e um MUX escolhe qual resultado sai.</p>
+      <ul>
+        <li>MUX: S = 0 deixa passar A; S = 1 deixa passar B.</li>
+        <li>MUX = (A E NÃO S) OU (B E S).</li>
+        <li>Uma porta E com o seletor funciona como porteira; o OU junta as porteiras.</li>
+        <li>A ALU calcula todas as operações; o seletor de operação (um MUX) escolhe qual resultado sai.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de mexer na bancada você faz uma previsão e diz o quanto tem certeza. Depois acende lâmpadas, encaixa portas ou soma coluna por coluna, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/missao/o-seletor-de-caminhos">Jogar “O seletor de caminhos”</a> <a class="cta fantasma" href="../../">Abrir a oficina do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Multiplexer (MUX): how the processor picks a path, free lesson</summary>
+      <div>
+        <p>Understand the multiplexer, the circuit that chooses which input reaches the output based on a selector bit. Build a MUX with AND, OR and NOT gates and see why it sits at the heart of the ALU.</p>
+        <p>The <strong>multiplexer</strong> (MUX) is a selector: it takes two inputs, A and B, and a <strong>selector</strong> bit S. With S = 0 the output copies A; with S = 1, it copies B. It doesn&#x27;t compute anything: it just <strong>chooses the path</strong>.</p>
+        <p>Inside are gates you already know: <strong>A AND (NOT S)</strong> lets A through when S = 0; <strong>B AND S</strong> lets B through when S = 1; an <strong>OR</strong> joins the two paths. The ALU uses MUXes to choose which operation comes out.</p>
+        <p class="regra">Multiplexer: picks one input by the selector (S = 0 → A; S = 1 → B). Inside: (A AND NOT S) OR (B AND S). The ALU computes every operation and a MUX picks which result comes out.</p>
+        <p><a href="../../?lang=en#/missao/o-seletor-de-caminhos">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Bison.sys</h2>
+      <ol>
+        <li><a href="../numeros-binarios/">Mundo 01 · Números binários</a></li>
+        <li><a href="../binario-decimal-hexadecimal/">Mundo 01 · Converter binário, decimal e hexadecimal</a></li>
+        <li><a href="../tabela-ascii/">Mundo 01 · Tabela ASCII</a></li>
+        <li><a href="../portas-logicas-and-or/">Mundo 02 · Portas lógicas E (AND) e OU (OR)</a></li>
+        <li><a href="../porta-not-nand-xor/">Mundo 02 · Portas lógicas NOT, NAND e XOR</a></li>
+        <li><a href="../circuitos-logicos/">Mundo 02 · Circuitos lógicos combinacionais</a></li>
+        <li><a href="../soma-binaria/">Mundo 03 · Soma binária com vai-um</a></li>
+        <li><a href="../meio-somador-somador-completo/">Mundo 03 · Meio-somador e somador completo</a></li>
+        <li><a href="../overflow-complemento-de-dois/">Mundo 03 · Overflow e complemento de dois</a></li>
+        <li><a href="../latch-sr/">Mundo 04 · Latch SR</a></li>
+        <li><a href="../flip-flop-d-clock/">Mundo 04 · Flip-flop D e clock</a></li>
+        <li><a href="../registrador/">Mundo 04 · Registrador</a></li>
+        <li aria-current="page"><span>Mundo 05 · Multiplexador (MUX)</span></li>
+        <li><a href="../subtracao-binaria/">Mundo 05 · Subtração binária com complemento de dois</a></li>
+        <li><a href="../flags-da-alu/">Mundo 05 · Flags da ALU</a></li>
+        <li><a href="../opcode-e-operando/">Mundo 06 · Opcode e operando</a></li>
+        <li><a href="../conjunto-de-instrucoes/">Mundo 06 · Conjunto de instruções (ISA)</a></li>
+        <li><a href="../programa-armazenado-von-neumann/">Mundo 06 · Programa armazenado (arquitetura de von Neumann)</a></li>
+        <li><a href="../ciclo-busca-decodifica-executa/">Mundo 07 · Ciclo de busca, decodificação e execução</a></li>
+        <li><a href="../contador-de-programa-e-saltos/">Mundo 07 · Contador de programa (PC) e saltos</a></li>
+        <li><a href="../primeiro-programa-em-linguagem-de-maquina/">Mundo 07 · Primeiro programa em linguagem de máquina</a></li>
+        <li><a href="../assembly-rotulos-e-lacos/">Mundo 08 · Assembly</a></li>
+        <li><a href="../multiplicacao-em-assembly/">Mundo 08 · Multiplicação em assembly com somas repetidas e contador</a></li>
+        <li><a href="../pilha-e-sub-rotinas/">Mundo 08 · Pilha (stack), PUSH, POP, CALL e RET</a></li>
+        <li><a href="../hierarquia-de-memoria/">Mundo 09 · Hierarquia de memória</a></li>
+        <li><a href="../localidade-espacial-e-blocos-de-cache/">Mundo 09 · Localidade espacial e blocos de cache</a></li>
+        <li><a href="../taxa-de-acerto-da-cache/">Mundo 09 · Taxa de acerto da cache e conjunto de trabalho</a></li>
+        <li><a href="../interrupcoes-e-polling/">Mundo 10 · Interrupção ou polling</a></li>
+        <li><a href="../polling-intervalo/">Mundo 10 · Intervalo de polling</a></li>
+        <li><a href="../barramento-e-entrada-saida-mapeada-em-memoria/">Mundo 10 · Barramento e entrada e saída mapeada em memória, explicados na prática</a></li>
+        <li><a href="../pipeline-do-processador/">Mundo 11 · Pipeline do processador</a></li>
+        <li><a href="../conflitos-de-dados-no-pipeline/">Mundo 11 · Conflitos de dados no pipeline</a></li>
+        <li><a href="../lei-de-amdahl-e-processadores-multinucleo/">Mundo 11 · Lei de Amdahl</a></li>
+        <li><a href="../como-o-computador-funciona-do-bit-ao-programa/">Mundo 12 · Como o computador funciona, do bit ao programa</a></li>
+        <li><a href="../projeto-final-arquitetura-de-computadores/">Mundo 12 · Projeto final de arquitetura de computadores</a></li>
+      </ol>
+      <p><a href="../../ementa/">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Bison.sys faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A Sílex-8 é um modelo simplificado, feito para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

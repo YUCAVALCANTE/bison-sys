@@ -1,0 +1,847 @@
+{
+ "id": "a-tabela-de-opcodes",
+ "mundo": "06",
+ "quem": "quartzo",
+ "titulo": {
+  "pt": "A tabela de opcodes",
+  "en": "The opcode table"
+ },
+ "seo": {
+  "slug": "conjunto-de-instrucoes",
+  "titulo": {
+   "pt": "Conjunto de instruções (ISA): o vocabulário do processador, aula grátis",
+   "en": "Instruction set (ISA): the processor's vocabulary, free lesson"
+  },
+  "descricao": {
+   "pt": "Conheça o conjunto de instruções de um processador simples: carregar, guardar, somar, subtrair, pular e parar. Escreva e rode programas curtos na Sílex-8.",
+   "en": "Get to know the instruction set of a simple processor: load, store, add, subtract, jump and halt. Write and run short programs on the Sílex-8."
+  }
+ },
+ "abertura": {
+  "pt": "O Quartzo pendura a tabela de opcodes na parede. “Isso é **tudo** que a Sílex-8 sabe fazer. Parece pouco? Com essas palavras dá para escrever qualquer programa. Só demora mais.”",
+  "en": "Quartzo hangs the opcode table on the wall. “That's **everything** the Sílex-8 can do. Looks like little? With these words you can write any program. It just takes longer.”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "O **conjunto de instruções** (ISA) é o vocabulário de um processador: a lista de opcodes que ele entende. A Sílex-8 tem poucas, em quatro famílias: **mover dados** (LDA, STA, LDI), **calcular** (ADD, SUB), **decidir o caminho** (JMP, JZ) e **falar com fora** (OUT, HLT).",
+    "en": "The **instruction set** (ISA) is a processor's vocabulary: the list of opcodes it understands. The Sílex-8 has few, in four families: **moving data** (LDA, STA, LDI), **computing** (ADD, SUB), **choosing the path** (JMP, JZ) and **talking to the outside** (OUT, HLT)."
+   },
+   {
+    "pt": "Repare na diferença entre **LDA 5** e **LDI 5**: LDA 5 busca o que está **no endereço 5**; LDI 5 põe o **próprio número 5** no ACC. É a pergunta “o operando é um endereço ou um valor?”.",
+    "en": "Notice the difference between **LDA 5** and **LDI 5**: LDA 5 fetches what is **at address 5**; LDI 5 puts the **number 5 itself** in ACC. It's the question “is the operand an address or a value?”."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Conjunto de instruções (ISA)",
+     "en": "Instruction set (ISA)"
+    },
+    "def": {
+     "pt": "A lista de instruções que um processador entende, com seus opcodes.",
+     "en": "The list of instructions a processor understands, with their opcodes."
+    },
+    "dia": {
+     "pt": "O vocabulário de uma língua.",
+     "en": "A language's vocabulary."
+    },
+    "maquina": {
+     "pt": "A Sílex-8 tem 15 instruções.",
+     "en": "The Sílex-8 has 15 instructions."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Imediato",
+     "en": "Immediate"
+    },
+    "def": {
+     "pt": "Quando o operando é o próprio valor, não um endereço.",
+     "en": "When the operand is the value itself, not an address."
+    },
+    "maquina": {
+     "pt": "LDI 5 põe 5 no ACC.",
+     "en": "LDI 5 puts 5 in ACC."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Guardar 7 no endereço 12.",
+    "en": "Store 7 at address 12."
+   },
+   "passos": [
+    {
+     "pt": "**LDI 7**: o ACC recebe o número 7.",
+     "en": "**LDI 7**: ACC receives the number 7."
+    },
+    {
+     "pt": "**STA 12**: o ACC é copiado para o endereço 12.",
+     "en": "**STA 12**: ACC is copied to address 12."
+    },
+    {
+     "pt": "**HLT**: fim.",
+     "en": "**HLT**: done."
+    }
+   ],
+   "bancada": {
+    "tipo": "tabela",
+    "legenda": {
+     "pt": "A tabela de opcodes da Sílex-8, pregada na parede",
+     "en": "The Sílex-8 opcode table, pinned to the wall"
+    },
+    "colunas": [
+     {
+      "pt": "Opcode",
+      "en": "Opcode"
+     },
+     {
+      "pt": "Nome",
+      "en": "Name"
+     },
+     {
+      "pt": "O que faz",
+      "en": "What it does"
+     }
+    ],
+    "linhas": [
+     [
+      "0001 (1)",
+      "LDA a",
+      {
+       "pt": "carrega no ACC o valor do endereço a",
+       "en": "loads the value at address a into ACC"
+      }
+     ],
+     [
+      "0010 (2)",
+      "ADD a",
+      {
+       "pt": "soma ao ACC o valor do endereço a",
+       "en": "adds the value at address a to ACC"
+      }
+     ],
+     [
+      "0011 (3)",
+      "SUB a",
+      {
+       "pt": "subtrai do ACC o valor do endereço a",
+       "en": "subtracts the value at address a from ACC"
+      }
+     ],
+     [
+      "0100 (4)",
+      "STA a",
+      {
+       "pt": "guarda o ACC no endereço a",
+       "en": "stores ACC at address a"
+      }
+     ],
+     [
+      "0101 (5)",
+      "LDI n",
+      {
+       "pt": "põe o número n (0 a 15) no ACC",
+       "en": "puts the number n (0 to 15) in ACC"
+      }
+     ],
+     [
+      "0110 (6)",
+      "JMP a",
+      {
+       "pt": "pula para o endereço a",
+       "en": "jumps to address a"
+      }
+     ],
+     [
+      "0111 (7)",
+      "JZ a",
+      {
+       "pt": "pula para a se o último resultado foi zero",
+       "en": "jumps to a if the last result was zero"
+      }
+     ],
+     [
+      "1110 (14)",
+      "OUT",
+      {
+       "pt": "escreve o ACC na fita de saída",
+       "en": "writes ACC to the output tape"
+      }
+     ],
+     [
+      "1111 (15)",
+      "HLT",
+      {
+       "pt": "para a máquina",
+       "en": "halts the machine"
+      }
+     ]
+    ]
+   },
+   "conclusao": {
+    "pt": "Não existe “guardar 7 em 12” numa instrução só: a ideia vira uma sequência de passos pequenos.",
+    "en": "There's no single “store 7 in 12” instruction: the idea becomes a sequence of small steps."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "O endereço 5 guarda o número 9. Depois de **LDA 5**, quanto vale o ACC?",
+    "en": "Address 5 holds the number 9. After **LDA 5**, what is ACC?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "9",
+      "en": "9"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "LDA busca o valor guardado no endereço.",
+      "en": "LDA fetches the value stored at the address."
+     }
+    },
+    {
+     "texto": {
+      "pt": "5",
+      "en": "5"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso seria LDI 5, que usa o próprio número.",
+      "en": "That would be LDI 5, which uses the number itself."
+     }
+    },
+    {
+     "texto": {
+      "pt": "14",
+      "en": "14"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "LDA não soma; ele carrega.",
+      "en": "LDA doesn't add; it loads."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "quartzo",
+   "pergunta": [
+    {
+     "pt": "Separe as instruções nas quatro famílias.",
+     "en": "Sort the instructions into the four families."
+    }
+   ],
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "mover",
+      "texto": {
+       "pt": "Mover dados",
+       "en": "Moving data"
+      }
+     },
+     {
+      "id": "calc",
+      "texto": {
+       "pt": "Calcular",
+       "en": "Computing"
+      }
+     },
+     {
+      "id": "desvio",
+      "texto": {
+       "pt": "Decidir o caminho",
+       "en": "Choosing the path"
+      }
+     },
+     {
+      "id": "fora",
+      "texto": {
+       "pt": "Falar com fora / parar",
+       "en": "Outside / halting"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "**STA a**: guarda o ACC no endereço a",
+       "en": "**STA a**: stores ACC at address a"
+      },
+      "certa": "mover",
+      "fb": {
+       "pt": "Ela só copia um valor de lugar.",
+       "en": "It only copies a value somewhere."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**SUB a**: tira do ACC o valor do endereço a",
+       "en": "**SUB a**: subtracts the value at address a from ACC"
+      },
+      "certa": "calc",
+      "fb": {
+       "pt": "Ela usa a ALU.",
+       "en": "It uses the ALU."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**JZ a**: pula se o último resultado foi zero",
+       "en": "**JZ a**: jumps if the last result was zero"
+      },
+      "certa": "desvio",
+      "fb": {
+       "pt": "Ela muda a próxima instrução a executar.",
+       "en": "It changes the next instruction to run."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**OUT**: escreve o ACC na fita",
+       "en": "**OUT**: writes ACC to the tape"
+      },
+      "certa": "fora",
+      "fb": {
+       "pt": "Ela entrega um valor para fora da máquina.",
+       "en": "It hands a value outside the machine."
+      }
+     },
+     {
+      "texto": {
+       "pt": "**LDI n**: põe o número n no ACC",
+       "en": "**LDI n**: puts the number n in ACC"
+      },
+      "certa": "mover",
+      "fb": {
+       "pt": "Ela só coloca um valor no ACC, sem conta.",
+       "en": "It just places a value in ACC, no arithmetic."
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Pergunte: a instrução usa a ALU? Muda o caminho? Só copia?",
+     "en": "Ask: does the instruction use the ALU? Change the path? Just copy?"
+    },
+    {
+     "pt": "JMP e JZ mexem em qual instrução vem depois.",
+     "en": "JMP and JZ affect which instruction comes next."
+    },
+    {
+     "pt": "Exemplo resolvido: STA e LDI movem; SUB calcula; JZ decide; OUT fala com fora.",
+     "en": "Worked example: STA and LDI move; SUB computes; JZ decides; OUT talks to the outside."
+    }
+   ],
+   "regra": {
+    "pt": "Quatro famílias: mover (LDA, STA, LDI), calcular (ADD, SUB), decidir (JMP, JZ), fora (OUT, HLT).",
+    "en": "Four families: move (LDA, STA, LDI), compute (ADD, SUB), decide (JMP, JZ), outside (OUT, HLT)."
+   }
+  },
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "A Faísca escreveu um programa que guarda 7 no endereço 12. Rode e confira que o endereço 12 da memória mudou.",
+     "en": "Faísca wrote a program that stores 7 at address 12. Run it and check that memory address 12 changed."
+    }
+   ],
+   "dados": {
+    "legenda": {
+     "pt": "A tabela de opcodes da Sílex-8, pregada na parede",
+     "en": "The Sílex-8 opcode table, pinned to the wall"
+    },
+    "colunas": [
+     {
+      "pt": "Opcode",
+      "en": "Opcode"
+     },
+     {
+      "pt": "Nome",
+      "en": "Name"
+     },
+     {
+      "pt": "O que faz",
+      "en": "What it does"
+     }
+    ],
+    "linhas": [
+     [
+      "0001 (1)",
+      "LDA a",
+      {
+       "pt": "carrega no ACC o valor do endereço a",
+       "en": "loads the value at address a into ACC"
+      }
+     ],
+     [
+      "0010 (2)",
+      "ADD a",
+      {
+       "pt": "soma ao ACC o valor do endereço a",
+       "en": "adds the value at address a to ACC"
+      }
+     ],
+     [
+      "0011 (3)",
+      "SUB a",
+      {
+       "pt": "subtrai do ACC o valor do endereço a",
+       "en": "subtracts the value at address a from ACC"
+      }
+     ],
+     [
+      "0100 (4)",
+      "STA a",
+      {
+       "pt": "guarda o ACC no endereço a",
+       "en": "stores ACC at address a"
+      }
+     ],
+     [
+      "0101 (5)",
+      "LDI n",
+      {
+       "pt": "põe o número n (0 a 15) no ACC",
+       "en": "puts the number n (0 to 15) in ACC"
+      }
+     ],
+     [
+      "0110 (6)",
+      "JMP a",
+      {
+       "pt": "pula para o endereço a",
+       "en": "jumps to address a"
+      }
+     ],
+     [
+      "0111 (7)",
+      "JZ a",
+      {
+       "pt": "pula para a se o último resultado foi zero",
+       "en": "jumps to a if the last result was zero"
+      }
+     ],
+     [
+      "1110 (14)",
+      "OUT",
+      {
+       "pt": "escreve o ACC na fita de saída",
+       "en": "writes ACC to the output tape"
+      }
+     ],
+     [
+      "1111 (15)",
+      "HLT",
+      {
+       "pt": "para a máquina",
+       "en": "halts the machine"
+      }
+     ]
+    ]
+   },
+   "bancada": {
+    "tipo": "maquina",
+    "asm": "LDI 7\nSTA 12\nHLT",
+    "botoes": [
+     "instrucao",
+     "rodar"
+    ],
+    "metas": [
+     {
+      "texto": {
+       "pt": "O ACC recebe 7",
+       "en": "ACC receives 7"
+      },
+      "cond": {
+       "acc": 7
+      }
+     },
+     {
+      "texto": {
+       "pt": "O endereço 12 passa a guardar 7",
+       "en": "Address 12 now holds 7"
+      },
+      "cond": {
+       "mem": {
+        "12": 7
+       }
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Rode uma instrução por vez e olhe a célula 12 da memória.",
+     "en": "Run one instruction at a time and watch memory cell 12."
+    },
+    {
+     "pt": "LDI 7 mexe no ACC; STA 12 mexe na memória.",
+     "en": "LDI 7 touches ACC; STA 12 touches memory."
+    },
+    {
+     "pt": "Exemplo resolvido: depois de STA 12, a célula 12 mostra **7**.",
+     "en": "Worked example: after STA 12, cell 12 shows **7**."
+    }
+   ],
+   "regra": {
+    "pt": "STA copia o ACC para a memória; o ACC continua com o mesmo valor.",
+    "en": "STA copies ACC to memory; ACC keeps its value."
+   }
+  },
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "Agora é você quem escreve. Complete o programa para a fita mostrar **4 + 6** (os números já estão nos endereços 14 e 15). Depois aperte **Montar e carregar** e **Rodar**.",
+     "en": "Now you write. Complete the program so the tape shows **4 + 6** (the numbers are already at addresses 14 and 15). Then press **Assemble and load** and **Run**."
+    }
+   ],
+   "dados": {
+    "legenda": {
+     "pt": "A tabela de opcodes da Sílex-8, pregada na parede",
+     "en": "The Sílex-8 opcode table, pinned to the wall"
+    },
+    "colunas": [
+     {
+      "pt": "Opcode",
+      "en": "Opcode"
+     },
+     {
+      "pt": "Nome",
+      "en": "Name"
+     },
+     {
+      "pt": "O que faz",
+      "en": "What it does"
+     }
+    ],
+    "linhas": [
+     [
+      "0001 (1)",
+      "LDA a",
+      {
+       "pt": "carrega no ACC o valor do endereço a",
+       "en": "loads the value at address a into ACC"
+      }
+     ],
+     [
+      "0010 (2)",
+      "ADD a",
+      {
+       "pt": "soma ao ACC o valor do endereço a",
+       "en": "adds the value at address a to ACC"
+      }
+     ],
+     [
+      "0011 (3)",
+      "SUB a",
+      {
+       "pt": "subtrai do ACC o valor do endereço a",
+       "en": "subtracts the value at address a from ACC"
+      }
+     ],
+     [
+      "0100 (4)",
+      "STA a",
+      {
+       "pt": "guarda o ACC no endereço a",
+       "en": "stores ACC at address a"
+      }
+     ],
+     [
+      "0101 (5)",
+      "LDI n",
+      {
+       "pt": "põe o número n (0 a 15) no ACC",
+       "en": "puts the number n (0 to 15) in ACC"
+      }
+     ],
+     [
+      "0110 (6)",
+      "JMP a",
+      {
+       "pt": "pula para o endereço a",
+       "en": "jumps to address a"
+      }
+     ],
+     [
+      "0111 (7)",
+      "JZ a",
+      {
+       "pt": "pula para a se o último resultado foi zero",
+       "en": "jumps to a if the last result was zero"
+      }
+     ],
+     [
+      "1110 (14)",
+      "OUT",
+      {
+       "pt": "escreve o ACC na fita de saída",
+       "en": "writes ACC to the output tape"
+      }
+     ],
+     [
+      "1111 (15)",
+      "HLT",
+      {
+       "pt": "para a máquina",
+       "en": "halts the machine"
+      }
+     ]
+    ]
+   },
+   "bancada": {
+    "tipo": "maquina",
+    "editavel": true,
+    "asm": "LDA 14\n; falta somar o endereço 15\nOUT\nHLT\nORG 14\nDB 4\nDB 6",
+    "solucao": "LDA 14\nADD 15\nOUT\nHLT\nORG 14\nDB 4\nDB 6",
+    "metas": [
+     {
+      "texto": {
+       "pt": "Fazer a fita mostrar 10",
+       "en": "Make the tape show 10"
+      },
+      "cond": {
+       "saida": [
+        10
+       ]
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Falta uma linha entre LDA 14 e OUT.",
+     "en": "One line is missing between LDA 14 and OUT."
+    },
+    {
+     "pt": "Que instrução soma ao ACC o valor de um endereço?",
+     "en": "Which instruction adds the value at an address to ACC?"
+    },
+    {
+     "pt": "Exemplo resolvido: troque o comentário por **ADD 15**.",
+     "en": "Worked example: replace the comment with **ADD 15**."
+    }
+   ],
+   "concluir": {
+    "pt": "Repare: o comentário (depois do “;”) não vira byte nenhum. Ele é só para pessoas.",
+    "en": "Notice: the comment (after the “;”) doesn't become any byte. It's just for people."
+   },
+   "regra": {
+    "pt": "Escrever programa = escolher, na tabela, as instruções e a ordem.",
+    "en": "Writing a program = picking instructions from the table, and their order."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "quartzo",
+  "pergunta": [
+   {
+    "pt": "Sem números prontos na memória: faça a fita mostrar **9 − 2** usando só LDI, STA, SUB, OUT e HLT.",
+    "en": "No ready-made numbers in memory: make the tape show **9 − 2** using only LDI, STA, SUB, OUT and HLT."
+   }
+  ],
+  "dados": {
+   "legenda": {
+    "pt": "A tabela de opcodes da Sílex-8, pregada na parede",
+    "en": "The Sílex-8 opcode table, pinned to the wall"
+   },
+   "colunas": [
+    {
+     "pt": "Opcode",
+     "en": "Opcode"
+    },
+    {
+     "pt": "Nome",
+     "en": "Name"
+    },
+    {
+     "pt": "O que faz",
+     "en": "What it does"
+    }
+   ],
+   "linhas": [
+    [
+     "0001 (1)",
+     "LDA a",
+     {
+      "pt": "carrega no ACC o valor do endereço a",
+      "en": "loads the value at address a into ACC"
+     }
+    ],
+    [
+     "0010 (2)",
+     "ADD a",
+     {
+      "pt": "soma ao ACC o valor do endereço a",
+      "en": "adds the value at address a to ACC"
+     }
+    ],
+    [
+     "0011 (3)",
+     "SUB a",
+     {
+      "pt": "subtrai do ACC o valor do endereço a",
+      "en": "subtracts the value at address a from ACC"
+     }
+    ],
+    [
+     "0100 (4)",
+     "STA a",
+     {
+      "pt": "guarda o ACC no endereço a",
+      "en": "stores ACC at address a"
+     }
+    ],
+    [
+     "0101 (5)",
+     "LDI n",
+     {
+      "pt": "põe o número n (0 a 15) no ACC",
+      "en": "puts the number n (0 to 15) in ACC"
+     }
+    ],
+    [
+     "0110 (6)",
+     "JMP a",
+     {
+      "pt": "pula para o endereço a",
+      "en": "jumps to address a"
+     }
+    ],
+    [
+     "0111 (7)",
+     "JZ a",
+     {
+      "pt": "pula para a se o último resultado foi zero",
+      "en": "jumps to a if the last result was zero"
+     }
+    ],
+    [
+     "1110 (14)",
+     "OUT",
+     {
+      "pt": "escreve o ACC na fita de saída",
+      "en": "writes ACC to the output tape"
+     }
+    ],
+    [
+     "1111 (15)",
+     "HLT",
+     {
+      "pt": "para a máquina",
+      "en": "halts the machine"
+     }
+    ]
+   ]
+  },
+  "bancada": {
+   "tipo": "maquina",
+   "editavel": true,
+   "asm": "; guarde o 2 num endereço livre\n; depois carregue o 9 e subtraia\nHLT",
+   "solucao": "LDI 2\nSTA 15\nLDI 9\nSUB 15\nOUT\nHLT",
+   "metas": [
+    {
+     "texto": {
+      "pt": "Fazer a fita mostrar 7",
+      "en": "Make the tape show 7"
+     },
+     "cond": {
+      "saida": [
+       7
+      ]
+     }
+    }
+   ]
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "SUB só subtrai o valor de um **endereço**. O 2 precisa estar na memória primeiro.",
+    "en": "SUB only subtracts the value at an **address**. The 2 must be in memory first."
+   },
+   {
+    "pt": "LDI 2, STA 15 guarda o 2 no endereço 15.",
+    "en": "LDI 2, STA 15 stores the 2 at address 15."
+   },
+   {
+    "pt": "Exemplo resolvido: LDI 2 / STA 15 / LDI 9 / SUB 15 / OUT / HLT.",
+    "en": "Worked example: LDI 2 / STA 15 / LDI 9 / SUB 15 / OUT / HLT."
+   }
+  ],
+  "regra": {
+   "pt": "Se uma instrução só aceita endereço, guarde o valor na memória antes de usá-lo.",
+   "en": "If an instruction only takes an address, store the value in memory before using it."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "quartzo",
+   "pergunta": {
+    "pt": "Qual é a diferença entre LDA 3 e LDI 3?",
+    "en": "What's the difference between LDA 3 and LDI 3?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "LDA 3 carrega o que está no endereço 3; LDI 3 carrega o número 3",
+       "en": "LDA 3 loads what's at address 3; LDI 3 loads the number 3"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: endereço contra valor imediato.",
+       "en": "Right: address versus immediate value."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nenhuma",
+       "en": "None"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Uma usa endereço e a outra o próprio número.",
+       "en": "One uses an address and the other the number itself."
+      }
+     },
+     {
+      "texto": {
+       "pt": "LDI 3 guarda o ACC no endereço 3",
+       "en": "LDI 3 stores ACC at address 3"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Guardar é STA.",
+       "en": "Storing is STA."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Conjunto de instruções (ISA) = o vocabulário do processador. Sílex-8: mover (LDA endereço, LDI número, STA), calcular (ADD, SUB), decidir (JMP, JZ), fora (OUT, HLT). Ideias grandes viram sequências de passos pequenos.",
+  "en": "Instruction set (ISA) = the processor's vocabulary. Sílex-8: move (LDA address, LDI number, STA), compute (ADD, SUB), decide (JMP, JZ), outside (OUT, HLT). Big ideas become sequences of small steps."
+ }
+}

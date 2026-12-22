@@ -1,0 +1,493 @@
+{
+ "id": "em-linha-ou-em-coluna",
+ "mundo": "09",
+ "quem": "faisca",
+ "titulo": {
+  "pt": "Em linha ou em coluna",
+  "en": "By row or by column"
+ },
+ "seo": {
+  "slug": "localidade-espacial-e-blocos-de-cache",
+  "titulo": {
+   "pt": "Localidade espacial e blocos de cache: por que a ordem do laço muda a velocidade",
+   "en": "Spatial locality and cache blocks: why loop order changes speed"
+  },
+  "descricao": {
+   "pt": "Veja por que percorrer uma matriz por linhas é mais rápido que por colunas: a cache traz blocos de endereços vizinhos. Simule as duas ordens e compare a taxa de acerto.",
+   "en": "See why walking a matrix by rows is faster than by columns: the cache brings in blocks of neighbouring addresses. Simulate both orders and compare the hit rate."
+  }
+ },
+ "abertura": {
+  "pt": "A Faísca precisa somar uma tabela de 4 × 4 números. Ela começa pela primeira **coluna**, de cima para baixo. O Quartzo a interrompe: “Experimente pela **linha**. Mesma conta, mesma tabela. Veja o que a cache acha.”",
+  "en": "Faísca has to add up a 4 × 4 table of numbers. She starts with the first **column**, top to bottom. Quartzo interrupts: “Try by **row**. Same sum, same table. See what the cache thinks.”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "A cache não traz um endereço sozinho: traz um **bloco** de vizinhos (aqui, 4 endereços). Ler o endereço 8 traz 8, 9, 10 e 11. Se o programa usa os vizinhos logo depois, eles já estão lá: é a **localidade espacial**.",
+    "en": "The cache doesn't bring in one address alone: it brings a **block** of neighbours (here, 4 addresses). Reading address 8 brings 8, 9, 10 and 11. If the program uses the neighbours right after, they're already there: that's **spatial locality**."
+   },
+   {
+    "pt": "Uma tabela é guardada **linha após linha** na memória. Percorrer por linha usa os vizinhos; percorrer por coluna pula de 4 em 4 e, numa cache pequena, cada bloco é expulso antes de ser reaproveitado.",
+    "en": "A table is stored **row after row** in memory. Walking by row uses the neighbours; walking by column skips 4 at a time and, in a small cache, each block is evicted before it's reused."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Bloco (linha de cache)",
+     "en": "Block (cache line)"
+    },
+    "def": {
+     "pt": "Grupo de endereços vizinhos que a cache traz de uma vez.",
+     "en": "A group of neighbouring addresses the cache brings in at once."
+    },
+    "dia": {
+     "pt": "Pegar a caixa inteira de parafusos, não um parafuso.",
+     "en": "Grabbing the whole box of screws, not one screw."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Localidade espacial",
+     "en": "Spatial locality"
+    },
+    "def": {
+     "pt": "Depois de usar um endereço, o programa tende a usar os vizinhos.",
+     "en": "After using an address, a program tends to use its neighbours."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Mapeamento direto",
+     "en": "Direct mapping"
+    },
+    "def": {
+     "pt": "Cada bloco da memória só pode ocupar uma linha da cache: bloco ÷ linhas, o resto.",
+     "en": "Each memory block can only sit in one cache line: block ÷ lines, the remainder."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Tabela 4 × 4 nos endereços 0 a 15; a linha 1 da tabela ocupa 4 a 7.",
+    "en": "4 × 4 table at addresses 0 to 15; table row 1 takes 4 to 7."
+   },
+   "passos": [
+    {
+     "pt": "Por linha: 0, 1, 2, 3 → uma falta (bloco 0 a 3) e três acertos. E assim em cada linha.",
+     "en": "By row: 0, 1, 2, 3 → one miss (block 0 to 3) and three hits. And so on for each row."
+    },
+    {
+     "pt": "Por coluna: 0, 4, 8, 12, 1… cada leitura cai num bloco diferente; com só 2 linhas de cache, um expulsa o outro.",
+     "en": "By column: 0, 4, 8, 12, 1… each read lands in a different block; with only 2 cache lines, one evicts the other."
+    }
+   ],
+   "conclusao": {
+    "pt": "A ordem em que se percorre os dados muda a velocidade, mesmo com o mesmo resultado.",
+    "en": "The order in which data is walked changes the speed, even with the same result."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Com blocos de 4, ler o endereço 9 traz quais endereços para a cache?",
+    "en": "With blocks of 4, reading address 9 brings which addresses into the cache?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "8, 9, 10 e 11",
+      "en": "8, 9, 10 and 11"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "O bloco que contém o 9.",
+      "en": "The block containing 9."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Só o 9",
+      "en": "Just 9"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A cache traz o bloco inteiro.",
+      "en": "The cache brings the whole block."
+     }
+    },
+    {
+     "texto": {
+      "pt": "9, 10, 11 e 12",
+      "en": "9, 10, 11 and 12"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Os blocos começam em múltiplos de 4: 8 a 11.",
+      "en": "Blocks start at multiples of 4: 8 to 11."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "A cache está vazia e tem blocos de 4. Lendo os endereços 0 a 15 em ordem, quantas **faltas** acontecem?",
+     "en": "The cache is empty and has blocks of 4. Reading addresses 0 to 15 in order, how many **misses** happen?"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 4,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 16,
+      "fb": {
+       "pt": "Só a primeira leitura de cada bloco é falta.",
+       "en": "Only the first read of each block is a miss."
+      }
+     },
+     {
+      "valor": 1,
+      "fb": {
+       "pt": "Cada bloco novo é uma falta: são 4 blocos.",
+       "en": "Each new block is a miss: there are 4 blocks."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "16 endereços ÷ 4 por bloco = quantos blocos?",
+     "en": "16 addresses ÷ 4 per block = how many blocks?"
+    },
+    {
+     "pt": "Cada bloco: 1 falta e 3 acertos.",
+     "en": "Each block: 1 miss and 3 hits."
+    },
+    {
+     "pt": "Exemplo resolvido: **4** faltas e 12 acertos.",
+     "en": "Worked example: **4** misses and 12 hits."
+    }
+   ],
+   "regra": {
+    "pt": "Leitura em sequência: uma falta por bloco, o resto acerta.",
+    "en": "Sequential reading: one miss per block, the rest hit."
+   }
+  },
+  {
+   "quem": "quartzo",
+   "pergunta": [
+    {
+     "pt": "Percorra a tabela 4 × 4 por **linhas** e por **colunas**, numa cache de **2 linhas** com blocos de 4.",
+     "en": "Walk the 4 × 4 table by **rows** and by **columns**, in a cache of **2 lines** with blocks of 4."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Por colunas, quantos acertos?",
+     "en": "By columns, how many hits?"
+    },
+    "opcoes": [
+     {
+      "pt": "12, igual por linhas",
+      "en": "12, same as by rows"
+     },
+     {
+      "pt": "Uns 6",
+      "en": "About 6"
+     },
+     {
+      "pt": "Nenhum",
+      "en": "None"
+     }
+    ],
+    "certa": 2,
+    "explica": {
+     "pt": "Os blocos 0, 1, 2 e 3 disputam só 2 linhas: cada leitura expulsa o bloco que seria usado depois.",
+     "en": "Blocks 0, 1, 2 and 3 fight over just 2 lines: each read evicts the block that would be used next."
+    }
+   },
+   "bancada": {
+    "tipo": "cache",
+    "linhas": 2,
+    "bloco": 4,
+    "rotuloModos": {
+     "pt": "Ordem",
+     "en": "Order"
+    },
+    "modos": [
+     {
+      "id": "linha",
+      "nome": {
+       "pt": "Por linhas",
+       "en": "By rows"
+      },
+      "matriz": {
+       "lin": 4,
+       "col": 4,
+       "ordem": "linha"
+      }
+     },
+     {
+      "id": "coluna",
+      "nome": {
+       "pt": "Por colunas",
+       "en": "By columns"
+      },
+      "matriz": {
+       "lin": 4,
+       "col": 4,
+       "ordem": "coluna"
+      }
+     }
+    ],
+    "metas": [
+     {
+      "texto": {
+       "pt": "Percorrer por linhas",
+       "en": "Walk by rows"
+      },
+      "modo": "linha"
+     },
+     {
+      "texto": {
+       "pt": "Percorrer por colunas",
+       "en": "Walk by columns"
+      },
+      "modo": "coluna"
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Por linhas: cada bloco trazido é usado 4 vezes antes de sair",
+       "en": "By rows: each block brought in is used 4 times before leaving"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso é aproveitar a localidade espacial.",
+       "en": "That's taking advantage of spatial locality."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Por colunas: lê menos endereços",
+       "en": "By columns: reads fewer addresses"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "As duas ordens leem os mesmos 16 endereços.",
+       "en": "Both orders read the same 16 addresses."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Tanto faz",
+       "en": "It doesn't matter"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A tabela mostra 75% contra 0%.",
+       "en": "The table shows 75% versus 0%."
+      }
+     }
+    ],
+    "pergunta": {
+     "pt": "Qual ordem é melhor, e por quê?",
+     "en": "Which order is better, and why?"
+    }
+   },
+   "esperarMeta": true,
+   "pistas": [
+    {
+     "pt": "Rode as duas e olhe a coluna “Taxa de acerto”.",
+     "en": "Run both and look at the “Hit rate” column."
+    },
+    {
+     "pt": "Por colunas, cada leitura pula 4 endereços: cai sempre num bloco diferente.",
+     "en": "By columns, each read skips 4 addresses: it always lands in a different block."
+    },
+    {
+     "pt": "Exemplo resolvido: por linhas 12 acertos (75%); por colunas 0 (0%).",
+     "en": "Worked example: by rows 12 hits (75%); by columns 0 (0%)."
+    }
+   ],
+   "regra": {
+    "pt": "Percorra os dados na ordem em que estão guardados na memória.",
+    "en": "Walk data in the order it's stored in memory."
+   }
+  },
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "Com 2 linhas de cache, em qual linha cai o bloco que contém o endereço **12**? (bloco = endereço ÷ 4; linha = bloco ÷ 2, o resto)",
+     "en": "With 2 cache lines, which line does the block containing address **12** go into? (block = address ÷ 4; line = block ÷ 2, the remainder)"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 1,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 3,
+      "fb": {
+       "pt": "3 é o bloco. Agora divida por 2 e fique com o resto.",
+       "en": "3 is the block. Now divide by 2 and keep the remainder."
+      }
+     },
+     {
+      "valor": 0,
+      "fb": {
+       "pt": "Bloco 3 ÷ 2 deixa resto 1.",
+       "en": "Block 3 ÷ 2 leaves remainder 1."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "12 ÷ 4 = 3: bloco 3.",
+     "en": "12 ÷ 4 = 3: block 3."
+    },
+    {
+     "pt": "3 ÷ 2 = 1, resto 1.",
+     "en": "3 ÷ 2 = 1, remainder 1."
+    },
+    {
+     "pt": "Exemplo resolvido: bloco 3 → linha **1** (a mesma do bloco 1: por isso eles se expulsam).",
+     "en": "Worked example: block 3 → line **1** (the same as block 1: that's why they evict each other)."
+    }
+   ],
+   "regra": {
+    "pt": "Mapeamento direto: linha = bloco mod número de linhas. Blocos com o mesmo resto disputam a linha.",
+    "en": "Direct mapping: line = block mod number of lines. Blocks with the same remainder fight over the line."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "quartzo",
+  "pergunta": [
+   {
+    "pt": "Um programa soma cada **coluna** de uma planilha enorme, guardada linha por linha, e está lento. O que mais ajuda, sem trocar o computador?",
+    "en": "A program sums each **column** of a huge spreadsheet, stored row by row, and it's slow. What helps most, without changing the computer?"
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Percorrer por linhas, somando um pedaço de cada coluna por vez",
+      "en": "Walk by rows, adding a piece of each column at a time"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Mesmo resultado, aproveitando os blocos da cache.",
+      "en": "Same result, making use of the cache blocks."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Somar as colunas de trás para a frente",
+      "en": "Sum the columns back to front"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Continua pulando linhas inteiras a cada leitura.",
+      "en": "It still skips whole rows on every read."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Repetir a soma duas vezes",
+      "en": "Repeat the sum twice"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso dobra o trabalho.",
+      "en": "That doubles the work."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Em que ordem os dados estão na memória?",
+    "en": "In what order is the data in memory?"
+   },
+   {
+    "pt": "Ler na ordem guardada aproveita a localidade espacial.",
+    "en": "Reading in stored order uses spatial locality."
+   },
+   {
+    "pt": "Exemplo resolvido: trocar a ordem dos laços: por linha por fora, coluna por dentro.",
+    "en": "Worked example: swap the loop order: rows outside, columns inside."
+   }
+  ],
+  "regra": {
+   "pt": "Mesmo cálculo, outra ordem de acesso: pode ser muito mais rápido.",
+   "en": "Same calculation, another access order: it can be much faster."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "faisca",
+   "pergunta": {
+    "pt": "Por que percorrer uma tabela por linhas costuma ser mais rápido?",
+    "en": "Why is walking a table by rows usually faster?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Porque a tabela está guardada linha por linha e a cache traz blocos de vizinhos",
+       "en": "Because the table is stored row by row and the cache brings blocks of neighbours"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Localidade espacial.",
+       "en": "Spatial locality."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque linhas são menores que colunas",
+       "en": "Because rows are smaller than columns"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Numa tabela quadrada têm o mesmo tamanho.",
+       "en": "In a square table they're the same size."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque o processador prefere linhas",
+       "en": "Because the processor prefers rows"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Quem decide é como os dados estão na memória.",
+       "en": "What decides is how the data sits in memory."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "A cache traz blocos de endereços vizinhos (localidade espacial). Mapeamento direto: linha = bloco mod linhas. Percorrer os dados na ordem em que estão guardados aproveita os blocos; pular de longe em longe gera faltas.",
+  "en": "The cache brings in blocks of neighbouring addresses (spatial locality). Direct mapping: line = block mod lines. Walking data in stored order uses the blocks; jumping far apart causes misses."
+ }
+}

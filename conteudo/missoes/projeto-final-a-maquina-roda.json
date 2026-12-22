@@ -1,0 +1,828 @@
+{
+ "id": "projeto-final-a-maquina-roda",
+ "mundo": "12",
+ "quem": "quartzo",
+ "titulo": {
+  "pt": "Projeto final: a máquina roda",
+  "en": "Final project: the machine runs"
+ },
+ "seo": {
+  "slug": "projeto-final-arquitetura-de-computadores",
+  "titulo": {
+   "pt": "Projeto final de arquitetura de computadores: programe a Sílex-8 do zero",
+   "en": "Computer architecture final project: program the Sílex-8 from scratch"
+  },
+  "descricao": {
+   "pt": "Projeto final com rubrica: explique o programa armazenado, escreva um laço em assembly que soma de 1 a n, separe limites reais de mitos e resolva um problema novo sozinho.",
+   "en": "Final project with a rubric: explain the stored program, write an assembly loop that adds 1 to n, tell real limits from myths and solve a new problem on your own."
+  }
+ },
+ "abertura": {
+  "pt": "Último dia na oficina. O Quartzo prende uma folha na parede: a **rubrica**. “Hoje ninguém te dá o programa. Você explica, escreve, julga e resolve um problema que nunca viu. Se a Sílex-8 rodar, você é **técnico de oficina**.”",
+  "en": "Last day in the workshop. Quartzo pins a sheet to the wall: the **rubric**. “Today nobody hands you the program. You explain, write, judge and solve a problem you've never seen. If the Sílex-8 runs, you're a **workshop technician**.”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "O projeto tem quatro critérios, como na rubrica: **Compreensão** (20%), **Aplicação** (30%), **Justificativa** (20%) e **Transferência** (30%). Para concluir com domínio, chegue a **80%** e cumpra todos os critérios: cada etapa aceita pistas, mas o desafio final pede que você resolva sozinho.",
+    "en": "The project has four criteria, as in the rubric: **Understanding** (20%), **Application** (30%), **Justification** (20%) and **Transfer** (30%). To finish with mastery, reach **80%** and meet every criterion: each step allows hints, but the final challenge asks you to solve it alone."
+   },
+   {
+    "pt": "O programa central soma **1 + 2 + … + n**. Plano: uma variável **soma** começa em 0; a cada volta, soma recebe n e n diminui 1; quando n chega a 0, mostra a soma. É a multiplicação do Mundo 08 com um detalhe: o número somado muda a cada volta.",
+    "en": "The core program adds **1 + 2 + … + n**. Plan: a **sum** variable starts at 0; each lap, sum gets n and n drops by 1; when n reaches 0, output the sum. It's World 08's multiplication with one twist: the number added changes every lap."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Rubrica",
+     "en": "Rubric"
+    },
+    "def": {
+     "pt": "Tabela que diz o que será avaliado e quanto vale cada parte.",
+     "en": "A table saying what will be assessed and what each part is worth."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Domínio",
+     "en": "Mastery"
+    },
+    "def": {
+     "pt": "Concluir com 80% ou mais e todos os critérios cumpridos.",
+     "en": "Finishing with 80% or more and every criterion met."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "A rubrica, critério por critério.",
+    "en": "The rubric, criterion by criterion."
+   },
+   "passos": [
+    {
+     "pt": "Compreensão: explicar por que a mesma máquina roda qualquer programa.",
+     "en": "Understanding: explain why the same machine runs any program."
+    },
+    {
+     "pt": "Aplicação: o programa da soma rodando e mostrando o resultado certo.",
+     "en": "Application: the sum program running and showing the right result."
+    },
+    {
+     "pt": "Justificativa: separar o que a Sílex-8 não consegue do que ela só faz mais devagar.",
+     "en": "Justification: separate what the Sílex-8 can't do from what it only does more slowly."
+    },
+    {
+     "pt": "Transferência: um programa novo, sem exemplo.",
+     "en": "Transfer: a new program, with no example."
+    }
+   ],
+   "bancada": {
+    "tipo": "tabela",
+    "legenda": {
+     "pt": "Rubrica do projeto final",
+     "en": "Final project rubric"
+    },
+    "colunas": [
+     {
+      "pt": "Critério",
+      "en": "Criterion"
+     },
+     {
+      "pt": "Peso",
+      "en": "Weight"
+     },
+     {
+      "pt": "O que mostra",
+      "en": "What it shows"
+     },
+     {
+      "pt": "Onde",
+      "en": "Where"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "Compreensão",
+       "en": "Understanding"
+      },
+      "20%",
+      {
+       "pt": "explicar por que a máquina roda qualquer programa",
+       "en": "explain why the machine runs any program"
+      },
+      {
+       "pt": "etapa 1",
+       "en": "step 1"
+      }
+     ],
+     [
+      {
+       "pt": "Aplicação",
+       "en": "Application"
+      },
+      "30%",
+      {
+       "pt": "escrever e rodar o programa da soma",
+       "en": "write and run the sum program"
+      },
+      {
+       "pt": "etapa 2",
+       "en": "step 2"
+      }
+     ],
+     [
+      {
+       "pt": "Justificativa",
+       "en": "Justification"
+      },
+      "20%",
+      {
+       "pt": "separar limites reais de mitos",
+       "en": "tell real limits from myths"
+      },
+      {
+       "pt": "etapa 3",
+       "en": "step 3"
+      }
+     ],
+     [
+      {
+       "pt": "Transferência",
+       "en": "Transfer"
+      },
+      "30%",
+      {
+       "pt": "resolver um problema novo sozinho",
+       "en": "solve a new problem alone"
+      },
+      {
+       "pt": "desafio final",
+       "en": "final challenge"
+      }
+     ]
+    ]
+   },
+   "conclusao": {
+    "pt": "Cada etapa a seguir é um critério da rubrica.",
+    "en": "Each following step is a rubric criterion."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Quanto é 1 + 2 + 3 + 4?",
+    "en": "What is 1 + 2 + 3 + 4?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "10",
+      "en": "10"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "É o que o programa precisa mostrar com n = 4.",
+      "en": "That's what the program must output with n = 4."
+     }
+    },
+    {
+     "texto": {
+      "pt": "24",
+      "en": "24"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "24 é 1 × 2 × 3 × 4.",
+      "en": "24 is 1 × 2 × 3 × 4."
+     }
+    },
+    {
+     "texto": {
+      "pt": "4",
+      "en": "4"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "4 é o n, não a soma.",
+      "en": "4 is n, not the sum."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "quartzo",
+   "pergunta": [
+    {
+     "pt": "**Compreensão (20%).** Por que a mesma Sílex-8 consegue rodar a contagem, a multiplicação e o programa do maior número, sem mudar um fio?",
+     "en": "**Understanding (20%).** Why can the same Sílex-8 run the countdown, the multiplication and the larger-number program without changing a single wire?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Porque o programa é guardado na memória como bytes, e o ciclo de busca, decodificação e execução roda qualquer sequência deles",
+       "en": "Because the program is stored in memory as bytes, and the fetch, decode, execute cycle runs any sequence of them"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Programa armazenado + ciclo da CPU: a essência do computador.",
+       "en": "Stored program + CPU cycle: the essence of the computer."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque a ALU tem um circuito para cada programa",
+       "en": "Because the ALU has a circuit for each program"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A ALU tem poucas operações; os programas combinam essas operações.",
+       "en": "The ALU has few operations; programs combine them."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque o montador refaz os fios",
+       "en": "Because the assembler rewires it"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O montador só traduz texto em bytes.",
+       "en": "The assembler only translates text into bytes."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Onde fica o programa? (Mundo 06)",
+     "en": "Where does the program live? (World 06)"
+    },
+    {
+     "pt": "Quem lê e obedece cada byte? (Mundo 07)",
+     "en": "What reads and obeys each byte? (World 07)"
+    },
+    {
+     "pt": "Exemplo resolvido: programa armazenado na memória + ciclo da CPU.",
+     "en": "Worked example: stored program in memory + CPU cycle."
+    }
+   ],
+   "concluir": {
+    "pt": "Critério de Compreensão cumprido.",
+    "en": "Understanding criterion met."
+   },
+   "regra": {
+    "pt": "Computador de uso geral = programa armazenado + ciclo de busca, decodificação e execução.",
+    "en": "General-purpose computer = stored program + fetch, decode, execute cycle."
+   }
+  },
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "**Aplicação (30%).** Escreva o programa que mostra **1 + 2 + … + n**, com n = 4. Os dados já estão no fim.",
+     "en": "**Application (30%).** Write the program that outputs **1 + 2 + … + n**, with n = 4. The data is already at the end."
+    }
+   ],
+   "dados": {
+    "legenda": {
+     "pt": "A Sílex-8 completa: todas as instruções",
+     "en": "The complete Sílex-8: every instruction"
+    },
+    "colunas": [
+     {
+      "pt": "Opcode",
+      "en": "Opcode"
+     },
+     {
+      "pt": "Nome",
+      "en": "Name"
+     },
+     {
+      "pt": "O que faz",
+      "en": "What it does"
+     }
+    ],
+    "linhas": [
+     [
+      "0001 (1)",
+      "LDA a",
+      {
+       "pt": "carrega no ACC o valor do endereço a",
+       "en": "loads the value at address a into ACC"
+      }
+     ],
+     [
+      "0010 (2)",
+      "ADD a",
+      {
+       "pt": "soma ao ACC o valor do endereço a",
+       "en": "adds the value at address a to ACC"
+      }
+     ],
+     [
+      "0011 (3)",
+      "SUB a",
+      {
+       "pt": "subtrai do ACC o valor do endereço a",
+       "en": "subtracts the value at address a from ACC"
+      }
+     ],
+     [
+      "0100 (4)",
+      "STA a",
+      {
+       "pt": "guarda o ACC no endereço a",
+       "en": "stores ACC at address a"
+      }
+     ],
+     [
+      "0101 (5)",
+      "LDI n",
+      {
+       "pt": "põe o número n (0 a 15) no ACC",
+       "en": "puts the number n (0 to 15) in ACC"
+      }
+     ],
+     [
+      "0110 (6)",
+      "JMP a",
+      {
+       "pt": "pula para o endereço a",
+       "en": "jumps to address a"
+      }
+     ],
+     [
+      "0111 (7)",
+      "JZ a",
+      {
+       "pt": "pula para a se o último resultado foi zero",
+       "en": "jumps to a if the last result was zero"
+      }
+     ],
+     [
+      "1000 (8)",
+      "JN a",
+      {
+       "pt": "pula para a se o último resultado foi negativo (N = 1)",
+       "en": "jumps to a if the last result was negative (N = 1)"
+      }
+     ],
+     [
+      "1001 (9)",
+      "PUSH",
+      {
+       "pt": "guarda o ACC na pilha",
+       "en": "pushes ACC onto the stack"
+      }
+     ],
+     [
+      "1010 (10)",
+      "POP",
+      {
+       "pt": "tira o topo da pilha para o ACC",
+       "en": "pops the top of the stack into ACC"
+      }
+     ],
+     [
+      "1011 (11)",
+      "CALL a",
+      {
+       "pt": "chama a sub-rotina em a",
+       "en": "calls the subroutine at a"
+      }
+     ],
+     [
+      "1100 (12)",
+      "RET",
+      {
+       "pt": "volta da sub-rotina",
+       "en": "returns from the subroutine"
+      }
+     ],
+     [
+      "1110 (14)",
+      "OUT",
+      {
+       "pt": "escreve o ACC na fita de saída",
+       "en": "writes ACC to the output tape"
+      }
+     ],
+     [
+      "1111 (15)",
+      "HLT",
+      {
+       "pt": "para a máquina",
+       "en": "halts the machine"
+      }
+     ]
+    ]
+   },
+   "bancada": {
+    "tipo": "maquina",
+    "editavel": true,
+    "asm": "; Projeto final: mostrar 1 + 2 + ... + n\n; Use um laço: some n em soma, diminua n, repita até n chegar a 0.\n\n        HLT\nn:      DB 4\num:     DB 1\nsoma:   DB 0",
+    "solucao": "laco:   LDA soma\n        ADD n\n        STA soma\n        LDA n\n        SUB um\n        STA n\n        JZ fim\n        JMP laco\nfim:    LDA soma\n        OUT\n        HLT\nn:      DB 4\num:     DB 1\nsoma:   DB 0",
+    "metas": [
+     {
+      "texto": {
+       "pt": "Fazer a fita mostrar 10 e parar",
+       "en": "Make the tape show 10 and halt"
+      },
+      "cond": {
+       "saida": [
+        10
+       ],
+       "parada": true
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Parta da multiplicação do Mundo 08: lá, somava-se sempre a; aqui, soma-se n.",
+     "en": "Start from World 08's multiplication: there, a was always added; here, n is added."
+    },
+    {
+     "pt": "Volta: LDA soma / ADD n / STA soma; depois LDA n / SUB um / STA n / JZ fim / JMP laco.",
+     "en": "Lap: LDA sum / ADD n / STA sum; then LDA n / SUB one / STA n / JZ end / JMP loop."
+    },
+    {
+     "pt": "Exemplo resolvido: laco: LDA soma, ADD n, STA soma, LDA n, SUB um, STA n, JZ fim, JMP laco; fim: LDA soma, OUT, HLT.",
+     "en": "Worked example: loop: LDA sum, ADD n, STA sum, LDA n, SUB one, STA n, JZ end, JMP loop; end: LDA sum, OUT, HLT."
+    }
+   ],
+   "concluir": {
+    "pt": "Critério de Aplicação cumprido: a Sílex-8 roda um programa seu.",
+    "en": "Application criterion met: the Sílex-8 runs a program of yours."
+   },
+   "regra": {
+    "pt": "Laço de acumulação: soma ← soma + algo; contador ← contador − 1; sai no zero.",
+    "en": "Accumulation loop: sum ← sum + something; counter ← counter − 1; leave at zero."
+   }
+  },
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "**Justificativa (20%).** Separe o que é limite real da Sílex-8, o que ela só faz mais devagar e o que é mito.",
+     "en": "**Justification (20%).** Separate what's a real limit of the Sílex-8, what it only does more slowly and what's a myth."
+    }
+   ],
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "limite",
+      "texto": {
+       "pt": "Limite real",
+       "en": "Real limit"
+      }
+     },
+     {
+      "id": "lento",
+      "texto": {
+       "pt": "Consegue, só que mais devagar",
+       "en": "Can do it, only more slowly"
+      }
+     },
+     {
+      "id": "mito",
+      "texto": {
+       "pt": "Mito",
+       "en": "Myth"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Um programa de 20 bytes não cabe na memória",
+       "en": "A 20-byte program doesn't fit in memory"
+      },
+      "certa": "limite",
+      "fb": {
+       "pt": "São só 16 endereços.",
+       "en": "There are only 16 addresses."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Multiplicar, sem instrução MUL",
+       "en": "Multiplying, with no MUL instruction"
+      },
+      "certa": "lento",
+      "fb": {
+       "pt": "Um laço de somas resolve (Mundo 08).",
+       "en": "A loop of additions does it (World 08)."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Uma instrução de cada vez, sem pipeline",
+       "en": "One instruction at a time, no pipeline"
+      },
+      "certa": "lento",
+      "fb": {
+       "pt": "Funciona, mas sem sobreposição (Mundo 11).",
+       "en": "It works, but with no overlap (World 11)."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Ela não consegue tomar decisões”",
+       "en": "“It can't make decisions”"
+      },
+      "certa": "mito",
+      "fb": {
+       "pt": "JZ e JN decidem pelo resultado.",
+       "en": "JZ and JN decide by the result."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Para mudar de programa é preciso refazer os fios”",
+       "en": "“Changing programs requires rewiring”"
+      },
+      "certa": "mito",
+      "fb": {
+       "pt": "Programa armazenado: basta trocar bytes.",
+       "en": "Stored program: just change bytes."
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Limite real: impossível dentro da Sílex-8, mesmo com tempo.",
+     "en": "Real limit: impossible within the Sílex-8, even with time."
+    },
+    {
+     "pt": "Mais devagar: dá, com mais instruções ou mais ciclos.",
+     "en": "Slower: doable, with more instructions or cycles."
+    },
+    {
+     "pt": "Exemplo resolvido: 20 bytes → limite; MUL e pipeline → mais devagar; decisões e fios → mito.",
+     "en": "Worked example: 20 bytes → limit; MUL and pipeline → slower; decisions and wiring → myth."
+    }
+   ],
+   "concluir": {
+    "pt": "Critério de Justificativa cumprido. Falta só a Transferência.",
+    "en": "Justification criterion met. Only Transfer is left."
+   },
+   "regra": {
+    "pt": "Distinga capacidade (o que é possível) de desempenho (quão rápido).",
+    "en": "Tell capability (what's possible) apart from performance (how fast)."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "quartzo",
+  "pergunta": [
+   {
+    "pt": "**Transferência (30%).** Problema novo: mostre na fita os números **de 1 até n**, em ordem crescente (n = 4: 1, 2, 3, 4).",
+    "en": "**Transfer (30%).** New problem: output **1 up to n** on the tape, in increasing order (n = 4: 1, 2, 3, 4)."
+   }
+  ],
+  "dados": {
+   "legenda": {
+    "pt": "A Sílex-8 completa: todas as instruções",
+    "en": "The complete Sílex-8: every instruction"
+   },
+   "colunas": [
+    {
+     "pt": "Opcode",
+     "en": "Opcode"
+    },
+    {
+     "pt": "Nome",
+     "en": "Name"
+    },
+    {
+     "pt": "O que faz",
+     "en": "What it does"
+    }
+   ],
+   "linhas": [
+    [
+     "0001 (1)",
+     "LDA a",
+     {
+      "pt": "carrega no ACC o valor do endereço a",
+      "en": "loads the value at address a into ACC"
+     }
+    ],
+    [
+     "0010 (2)",
+     "ADD a",
+     {
+      "pt": "soma ao ACC o valor do endereço a",
+      "en": "adds the value at address a to ACC"
+     }
+    ],
+    [
+     "0011 (3)",
+     "SUB a",
+     {
+      "pt": "subtrai do ACC o valor do endereço a",
+      "en": "subtracts the value at address a from ACC"
+     }
+    ],
+    [
+     "0100 (4)",
+     "STA a",
+     {
+      "pt": "guarda o ACC no endereço a",
+      "en": "stores ACC at address a"
+     }
+    ],
+    [
+     "0101 (5)",
+     "LDI n",
+     {
+      "pt": "põe o número n (0 a 15) no ACC",
+      "en": "puts the number n (0 to 15) in ACC"
+     }
+    ],
+    [
+     "0110 (6)",
+     "JMP a",
+     {
+      "pt": "pula para o endereço a",
+      "en": "jumps to address a"
+     }
+    ],
+    [
+     "0111 (7)",
+     "JZ a",
+     {
+      "pt": "pula para a se o último resultado foi zero",
+      "en": "jumps to a if the last result was zero"
+     }
+    ],
+    [
+     "1000 (8)",
+     "JN a",
+     {
+      "pt": "pula para a se o último resultado foi negativo (N = 1)",
+      "en": "jumps to a if the last result was negative (N = 1)"
+     }
+    ],
+    [
+     "1001 (9)",
+     "PUSH",
+     {
+      "pt": "guarda o ACC na pilha",
+      "en": "pushes ACC onto the stack"
+     }
+    ],
+    [
+     "1010 (10)",
+     "POP",
+     {
+      "pt": "tira o topo da pilha para o ACC",
+      "en": "pops the top of the stack into ACC"
+     }
+    ],
+    [
+     "1011 (11)",
+     "CALL a",
+     {
+      "pt": "chama a sub-rotina em a",
+      "en": "calls the subroutine at a"
+     }
+    ],
+    [
+     "1100 (12)",
+     "RET",
+     {
+      "pt": "volta da sub-rotina",
+      "en": "returns from the subroutine"
+     }
+    ],
+    [
+     "1110 (14)",
+     "OUT",
+     {
+      "pt": "escreve o ACC na fita de saída",
+      "en": "writes ACC to the output tape"
+     }
+    ],
+    [
+     "1111 (15)",
+     "HLT",
+     {
+      "pt": "para a máquina",
+      "en": "halts the machine"
+     }
+    ]
+   ]
+  },
+  "bancada": {
+   "tipo": "maquina",
+   "editavel": true,
+   "asm": "; mostre 1, 2, ..., n\n\n        HLT\ni:      DB 0\nn:      DB 4\num:     DB 1",
+   "solucao": "        LDI 1\nlaco:   OUT\n        STA i\n        SUB n\n        JZ fim\n        LDA i\n        ADD um\n        JMP laco\nfim:    HLT\ni:      DB 0\nn:      DB 4\num:     DB 1",
+   "metas": [
+    {
+     "texto": {
+      "pt": "Fazer a fita mostrar 1, 2, 3, 4 e parar",
+      "en": "Make the tape show 1, 2, 3, 4 and halt"
+     },
+     "cond": {
+      "saida": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "parada": true
+     }
+    }
+   ]
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "Agora o contador sobe. Como saber quando parar? Compare com n subtraindo.",
+    "en": "Now the counter goes up. How do you know when to stop? Compare with n by subtracting."
+   },
+   {
+    "pt": "Mostre i, guarde i, calcule i − n: se deu zero, acabou; senão, i + 1 e volte.",
+    "en": "Output i, store i, compute i − n: if zero, done; otherwise, i + 1 and go back."
+   },
+   {
+    "pt": "Exemplo resolvido: LDI 1; laco: OUT, STA i, SUB n, JZ fim, LDA i, ADD um, JMP laco; fim: HLT.",
+    "en": "Worked example: LDI 1; loop: OUT, STA i, SUB n, JZ end, LDA i, ADD one, JMP loop; end: HLT."
+   }
+  ],
+  "regra": {
+   "pt": "Contar para cima: compare o contador com o limite subtraindo e saia no zero.",
+   "en": "Counting up: compare the counter with the limit by subtracting and leave at zero."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "quartzo",
+   "pergunta": {
+    "pt": "Na rubrica do projeto, quais critérios valem mais?",
+    "en": "In the project rubric, which criteria are worth most?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Aplicação e Transferência, 30% cada",
+       "en": "Application and Transfer, 30% each"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Fazer funcionar e resolver o novo.",
+       "en": "Making it work and solving the new."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Compreensão, 50%",
+       "en": "Understanding, 50%"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Compreensão vale 20%.",
+       "en": "Understanding is worth 20%."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Todos valem igual",
+       "en": "They're all equal"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Justificativa e Compreensão valem 20%; as outras, 30%.",
+       "en": "Justification and Understanding are 20%; the others, 30%."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Projeto final: Compreensão (programa armazenado + ciclo), Aplicação (soma de 1 a n com laço), Justificativa (limite real × mais devagar × mito), Transferência (contar até n comparando por subtração). Domínio: 80% e todos os critérios.",
+  "en": "Final project: Understanding (stored program + cycle), Application (sum 1 to n with a loop), Justification (real limit × slower × myth), Transfer (count up to n comparing by subtraction). Mastery: 80% and every criterion."
+ }
+}

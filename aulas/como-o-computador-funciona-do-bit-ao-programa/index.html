@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Como o computador funciona, do bit ao programa: revisão completa · Bison.sys</title>
+<meta name="description" content="Junte todas as peças: bits, portas, somador, registradores, ALU, instruções, ciclo da CPU, memória e entrada e saída. Rode um programa que decide sozinho qual número é maior.">
+<link rel="canonical" href="https://yucavalcante.com/bison-sys/aulas/como-o-computador-funciona-do-bit-ao-programa/">
+<meta name="theme-color" content="#3B2416">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Como o computador funciona, do bit ao programa: revisão completa">
+<meta property="og:description" content="Junte todas as peças: bits, portas, somador, registradores, ALU, instruções, ciclo da CPU, memória e entrada e saída. Rode um programa que decide sozinho qual número é maior.">
+<meta property="og:url" content="https://yucavalcante.com/bison-sys/aulas/como-o-computador-funciona-do-bit-ao-programa/">
+<meta property="og:image" content="https://yucavalcante.com/bison-sys/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Como o computador funciona, do bit ao programa: revisão completa",
+  "description": "Junte todas as peças: bits, portas, somador, registradores, ALU, instruções, ciclo da CPU, memória e entrada e saída. Rode um programa que decide sozinho qual número é maior.",
+  "url": "https://yucavalcante.com/bison-sys/aulas/como-o-computador-funciona-do-bit-ao-programa/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Camadas de abstração",
+   "JN (salto se negativo)"
+  ],
+  "image": "https://yucavalcante.com/bison-sys/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de arquitetura de computadores grátis · Bison.sys",
+   "url": "https://yucavalcante.com/bison-sys/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Bison.sys",
+    "item": "https://yucavalcante.com/bison-sys/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Como o computador funciona, do bit ao programa",
+    "item": "https://yucavalcante.com/bison-sys/aulas/como-o-computador-funciona-do-bit-ao-programa/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Bison<em>.sys</em></span></a>
+    <a class="b-jogar" href="../../#/missao/do-fio-ao-programa">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Bison.sys</a> › <a href="../../ementa/#ementa">Mundo 12 · <span lang="en">Machine</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 12 · A Sílex-8 completa</p>
+    <h1>Como o computador funciona, do bit ao programa: revisão completa</h1>
+    <p class="lead">Junte todas as peças: bits, portas, somador, registradores, ALU, instruções, ciclo da CPU, memória e entrada e saída. Rode um programa que decide sozinho qual número é maior.</p>
+    <p><a class="cta" href="../../#/missao/do-fio-ao-programa">Praticar esta aula jogando: “Do fio ao programa”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Cada mundo construiu uma camada: <strong>bits</strong> (01) viram <strong>portas</strong> (02), que viram <strong>somadores</strong> (03) e <strong>registradores</strong> (04); juntos formam a <strong>ALU</strong> (05). As <strong>instruções</strong> (06) dizem à <strong>CPU</strong> (07) o que fazer, e o <strong>assembly</strong> (08) torna isso escrevível.</p>
+      <p>Em volta, a <strong>cache</strong> (09) deixa a memória perto, a <strong>E/S</strong> (10) conversa com o mundo e o <strong>paralelismo</strong> (11) faz várias coisas ao mesmo tempo. A última instrução nova, <strong>JN</strong> (pula se negativo), usa a bandeira N para decidir.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Camadas de abstração</dt><dd><p>Cada camada usa a de baixo sem precisar pensar nos detalhes dela.</p><p class="ex"><span>No dia a dia:</span> Dirigir sem saber como funciona o motor.</p></dd></div>
+        <div class="termo"><dt>JN (salto se negativo)</dt><dd><p>Salta se a bandeira N estiver acesa.</p><p class="ex"><span>Na Sílex-8:</span> Com SUB, compara dois números.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Seguindo <strong>SUB b</strong> pelas camadas.</p>
+      <ol>
+        <li>O PC aponta o endereço; a memória entrega o byte pelo barramento (busca).</li>
+        <li>A unidade de controle lê o opcode 3 e escolhe Subtrair na ALU (decodifica).</li>
+        <li>A ALU soma A + NÃO B + 1 com somadores de portas; o ACC, feito de flip-flops, guarda; as bandeiras acendem (executa).</li>
+      </ol>
+      <p class="conclusao">Uma linha de assembly atravessa todos os mundos.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Camadas: bits → portas → somador e flip-flops → ALU → instruções → CPU → assembly, com cache, E/S e paralelismo em volta. Comparar = SUB + JZ (iguais) ou JN (menor).</p>
+      <ul>
+        <li>Um computador é feito de peças que guardam, calculam, escolhem e ligam.</li>
+        <li>Comparar = subtrair + saltar pela bandeira (JZ para igual, JN para menor).</li>
+        <li>Uma instrução usa todas as camadas, do bit ao ciclo da CPU.</li>
+        <li>A decisão (o salto) e a ação (o que carregar) são partes separadas do programa.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de mexer na bancada você faz uma previsão e diz o quanto tem certeza. Depois acende lâmpadas, encaixa portas ou soma coluna por coluna, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/missao/do-fio-ao-programa">Jogar “Do fio ao programa”</a> <a class="cta fantasma" href="../../">Abrir a oficina do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: How a computer works, from bit to program: full review</summary>
+      <div>
+        <p>Put all the parts together: bits, gates, adder, registers, ALU, instructions, CPU cycle, memory and input/output. Run a program that decides on its own which number is larger.</p>
+        <p>Each world built a layer: <strong>bits</strong> (01) become <strong>gates</strong> (02), which become <strong>adders</strong> (03) and <strong>registers</strong> (04); together they make the <strong>ALU</strong> (05). <strong>Instructions</strong> (06) tell the <strong>CPU</strong> (07) what to do, and <strong>assembly</strong> (08) makes that writable.</p>
+        <p>Around it, the <strong>cache</strong> (09) keeps memory close, <strong>I/O</strong> (10) talks to the world and <strong>parallelism</strong> (11) does several things at once. The last new instruction, <strong>JN</strong> (jump if negative), uses the N flag to decide.</p>
+        <p class="regra">Layers: bits → gates → adder and flip-flops → ALU → instructions → CPU → assembly, with cache, I/O and parallelism around them. Comparing = SUB + JZ (equal) or JN (less).</p>
+        <p><a href="../../?lang=en#/missao/do-fio-ao-programa">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Bison.sys</h2>
+      <ol>
+        <li><a href="../numeros-binarios/">Mundo 01 · Números binários</a></li>
+        <li><a href="../binario-decimal-hexadecimal/">Mundo 01 · Converter binário, decimal e hexadecimal</a></li>
+        <li><a href="../tabela-ascii/">Mundo 01 · Tabela ASCII</a></li>
+        <li><a href="../portas-logicas-and-or/">Mundo 02 · Portas lógicas E (AND) e OU (OR)</a></li>
+        <li><a href="../porta-not-nand-xor/">Mundo 02 · Portas lógicas NOT, NAND e XOR</a></li>
+        <li><a href="../circuitos-logicos/">Mundo 02 · Circuitos lógicos combinacionais</a></li>
+        <li><a href="../soma-binaria/">Mundo 03 · Soma binária com vai-um</a></li>
+        <li><a href="../meio-somador-somador-completo/">Mundo 03 · Meio-somador e somador completo</a></li>
+        <li><a href="../overflow-complemento-de-dois/">Mundo 03 · Overflow e complemento de dois</a></li>
+        <li><a href="../latch-sr/">Mundo 04 · Latch SR</a></li>
+        <li><a href="../flip-flop-d-clock/">Mundo 04 · Flip-flop D e clock</a></li>
+        <li><a href="../registrador/">Mundo 04 · Registrador</a></li>
+        <li><a href="../multiplexador/">Mundo 05 · Multiplexador (MUX)</a></li>
+        <li><a href="../subtracao-binaria/">Mundo 05 · Subtração binária com complemento de dois</a></li>
+        <li><a href="../flags-da-alu/">Mundo 05 · Flags da ALU</a></li>
+        <li><a href="../opcode-e-operando/">Mundo 06 · Opcode e operando</a></li>
+        <li><a href="../conjunto-de-instrucoes/">Mundo 06 · Conjunto de instruções (ISA)</a></li>
+        <li><a href="../programa-armazenado-von-neumann/">Mundo 06 · Programa armazenado (arquitetura de von Neumann)</a></li>
+        <li><a href="../ciclo-busca-decodifica-executa/">Mundo 07 · Ciclo de busca, decodificação e execução</a></li>
+        <li><a href="../contador-de-programa-e-saltos/">Mundo 07 · Contador de programa (PC) e saltos</a></li>
+        <li><a href="../primeiro-programa-em-linguagem-de-maquina/">Mundo 07 · Primeiro programa em linguagem de máquina</a></li>
+        <li><a href="../assembly-rotulos-e-lacos/">Mundo 08 · Assembly</a></li>
+        <li><a href="../multiplicacao-em-assembly/">Mundo 08 · Multiplicação em assembly com somas repetidas e contador</a></li>
+        <li><a href="../pilha-e-sub-rotinas/">Mundo 08 · Pilha (stack), PUSH, POP, CALL e RET</a></li>
+        <li><a href="../hierarquia-de-memoria/">Mundo 09 · Hierarquia de memória</a></li>
+        <li><a href="../localidade-espacial-e-blocos-de-cache/">Mundo 09 · Localidade espacial e blocos de cache</a></li>
+        <li><a href="../taxa-de-acerto-da-cache/">Mundo 09 · Taxa de acerto da cache e conjunto de trabalho</a></li>
+        <li><a href="../interrupcoes-e-polling/">Mundo 10 · Interrupção ou polling</a></li>
+        <li><a href="../polling-intervalo/">Mundo 10 · Intervalo de polling</a></li>
+        <li><a href="../barramento-e-entrada-saida-mapeada-em-memoria/">Mundo 10 · Barramento e entrada e saída mapeada em memória, explicados na prática</a></li>
+        <li><a href="../pipeline-do-processador/">Mundo 11 · Pipeline do processador</a></li>
+        <li><a href="../conflitos-de-dados-no-pipeline/">Mundo 11 · Conflitos de dados no pipeline</a></li>
+        <li><a href="../lei-de-amdahl-e-processadores-multinucleo/">Mundo 11 · Lei de Amdahl</a></li>
+        <li aria-current="page"><span>Mundo 12 · Como o computador funciona, do bit ao programa</span></li>
+        <li><a href="../projeto-final-arquitetura-de-computadores/">Mundo 12 · Projeto final de arquitetura de computadores</a></li>
+      </ol>
+      <p><a href="../../ementa/">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Bison.sys faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A Sílex-8 é um modelo simplificado, feito para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

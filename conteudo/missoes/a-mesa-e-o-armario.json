@@ -1,0 +1,705 @@
+{
+ "id": "a-mesa-e-o-armario",
+ "mundo": "09",
+ "quem": "bison",
+ "titulo": {
+  "pt": "A mesa e o armário",
+  "en": "The desk and the cupboard"
+ },
+ "seo": {
+  "slug": "hierarquia-de-memoria",
+  "titulo": {
+   "pt": "Hierarquia de memória: registradores, cache, RAM e disco explicados",
+   "en": "Memory hierarchy: registers, cache, RAM and disk explained"
+  },
+  "descricao": {
+   "pt": "Entenda por que o computador tem várias memórias: registradores, cache, RAM e disco, do mais rápido e pequeno ao mais lento e grande. Veja a cache acertar e errar numa simulação.",
+   "en": "Understand why a computer has several memories: registers, cache, RAM and disk, from fastest and smallest to slowest and largest. Watch a cache hit and miss in a simulation."
+  }
+ },
+ "abertura": {
+  "pt": "A Sílex-8 cresceu: agora busca dados numa memória grande, no fundo da oficina. E ficou **lenta**. O Bison observa a Faísca correndo até o armário a cada parafuso e ri: “Por que você não deixa os parafusos que mais usa **em cima da mesa**?”",
+  "en": "The Sílex-8 has grown: now it fetches data from a large memory at the back of the workshop. And it got **slow**. Bison watches Faísca run to the cupboard for every screw and laughs: “Why don't you keep the screws you use most **on the desk**?”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Memória rápida é cara e pequena; memória grande é barata e lenta. Por isso o computador tem uma **hierarquia**: registradores (na mão), **cache** (na mesa), RAM (no armário) e disco (no depósito). Cada nível guarda uma cópia do que foi usado há pouco.",
+    "en": "Fast memory is expensive and small; large memory is cheap and slow. So a computer has a **hierarchy**: registers (in your hand), **cache** (on the desk), RAM (in the cupboard) and disk (in the storeroom). Each level keeps a copy of what was used recently."
+   },
+   {
+    "pt": "Quando o dado já está na cache, é um **acerto** (rápido). Quando não está, é uma **falta**: busca-se na RAM e guarda-se uma cópia. Funciona porque programas costumam reusar o que acabaram de usar: isso se chama **localidade temporal**.",
+    "en": "When the data is already in the cache, it's a **hit** (fast). When it isn't, it's a **miss**: it's fetched from RAM and a copy is kept. This works because programs tend to reuse what they just used: that's called **temporal locality**."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Cache",
+     "en": "Cache"
+    },
+    "def": {
+     "pt": "Memória pequena e rápida perto do processador, com cópias do que foi usado há pouco.",
+     "en": "A small, fast memory near the processor, holding copies of what was used recently."
+    },
+    "dia": {
+     "pt": "A mesa de trabalho.",
+     "en": "The work desk."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Acerto e falta (hit e miss)",
+     "en": "Hit and miss"
+    },
+    "def": {
+     "pt": "Acerto: o dado estava na cache. Falta: precisou buscar mais longe.",
+     "en": "Hit: the data was in the cache. Miss: it had to be fetched from farther away."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Latência",
+     "en": "Latency"
+    },
+    "def": {
+     "pt": "Quanto tempo leva para um pedido de dado ser atendido.",
+     "en": "How long it takes for a request for data to be served."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "Ler o endereço 5 quatro vezes seguidas, com a cache vazia.",
+    "en": "Reading address 5 four times in a row, with an empty cache."
+   },
+   "passos": [
+    {
+     "pt": "1ª leitura: **falta**. Busca na RAM (lento) e guarda uma cópia na cache.",
+     "en": "1st read: **miss**. Fetched from RAM (slow) and a copy is kept in the cache."
+    },
+    {
+     "pt": "2ª, 3ª e 4ª: **acerto**. Vem da cache (rápido).",
+     "en": "2nd, 3rd and 4th: **hit**. Comes from the cache (fast)."
+    }
+   ],
+   "bancada": {
+    "tipo": "tabela",
+    "legenda": {
+     "pt": "Quanto tempo cada lugar leva para entregar um dado (ordem de grandeza)",
+     "en": "How long each place takes to deliver a piece of data (order of magnitude)"
+    },
+    "colunas": [
+     {
+      "pt": "Onde",
+      "en": "Where"
+     },
+     {
+      "pt": "Tempo típico",
+      "en": "Typical time"
+     },
+     {
+      "pt": "Na oficina",
+      "en": "In the workshop"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "Registrador",
+       "en": "Register"
+      },
+      {
+       "pt": "menos de 1 ns",
+       "en": "under 1 ns"
+      },
+      {
+       "pt": "na mão",
+       "en": "in your hand"
+      }
+     ],
+     [
+      {
+       "pt": "Cache",
+       "en": "Cache"
+      },
+      {
+       "pt": "1 a 10 ns",
+       "en": "1 to 10 ns"
+      },
+      {
+       "pt": "em cima da mesa",
+       "en": "on the desk"
+      }
+     ],
+     [
+      {
+       "pt": "RAM",
+       "en": "RAM"
+      },
+      {
+       "pt": "cerca de 100 ns",
+       "en": "about 100 ns"
+      },
+      {
+       "pt": "no armário do fundo",
+       "en": "in the back cupboard"
+      }
+     ],
+     [
+      {
+       "pt": "Disco (SSD)",
+       "en": "Disk (SSD)"
+      },
+      {
+       "pt": "dezenas de milhares de ns",
+       "en": "tens of thousands of ns"
+      },
+      {
+       "pt": "no depósito do outro lado da rua",
+       "en": "in the storeroom across the street"
+      }
+     ]
+    ]
+   },
+   "conclusao": {
+    "pt": "Uma ida ao armário, três pegadas na mesa.",
+    "en": "One trip to the cupboard, three grabs from the desk."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Por que não fazer o computador só de cache?",
+    "en": "Why not build the computer out of cache alone?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Porque memória rápida é cara e pequena",
+      "en": "Because fast memory is expensive and small"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "A hierarquia junta o melhor dos dois.",
+      "en": "The hierarchy combines the best of both."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque a cache é lenta",
+      "en": "Because the cache is slow"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A cache é a mais rápida depois dos registradores.",
+      "en": "The cache is the fastest after the registers."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque a cache não guarda dados",
+      "en": "Because the cache doesn't store data"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Guarda cópias dos dados.",
+      "en": "It stores copies of the data."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "Ponha cada lugar no seu nível, do mais perto ao mais longe do processador.",
+     "en": "Put each place at its level, from closest to farthest from the processor."
+    }
+   ],
+   "dados": {
+    "legenda": {
+     "pt": "Quanto tempo cada lugar leva para entregar um dado (ordem de grandeza)",
+     "en": "How long each place takes to deliver a piece of data (order of magnitude)"
+    },
+    "colunas": [
+     {
+      "pt": "Onde",
+      "en": "Where"
+     },
+     {
+      "pt": "Tempo típico",
+      "en": "Typical time"
+     },
+     {
+      "pt": "Na oficina",
+      "en": "In the workshop"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "Registrador",
+       "en": "Register"
+      },
+      {
+       "pt": "menos de 1 ns",
+       "en": "under 1 ns"
+      },
+      {
+       "pt": "na mão",
+       "en": "in your hand"
+      }
+     ],
+     [
+      {
+       "pt": "Cache",
+       "en": "Cache"
+      },
+      {
+       "pt": "1 a 10 ns",
+       "en": "1 to 10 ns"
+      },
+      {
+       "pt": "em cima da mesa",
+       "en": "on the desk"
+      }
+     ],
+     [
+      {
+       "pt": "RAM",
+       "en": "RAM"
+      },
+      {
+       "pt": "cerca de 100 ns",
+       "en": "about 100 ns"
+      },
+      {
+       "pt": "no armário do fundo",
+       "en": "in the back cupboard"
+      }
+     ],
+     [
+      {
+       "pt": "Disco (SSD)",
+       "en": "Disk (SSD)"
+      },
+      {
+       "pt": "dezenas de milhares de ns",
+       "en": "tens of thousands of ns"
+      },
+      {
+       "pt": "no depósito do outro lado da rua",
+       "en": "in the storeroom across the street"
+      }
+     ]
+    ]
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "reg",
+      "texto": {
+       "pt": "1º · registrador",
+       "en": "1st · register"
+      }
+     },
+     {
+      "id": "cache",
+      "texto": {
+       "pt": "2º · cache",
+       "en": "2nd · cache"
+      }
+     },
+     {
+      "id": "ram",
+      "texto": {
+       "pt": "3º · RAM",
+       "en": "3rd · RAM"
+      }
+     },
+     {
+      "id": "disco",
+      "texto": {
+       "pt": "4º · disco",
+       "en": "4th · disk"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "O ACC, onde a ALU faz a conta",
+       "en": "ACC, where the ALU does its sums"
+      },
+      "certa": "reg",
+      "fb": {
+       "pt": "O ACC está dentro do processador: é um registrador.",
+       "en": "ACC sits inside the processor: it's a register."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Onde ficam guardadas as fotos quando o computador está desligado",
+       "en": "Where photos are kept while the computer is off"
+      },
+      "certa": "disco",
+      "fb": {
+       "pt": "Só o disco guarda dados sem energia.",
+       "en": "Only the disk keeps data without power."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Cópia rápida dos dados usados há pouco",
+       "en": "A fast copy of recently used data"
+      },
+      "certa": "cache",
+      "fb": {
+       "pt": "Essa é a definição de cache.",
+       "en": "That's the definition of a cache."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A memória principal, onde ficam os programas abertos",
+       "en": "Main memory, where open programs live"
+      },
+      "certa": "ram",
+      "fb": {
+       "pt": "Programas abertos ficam na RAM.",
+       "en": "Open programs live in RAM."
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Quanto mais perto, mais rápido e menor.",
+     "en": "The closer, the faster and smaller."
+    },
+    {
+     "pt": "Só um deles continua com os dados depois de desligar.",
+     "en": "Only one of them keeps the data after power-off."
+    },
+    {
+     "pt": "Exemplo resolvido: ACC → registrador; cópia rápida → cache; programas abertos → RAM; fotos guardadas → disco.",
+     "en": "Worked example: ACC → register; fast copy → cache; open programs → RAM; saved photos → disk."
+    }
+   ],
+   "regra": {
+    "pt": "Hierarquia: registrador, cache, RAM, disco. Mais perto = mais rápido e menor.",
+    "en": "Hierarchy: register, cache, RAM, disk. Closer = faster and smaller."
+   }
+  },
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "A Faísca vai ler 8 dados de dois jeitos: o **mesmo endereço** oito vezes, e **oito endereços diferentes e distantes**. Rode os dois e compare os acertos.",
+     "en": "Faísca will read 8 pieces of data two ways: the **same address** eight times, and **eight different, far-apart addresses**. Run both and compare the hits."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Qual dos dois vai ter mais acertos?",
+     "en": "Which of the two will have more hits?"
+    },
+    "opcoes": [
+     {
+      "pt": "O mesmo endereço",
+      "en": "The same address"
+     },
+     {
+      "pt": "Os endereços distantes",
+      "en": "The far-apart addresses"
+     },
+     {
+      "pt": "Empate",
+      "en": "A tie"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "Repetir o mesmo dado é o caso perfeito para a cache: só a primeira leitura vai ao armário.",
+     "en": "Repeating the same data is the perfect case for a cache: only the first read goes to the cupboard."
+    }
+   },
+   "bancada": {
+    "tipo": "cache",
+    "linhas": 4,
+    "bloco": 4,
+    "rotuloModos": {
+     "pt": "Leituras",
+     "en": "Reads"
+    },
+    "modos": [
+     {
+      "id": "mesmo",
+      "nome": {
+       "pt": "O endereço 5, oito vezes",
+       "en": "Address 5, eight times"
+      },
+      "acessos": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ]
+     },
+     {
+      "id": "longe",
+      "nome": {
+       "pt": "Oito endereços distantes",
+       "en": "Eight far-apart addresses"
+      },
+      "acessos": [
+       3,
+       21,
+       40,
+       58,
+       9,
+       27,
+       46,
+       63
+      ]
+     }
+    ],
+    "metas": [
+     {
+      "texto": {
+       "pt": "Rodar o mesmo endereço",
+       "en": "Run the same address"
+      },
+      "modo": "mesmo"
+     },
+     {
+      "texto": {
+       "pt": "Rodar os endereços distantes",
+       "en": "Run the far-apart addresses"
+      },
+      "modo": "longe"
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 7,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 8,
+      "fb": {
+       "pt": "A primeira leitura é sempre falta: a cache começa vazia.",
+       "en": "The first read is always a miss: the cache starts empty."
+      }
+     }
+    ],
+    "pergunta": {
+     "pt": "Quantos acertos teve a leitura do mesmo endereço?",
+     "en": "How many hits did reading the same address get?"
+    }
+   },
+   "esperarMeta": true,
+   "pistas": [
+    {
+     "pt": "Olhe a tabela de comparação embaixo.",
+     "en": "Look at the comparison table below."
+    },
+    {
+     "pt": "Só a primeira leitura do endereço 5 é falta.",
+     "en": "Only the first read of address 5 is a miss."
+    },
+    {
+     "pt": "Exemplo resolvido: 1 falta e **7** acertos; os distantes dão 0 acertos.",
+     "en": "Worked example: 1 miss and **7** hits; the far-apart ones get 0 hits."
+    }
+   ],
+   "regra": {
+    "pt": "Localidade temporal: o que foi usado agora tende a ser usado de novo logo. A cache aproveita isso.",
+    "en": "Temporal locality: what was used now tends to be used again soon. The cache takes advantage of it."
+   }
+  },
+  {
+   "quem": "quartzo",
+   "pergunta": [
+    {
+     "pt": "O Quartzo faz a conta do tempo. Um acerto custa **1 ns**; uma falta custa 1 ns **mais 100 ns** da RAM. Se 9 de cada 10 leituras acertam, quanto custa uma leitura, **em média**?",
+     "en": "Quartzo does the time math. A hit costs **1 ns**; a miss costs 1 ns **plus 100 ns** from RAM. If 9 out of 10 reads hit, what does a read cost **on average**?"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 11,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 100,
+      "fb": {
+       "pt": "Isso seria sem cache nenhuma.",
+       "en": "That would be with no cache at all."
+      }
+     },
+     {
+      "valor": 1,
+      "fb": {
+       "pt": "Isso só se todas acertassem.",
+       "en": "Only if every read hit."
+      }
+     },
+     {
+      "valor": 10,
+      "fb": {
+       "pt": "Não esqueça o 1 ns que toda leitura paga.",
+       "en": "Don't forget the 1 ns every read pays."
+      }
+     }
+    ],
+    "unidade": "ns"
+   },
+   "pistas": [
+    {
+     "pt": "Toda leitura paga 1 ns. Só as faltas pagam mais 100.",
+     "en": "Every read pays 1 ns. Only misses pay another 100."
+    },
+    {
+     "pt": "1 em cada 10 é falta: 100 ÷ 10 = 10 ns a mais, em média.",
+     "en": "1 in 10 is a miss: 100 ÷ 10 = 10 ns extra, on average."
+    },
+    {
+     "pt": "Exemplo resolvido: 1 + 0,1 × 100 = **11 ns**, contra 101 ns sem cache.",
+     "en": "Worked example: 1 + 0.1 × 100 = **11 ns**, versus 101 ns without a cache."
+    }
+   ],
+   "regra": {
+    "pt": "Tempo médio = tempo do acerto + (taxa de falta × custo da falta).",
+    "en": "Average time = hit time + (miss rate × miss cost)."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "quartzo",
+  "pergunta": [
+   {
+    "pt": "Seu navegador guarda uma cópia das imagens dos sites que você abre. Por que a segunda visita ao mesmo site é mais rápida?",
+    "en": "Your browser keeps a copy of the images from sites you open. Why is the second visit to the same site faster?"
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Porque as imagens vêm da cópia guardada perto, em vez de viajar pela internet de novo: é uma cache",
+      "en": "Because the images come from the copy kept nearby instead of travelling over the internet again: it's a cache"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "A mesma ideia da cache do processador, em outra escala.",
+      "en": "The same idea as the processor's cache, at another scale."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque a internet fica mais rápida à noite",
+      "en": "Because the internet is faster at night"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O motivo é a cópia guardada, a qualquer hora.",
+      "en": "The reason is the saved copy, at any hour."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque o site diminui as imagens",
+      "en": "Because the site shrinks the images"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "As imagens são as mesmas; o que muda é de onde vêm.",
+      "en": "The images are the same; what changes is where they come from."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Onde ficam as imagens depois da primeira visita?",
+    "en": "Where do the images live after the first visit?"
+   },
+   {
+    "pt": "Perto (no seu computador) contra longe (no servidor).",
+    "en": "Nearby (on your computer) versus far away (on the server)."
+   },
+   {
+    "pt": "Exemplo resolvido: é a cache do navegador: acerto = imagem já guardada.",
+    "en": "Worked example: it's the browser cache: a hit = the image was already saved."
+   }
+  ],
+  "regra": {
+   "pt": "Cache é uma ideia geral: guardar perto uma cópia do que é usado de novo.",
+   "en": "Caching is a general idea: keep a nearby copy of what gets used again."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "bison",
+   "pergunta": {
+    "pt": "O que é uma falta (miss) de cache?",
+    "en": "What is a cache miss?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O dado não estava na cache e foi buscado mais longe",
+       "en": "The data wasn't in the cache and was fetched from farther away"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "E uma cópia fica na cache para a próxima vez.",
+       "en": "And a copy stays in the cache for next time."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Um erro que apaga a memória",
+       "en": "An error that wipes memory"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Falta não é erro: é só mais lento.",
+       "en": "A miss isn't an error: it's just slower."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O dado estava na cache",
+       "en": "The data was in the cache"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Isso é acerto.",
+       "en": "That's a hit."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Hierarquia: registrador → cache → RAM → disco (mais perto = mais rápido e menor). Acerto: estava na cache; falta: buscou mais longe e guardou cópia. Tempo médio = acerto + taxa de falta × custo da falta. Localidade temporal: reusar o que acabou de usar.",
+  "en": "Hierarchy: register → cache → RAM → disk (closer = faster and smaller). Hit: it was in the cache; miss: fetched from farther away and a copy kept. Average time = hit + miss rate × miss cost. Temporal locality: reusing what was just used."
+ }
+}

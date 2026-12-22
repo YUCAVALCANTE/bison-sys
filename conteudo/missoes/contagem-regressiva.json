@@ -1,0 +1,554 @@
+{
+ "id": "contagem-regressiva",
+ "mundo": "08",
+ "quem": "faisca",
+ "titulo": {
+  "pt": "Contagem regressiva",
+  "en": "Countdown"
+ },
+ "seo": {
+  "slug": "assembly-rotulos-e-lacos",
+  "titulo": {
+   "pt": "Assembly: rótulos e laços (loops) explicados com uma contagem regressiva",
+   "en": "Assembly: labels and loops explained with a countdown"
+  },
+  "descricao": {
+   "pt": "Aprenda a escrever laços em assembly com rótulos, salto condicional e salto de volta. Monte uma contagem regressiva no processador Sílex-8 e entenda o que o montador faz.",
+   "en": "Learn to write loops in assembly with labels, a conditional jump and a jump back. Build a countdown on the Sílex-8 processor and understand what the assembler does."
+  }
+ },
+ "abertura": {
+  "pt": "A Faísca quer uma contagem regressiva para a inauguração da oficina: 3, 2, 1. “Três OUT e pronto?” “E se fosse de 100?”, pergunta o Bison. “Escreve cem linhas?”",
+  "en": "Faísca wants a countdown for the workshop's opening: 3, 2, 1. “Three OUTs and done?” “What if it were from 100?”, asks Bison. “Write a hundred lines?”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Um **laço** repete um trecho: no fim do trecho, um **JMP** volta para o começo. Para não repetir para sempre, um **JZ** testa a condição de saída. Contar até zero é o laço mais simples.",
+    "en": "A **loop** repeats a section: at the end of it, a **JMP** goes back to the start. To avoid repeating forever, a **JZ** tests the exit condition. Counting down to zero is the simplest loop."
+   },
+   {
+    "pt": "Contar endereços à mão dá erro. No **assembly** escrevemos **rótulos** (laco:, fim:) e o **montador** troca cada nome pelo endereço certo. Se você acrescenta uma linha, ele recalcula tudo.",
+    "en": "Counting addresses by hand is error-prone. In **assembly** we write **labels** (loop:, end:) and the **assembler** replaces each name with the right address. Add a line and it recalculates everything."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Laço (loop)",
+     "en": "Loop"
+    },
+    "def": {
+     "pt": "Trecho que se repete até uma condição mandar sair.",
+     "en": "A section that repeats until a condition says to leave."
+    },
+    "dia": {
+     "pt": "Dar voltas na quadra até completar 5.",
+     "en": "Walking around the block until you've done 5 laps."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Rótulo",
+     "en": "Label"
+    },
+    "def": {
+     "pt": "Um nome para um endereço. O montador troca o nome pelo número.",
+     "en": "A name for an address. The assembler swaps the name for the number."
+    },
+    "maquina": {
+     "pt": "laco: OUT → laco vale 1.",
+     "en": "loop: OUT → loop is 1."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Montador (assembler)",
+     "en": "Assembler"
+    },
+    "def": {
+     "pt": "Programa que traduz assembly (LDA n) para os bytes da máquina.",
+     "en": "A program that translates assembly (LDA n) into machine bytes."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "O laço da contagem, de dentro para fora.",
+    "en": "The countdown loop, inside out."
+   },
+   "passos": [
+    {
+     "pt": "**laco: OUT** mostra o ACC.",
+     "en": "**loop: OUT** outputs ACC."
+    },
+    {
+     "pt": "**SUB um** tira 1. Se deu zero, Z acende.",
+     "en": "**SUB one** takes 1 away. If it's zero, Z lights."
+    },
+    {
+     "pt": "**JZ fim** sai do laço quando Z = 1; senão **JMP laco** volta.",
+     "en": "**JZ end** leaves the loop when Z = 1; otherwise **JMP loop** goes back."
+    }
+   ],
+   "conclusao": {
+    "pt": "Seis linhas contam de qualquer número: só muda o DB.",
+    "en": "Six lines count down from any number: only the DB changes."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "O que impede o laço de rodar para sempre?",
+    "en": "What stops the loop from running forever?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O JZ que sai quando a conta chega a zero",
+      "en": "The JZ that leaves when the count reaches zero"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "É a condição de saída.",
+      "en": "It's the exit condition."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O JMP laco",
+      "en": "The JMP loop"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O JMP é quem faz voltar, não quem faz sair.",
+      "en": "JMP is what goes back, not what leaves."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O rótulo fim",
+      "en": "The end label"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O rótulo só dá nome a um endereço.",
+      "en": "The label only names an address."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "No programa da contagem, **laco:** está na segunda linha (endereço 1). Em que byte o montador transforma **JMP laco**?",
+     "en": "In the countdown program, **loop:** is on the second line (address 1). Into which byte does the assembler turn **JMP loop**?"
+    }
+   ],
+   "dados": {
+    "legenda": {
+     "pt": "A tabela de opcodes da Sílex-8, pregada na parede",
+     "en": "The Sílex-8 opcode table, pinned to the wall"
+    },
+    "colunas": [
+     {
+      "pt": "Opcode",
+      "en": "Opcode"
+     },
+     {
+      "pt": "Nome",
+      "en": "Name"
+     },
+     {
+      "pt": "O que faz",
+      "en": "What it does"
+     }
+    ],
+    "linhas": [
+     [
+      "0001 (1)",
+      "LDA a",
+      {
+       "pt": "carrega no ACC o valor do endereço a",
+       "en": "loads the value at address a into ACC"
+      }
+     ],
+     [
+      "0010 (2)",
+      "ADD a",
+      {
+       "pt": "soma ao ACC o valor do endereço a",
+       "en": "adds the value at address a to ACC"
+      }
+     ],
+     [
+      "0011 (3)",
+      "SUB a",
+      {
+       "pt": "subtrai do ACC o valor do endereço a",
+       "en": "subtracts the value at address a from ACC"
+      }
+     ],
+     [
+      "0100 (4)",
+      "STA a",
+      {
+       "pt": "guarda o ACC no endereço a",
+       "en": "stores ACC at address a"
+      }
+     ],
+     [
+      "0101 (5)",
+      "LDI n",
+      {
+       "pt": "põe o número n (0 a 15) no ACC",
+       "en": "puts the number n (0 to 15) in ACC"
+      }
+     ],
+     [
+      "0110 (6)",
+      "JMP a",
+      {
+       "pt": "pula para o endereço a",
+       "en": "jumps to address a"
+      }
+     ],
+     [
+      "0111 (7)",
+      "JZ a",
+      {
+       "pt": "pula para a se o último resultado foi zero",
+       "en": "jumps to a if the last result was zero"
+      }
+     ],
+     [
+      "1110 (14)",
+      "OUT",
+      {
+       "pt": "escreve o ACC na fita de saída",
+       "en": "writes ACC to the output tape"
+      }
+     ],
+     [
+      "1111 (15)",
+      "HLT",
+      {
+       "pt": "para a máquina",
+       "en": "halts the machine"
+      }
+     ]
+    ]
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "61: opcode 6 (JMP) e endereço 1",
+       "en": "61: opcode 6 (JMP) and address 1"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "O rótulo virou o número do endereço.",
+       "en": "The label became the address number."
+      }
+     },
+     {
+      "texto": {
+       "pt": "6 seguido das letras “laco”",
+       "en": "6 followed by the letters “loop”"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A máquina só entende bytes: o nome some na montagem.",
+       "en": "The machine only understands bytes: the name disappears during assembly."
+      }
+     },
+     {
+      "texto": {
+       "pt": "60: o laço começa no 0",
+       "en": "60: the loop starts at 0"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "No endereço 0 está o LDA n, antes do laço.",
+       "en": "Address 0 holds LDA n, before the loop."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O rótulo vale o endereço da linha onde ele aparece.",
+     "en": "A label is worth the address of the line where it appears."
+    },
+    {
+     "pt": "JMP é o opcode 6.",
+     "en": "JMP is opcode 6."
+    },
+    {
+     "pt": "Exemplo resolvido: JMP laco = JMP 1 = **61**.",
+     "en": "Worked example: JMP loop = JMP 1 = **61**."
+    }
+   ],
+   "regra": {
+    "pt": "O montador troca cada rótulo pelo endereço da linha marcada.",
+    "en": "The assembler replaces each label with the address of the marked line."
+   }
+  },
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "Rode a contagem e acompanhe as voltas do laço.",
+     "en": "Run the countdown and follow the loop's laps."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "O 0 vai aparecer na fita?",
+     "en": "Will the 0 appear on the tape?"
+    },
+    "opcoes": [
+     {
+      "pt": "Sim, a contagem termina em 0",
+      "en": "Yes, the count ends at 0"
+     },
+     {
+      "pt": "Não, termina em 1",
+      "en": "No, it ends at 1"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Depois de mostrar 1, SUB deixa 0 e o JZ sai antes do próximo OUT.",
+     "en": "After showing 1, SUB leaves 0 and JZ leaves before the next OUT."
+    }
+   },
+   "bancada": {
+    "tipo": "maquina",
+    "asm": "      LDA n\nlaco: OUT        ; mostra o número\n      SUB um\n      JZ fim     ; chegou a zero? sai do laço\n      JMP laco   ; senão, volta\nfim:  HLT\nn:    DB 3\num:   DB 1",
+    "metas": [
+     {
+      "texto": {
+       "pt": "Primeira volta: sai 3",
+       "en": "First lap: 3 comes out"
+      },
+      "cond": {
+       "saida": [
+        3
+       ]
+      }
+     },
+     {
+      "texto": {
+       "pt": "Segunda volta: sai 2",
+       "en": "Second lap: 2 comes out"
+      },
+      "cond": {
+       "saida": [
+        3,
+        2
+       ]
+      }
+     },
+     {
+      "texto": {
+       "pt": "Terceira volta e saída do laço",
+       "en": "Third lap and leaving the loop"
+      },
+      "cond": {
+       "saida": [
+        3,
+        2,
+        1
+       ],
+       "parada": true
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Use Uma instrução e veja o PC voltar para 1 a cada JMP.",
+     "en": "Use One instruction and watch the PC go back to 1 at each JMP."
+    },
+    {
+     "pt": "Observe o Z depois de cada SUB.",
+     "en": "Watch Z after each SUB."
+    },
+    {
+     "pt": "Exemplo resolvido: a fita fica 3, 2, 1 e a máquina para no HLT.",
+     "en": "Worked example: the tape reads 3, 2, 1 and the machine halts at HLT."
+    }
+   ],
+   "regra": {
+    "pt": "Laço = corpo + teste de saída (JZ) + volta (JMP).",
+    "en": "Loop = body + exit test (JZ) + jump back (JMP)."
+   }
+  },
+  {
+   "quem": "quartzo",
+   "pergunta": [
+    {
+     "pt": "O Quartzo quer a contagem a partir de **5**. Mude o mínimo possível.",
+     "en": "Quartzo wants the countdown from **5**. Change as little as possible."
+    }
+   ],
+   "bancada": {
+    "tipo": "maquina",
+    "editavel": true,
+    "asm": "      LDA n\nlaco: OUT        ; mostra o número\n      SUB um\n      JZ fim     ; chegou a zero? sai do laço\n      JMP laco   ; senão, volta\nfim:  HLT\nn:    DB 3\num:   DB 1",
+    "solucao": "      LDA n\nlaco: OUT        ; mostra o número\n      SUB um\n      JZ fim     ; chegou a zero? sai do laço\n      JMP laco   ; senão, volta\nfim:  HLT\nn:    DB 5\num:   DB 1",
+    "metas": [
+     {
+      "texto": {
+       "pt": "Fazer a fita mostrar 5, 4, 3, 2, 1",
+       "en": "Make the tape show 5, 4, 3, 2, 1"
+      },
+      "cond": {
+       "saida": [
+        5,
+        4,
+        3,
+        2,
+        1
+       ],
+       "parada": true
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "O laço não precisa mudar.",
+     "en": "The loop doesn't need to change."
+    },
+    {
+     "pt": "De onde vem o número inicial?",
+     "en": "Where does the starting number come from?"
+    },
+    {
+     "pt": "Exemplo resolvido: troque **n: DB 3** por **n: DB 5**.",
+     "en": "Worked example: change **n: DB 3** to **n: DB 5**."
+    }
+   ],
+   "regra": {
+    "pt": "Um bom laço separa o dado (quantas vezes) do código (o que repetir).",
+    "en": "A good loop separates the data (how many times) from the code (what to repeat)."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "quartzo",
+  "pergunta": [
+   {
+    "pt": "Agora de **2 em 2**, a partir de 8: a fita deve mostrar 8, 6, 4, 2.",
+    "en": "Now in steps of **2**, from 8: the tape should show 8, 6, 4, 2."
+   }
+  ],
+  "bancada": {
+   "tipo": "maquina",
+   "editavel": true,
+   "asm": "      LDA n\nlaco: OUT        ; mostra o número\n      SUB um\n      JZ fim     ; chegou a zero? sai do laço\n      JMP laco   ; senão, volta\nfim:  HLT\nn:    DB 3\num:   DB 1",
+   "solucao": "      LDA n\nlaco: OUT        ; mostra o número\n      SUB um\n      JZ fim     ; chegou a zero? sai do laço\n      JMP laco   ; senão, volta\nfim:  HLT\nn:    DB 8\num:   DB 2",
+   "metas": [
+    {
+     "texto": {
+      "pt": "Fazer a fita mostrar 8, 6, 4, 2",
+      "en": "Make the tape show 8, 6, 4, 2"
+     },
+     "cond": {
+      "saida": [
+       8,
+       6,
+       4,
+       2
+      ],
+      "parada": true
+     }
+    }
+   ]
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "Dois números mudam: o inicial e o passo.",
+    "en": "Two numbers change: the start and the step."
+   },
+   {
+    "pt": "O laço sai quando a conta dá 0: 8, 6, 4, 2, 0 funciona.",
+    "en": "The loop leaves when the count hits 0: 8, 6, 4, 2, 0 works."
+   },
+   {
+    "pt": "Exemplo resolvido: **n: DB 8** e **um: DB 2** (o nome do rótulo não importa para a máquina).",
+    "en": "Worked example: **n: DB 8** and **one: DB 2** (the label's name doesn't matter to the machine)."
+   }
+  ],
+  "regra": {
+   "pt": "Mudar o passo de um laço é mudar o valor subtraído a cada volta.",
+   "en": "Changing a loop's step means changing the value subtracted each lap."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "faisca",
+   "pergunta": {
+    "pt": "Para que servem os rótulos no assembly?",
+    "en": "What are labels for in assembly?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Para dar nomes aos endereços, que o montador troca pelos números",
+       "en": "To give names to addresses, which the assembler swaps for numbers"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Assim você não conta endereço à mão.",
+       "en": "So you don't count addresses by hand."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Para a máquina ler nomes",
+       "en": "So the machine can read names"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A máquina só vê bytes.",
+       "en": "The machine only sees bytes."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Para comentar o código",
+       "en": "To comment the code"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Comentário é o que vem depois do “;”.",
+       "en": "A comment is what comes after the “;”."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Laço: corpo + teste de saída (JZ) + volta (JMP). Rótulo = nome de um endereço; o montador troca pelo número. Separe o dado (DB) do código para mudar o laço sem reescrevê-lo.",
+  "en": "Loop: body + exit test (JZ) + jump back (JMP). Label = name of an address; the assembler swaps it for the number. Keep data (DB) separate from code so you can change the loop without rewriting it."
+ }
+}

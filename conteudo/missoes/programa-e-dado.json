@@ -1,0 +1,627 @@
+{
+ "id": "programa-e-dado",
+ "mundo": "06",
+ "quem": "faisca",
+ "titulo": {
+  "pt": "Programa é dado",
+  "en": "Programs are data"
+ },
+ "seo": {
+  "slug": "programa-armazenado-von-neumann",
+  "titulo": {
+   "pt": "Programa armazenado (arquitetura de von Neumann): instruções e dados na mesma memória",
+   "en": "Stored program (von Neumann architecture): instructions and data in the same memory"
+  },
+  "descricao": {
+   "pt": "Entenda a ideia de programa armazenado: instruções e dados ficam na mesma memória e são só bytes. Veja o que acontece quando a máquina executa um dado ou altera o próprio programa.",
+   "en": "Understand the stored-program idea: instructions and data live in the same memory and are just bytes. See what happens when the machine runs data or changes its own program."
+  }
+ },
+ "abertura": {
+  "pt": "A Faísca olha a memória e fica confusa: “O endereço 14 guarda **1E**. Isso é o número 30 ou a instrução LDA 14?” O Quartzo responde com outra pergunta: “Quem decide?”",
+  "en": "Faísca looks at memory and gets confused: “Address 14 holds **1E**. Is that the number 30 or the instruction LDA 14?” Quartzo answers with another question: “Who decides?”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Na Sílex-8, como nos computadores de hoje, **instruções e dados moram na mesma memória**. Um byte não sabe o que é. Ele vira instrução quando o **PC** aponta para ele e vira dado quando uma instrução como LDA o lê.",
+    "en": "On the Sílex-8, as on today's computers, **instructions and data live in the same memory**. A byte doesn't know what it is. It becomes an instruction when the **PC** points at it and becomes data when an instruction like LDA reads it."
+   },
+   {
+    "pt": "Essa é a ideia do **programa armazenado** (arquitetura de von Neumann). Ela permite carregar programas novos sem trocar fios, mas também permite que um programa **escreva em cima de si mesmo** ou que a máquina tente executar um número.",
+    "en": "That's the **stored-program** idea (von Neumann architecture). It lets you load new programs without rewiring, but it also lets a program **write over itself** or the machine try to run a number."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Programa armazenado",
+     "en": "Stored program"
+    },
+    "def": {
+     "pt": "O programa fica na memória, como os dados, e pode ser trocado sem mexer nos fios.",
+     "en": "The program lives in memory, like the data, and can be swapped without touching the wiring."
+    },
+    "dia": {
+     "pt": "Uma receita escrita no mesmo caderno das listas de compras.",
+     "en": "A recipe written in the same notebook as the shopping lists."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Contador de programa (PC)",
+     "en": "Program counter (PC)"
+    },
+    "def": {
+     "pt": "O registrador que guarda o endereço da próxima instrução.",
+     "en": "The register holding the address of the next instruction."
+    },
+    "maquina": {
+     "pt": "Começa em 0 e anda de 1 em 1.",
+     "en": "Starts at 0 and moves one by one."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "O byte **1E** no endereço 3.",
+    "en": "The byte **1E** at address 3."
+   },
+   "passos": [
+    {
+     "pt": "Se o PC chega em 3, a máquina lê 1E como instrução: **LDA 14**.",
+     "en": "If the PC reaches 3, the machine reads 1E as an instruction: **LDA 14**."
+    },
+    {
+     "pt": "Se outra instrução faz LDA 3, o ACC recebe o **número 30** (1E em hexadecimal).",
+     "en": "If another instruction does LDA 3, ACC receives the **number 30** (1E in hexadecimal)."
+    }
+   ],
+   "conclusao": {
+    "pt": "O mesmo byte, dois papéis. Quem decide é o **jeito como ele é usado**.",
+    "en": "The same byte, two roles. What decides is **how it's used**."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "O que faz um byte ser executado como instrução?",
+    "en": "What makes a byte get executed as an instruction?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O PC apontar para o endereço dele",
+      "en": "The PC pointing at its address"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: a máquina executa o que estiver onde o PC aponta.",
+      "en": "Right: the machine runs whatever is where the PC points."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Ter um opcode válido",
+      "en": "Having a valid opcode"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Quase todo byte tem um opcode válido; isso não decide nada.",
+      "en": "Almost every byte has a valid opcode; that decides nothing."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Estar nos primeiros endereços",
+      "en": "Being in the first addresses"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Instruções podem estar em qualquer lugar; dados também.",
+      "en": "Instructions can be anywhere; so can data."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "O programa tem só três instruções, mas a Faísca esqueceu o **HLT**. Rode e veja o que acontece quando o PC passa do fim e chega nos dados.",
+     "en": "The program has only three instructions, but Faísca forgot the **HLT**. Run it and see what happens when the PC goes past the end and reaches the data."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "O que a máquina faz depois de OUT, sem HLT?",
+     "en": "What does the machine do after OUT, with no HLT?"
+    },
+    "opcoes": [
+     {
+      "pt": "Para sozinha",
+      "en": "It stops on its own"
+     },
+     {
+      "pt": "Continua e executa o que vier na memória",
+      "en": "It carries on and runs whatever comes next in memory"
+     },
+     {
+      "pt": "Volta ao começo",
+      "en": "It goes back to the start"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "Ela não sabe onde o programa acaba: segue lendo bytes como instruções.",
+     "en": "It doesn't know where the program ends: it keeps reading bytes as instructions."
+    }
+   },
+   "bancada": {
+    "tipo": "maquina",
+    "programa": [
+     31,
+     224,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     224,
+     240
+    ],
+    "dados": [
+     14,
+     15
+    ],
+    "botoes": [
+     "instrucao",
+     "rodar"
+    ],
+    "metas": [
+     {
+      "texto": {
+       "pt": "Ver o 240 do endereço 15 na fita",
+       "en": "See the 240 from address 15 on the tape"
+      },
+      "cond": {
+       "saida": [
+        240
+       ]
+      }
+     },
+     {
+      "texto": {
+       "pt": "Acompanhar até o PC passar pelo endereço 14, onde está um dado",
+       "en": "Follow along until the PC passes address 14, where a piece of data lives"
+      },
+      "cond": {
+       "pc": 15
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ver a máquina executar os dados e parar",
+       "en": "Watch the machine run the data and halt"
+      },
+      "cond": {
+       "saida": [
+        240,
+        240
+       ],
+       "parada": true
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O dado 224 (E0) foi executado como OUT e o 240 (F0) como HLT",
+       "en": "Data 224 (E0) ran as OUT and 240 (F0) as HLT"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso. Ninguém avisou a máquina que aquilo era número; por sorte, F0 é HLT.",
+       "en": "Right. Nobody told the machine those were numbers; luckily, F0 is HLT."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nada: a máquina pula os dados",
+       "en": "Nothing: the machine skips the data"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ela não sabe o que é dado. Por isso a fita ganhou um 240 a mais.",
+       "en": "It can't tell what's data. That's why the tape got an extra 240."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A máquina quebrou",
+       "en": "The machine broke"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ela fez exatamente o que os bytes mandavam.",
+       "en": "It did exactly what the bytes said."
+      }
+     }
+    ],
+    "pergunta": {
+     "pt": "Por que a fita mostrou 240 duas vezes?",
+     "en": "Why did the tape show 240 twice?"
+    }
+   },
+   "esperarMeta": true,
+   "pistas": [
+    {
+     "pt": "Depois do OUT, o PC continua: 3, 4, 5… os bytes 00 são NOP (não fazem nada).",
+     "en": "After OUT, the PC carries on: 3, 4, 5… the 00 bytes are NOP (do nothing)."
+    },
+    {
+     "pt": "No endereço 14 está 224 = E0. Leia como instrução: opcode E, sem operando.",
+     "en": "At address 14 there's 224 = E0. Read it as an instruction: opcode E, no operand."
+    },
+    {
+     "pt": "Exemplo resolvido: E0 = OUT (escreve o ACC, ainda 240, de novo); F0 = HLT. Por isso saiu 240 duas vezes e a máquina parou.",
+     "en": "Worked example: E0 = OUT (writes ACC, still 240, again); F0 = HLT. That's why 240 came out twice and the machine halted."
+    }
+   ],
+   "concluir": {
+    "pt": "Por isso todo programa termina com HLT (ou com um laço de propósito): sem ele, a máquina executa o que encontrar.",
+    "en": "That's why every program ends with HLT (or a deliberate loop): without it, the machine runs whatever it finds."
+   },
+   "regra": {
+    "pt": "A máquina executa o que estiver onde o PC aponta, seja instrução ou dado. Sempre termine com HLT.",
+    "en": "The machine runs whatever is where the PC points, instruction or data. Always end with HLT."
+   }
+  },
+  {
+   "quem": "quartzo",
+   "pergunta": [
+    {
+     "pt": "Agora de propósito: este programa **muda a própria instrução**. O endereço 4 começa com OUT; o programa troca esse byte antes de chegar lá. Rode e descubra o que sai.",
+     "en": "Now on purpose: this program **changes its own instruction**. Address 4 starts with OUT; the program replaces that byte before getting there. Run it and find out what comes out."
+    }
+   ],
+   "bancada": {
+    "tipo": "maquina",
+    "asm": "LDA 15\nSTA 4\nLDI 9\nOUT\nOUT\nHLT\nORG 15\nDB 240",
+    "botoes": [
+     "instrucao",
+     "rodar"
+    ],
+    "metas": [
+     {
+      "texto": {
+       "pt": "Ver o byte do endereço 4 mudar",
+       "en": "See the byte at address 4 change"
+      },
+      "cond": {
+       "mem": {
+        "4": 240
+       }
+      }
+     },
+     {
+      "texto": {
+       "pt": "Rodar até parar",
+       "en": "Run until it halts"
+      },
+      "cond": {
+       "parada": true
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 1,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 2,
+      "fb": {
+       "pt": "Eram dois OUT no começo, mas o segundo virou HLT antes de ser executado.",
+       "en": "There were two OUTs at first, but the second turned into HLT before it ran."
+      }
+     }
+    ],
+    "pergunta": {
+     "pt": "Quantos números saíram na fita?",
+     "en": "How many numbers came out on the tape?"
+    }
+   },
+   "esperarMeta": true,
+   "pistas": [
+    {
+     "pt": "O endereço 15 guarda 240 = F0. Leia como instrução.",
+     "en": "Address 15 holds 240 = F0. Read it as an instruction."
+    },
+    {
+     "pt": "STA 4 escreve F0 (HLT) por cima do segundo OUT.",
+     "en": "STA 4 writes F0 (HLT) over the second OUT."
+    },
+    {
+     "pt": "Exemplo resolvido: sai **um** 9 e a máquina para no HLT novo.",
+     "en": "Worked example: **one** 9 comes out and the machine halts on the new HLT."
+    }
+   ],
+   "regra": {
+    "pt": "Escrever na memória pode mudar o programa, porque o programa está na memória.",
+    "en": "Writing to memory can change the program, because the program is in memory."
+   }
+  },
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "O Bison quer carregar um programa novo na Sílex-8. Na máquina antiga da oficina, de fios e tomadas, isso levava uma tarde. Por que na Sílex-8 basta escrever bytes na memória?",
+     "en": "Bison wants to load a new program into the Sílex-8. On the workshop's old machine, with wires and plugs, that took an afternoon. Why does writing bytes to memory do it on the Sílex-8?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Porque o programa é guardado na memória como dado: trocar o programa é trocar bytes",
+       "en": "Because the program is stored in memory as data: changing the program means changing bytes"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Essa é a grande ideia do programa armazenado.",
+       "en": "That's the big idea of the stored program."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque a Sílex-8 tem um fio para cada programa",
+       "en": "Because the Sílex-8 has a wire for every program"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "É o contrário: os fios são os mesmos, só os bytes mudam.",
+       "en": "It's the opposite: the wires stay the same, only the bytes change."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Porque a ALU aprende sozinha",
+       "en": "Because the ALU learns on its own"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A ALU só calcula; quem muda é o conteúdo da memória.",
+       "en": "The ALU only computes; what changes is memory's content."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Onde ficam as instruções na Sílex-8?",
+     "en": "Where do instructions live on the Sílex-8?"
+    },
+    {
+     "pt": "Na mesma memória dos números.",
+     "en": "In the same memory as the numbers."
+    },
+    {
+     "pt": "Exemplo resolvido: programa armazenado → programa é dado → trocar programa = escrever bytes.",
+     "en": "Worked example: stored program → program is data → changing the program = writing bytes."
+    }
+   ],
+   "regra": {
+    "pt": "Programa armazenado: trocar de programa é escrever outros bytes na memória, sem mexer nos fios.",
+    "en": "Stored program: switching programs means writing other bytes to memory, without touching the wiring."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "quartzo",
+  "pergunta": [
+   {
+    "pt": "Desafio do Quartzo: o programa pula para o endereço 10 e lá deve **carregar o 7 do endereço 15**. Mas você só pode escrever um **número** no endereço 10 (com DB). Que número, executado como instrução, faz LDA 15?",
+    "en": "Quartzo's challenge: the program jumps to address 10, and there it must **load the 7 from address 15**. But you may only write a **number** at address 10 (with DB). Which number, run as an instruction, does LDA 15?"
+   }
+  ],
+  "dados": {
+   "legenda": {
+    "pt": "A tabela de opcodes da Sílex-8, pregada na parede",
+    "en": "The Sílex-8 opcode table, pinned to the wall"
+   },
+   "colunas": [
+    {
+     "pt": "Opcode",
+     "en": "Opcode"
+    },
+    {
+     "pt": "Nome",
+     "en": "Name"
+    },
+    {
+     "pt": "O que faz",
+     "en": "What it does"
+    }
+   ],
+   "linhas": [
+    [
+     "0001 (1)",
+     "LDA a",
+     {
+      "pt": "carrega no ACC o valor do endereço a",
+      "en": "loads the value at address a into ACC"
+     }
+    ],
+    [
+     "0010 (2)",
+     "ADD a",
+     {
+      "pt": "soma ao ACC o valor do endereço a",
+      "en": "adds the value at address a to ACC"
+     }
+    ],
+    [
+     "0011 (3)",
+     "SUB a",
+     {
+      "pt": "subtrai do ACC o valor do endereço a",
+      "en": "subtracts the value at address a from ACC"
+     }
+    ],
+    [
+     "0100 (4)",
+     "STA a",
+     {
+      "pt": "guarda o ACC no endereço a",
+      "en": "stores ACC at address a"
+     }
+    ],
+    [
+     "0101 (5)",
+     "LDI n",
+     {
+      "pt": "põe o número n (0 a 15) no ACC",
+      "en": "puts the number n (0 to 15) in ACC"
+     }
+    ],
+    [
+     "0110 (6)",
+     "JMP a",
+     {
+      "pt": "pula para o endereço a",
+      "en": "jumps to address a"
+     }
+    ],
+    [
+     "0111 (7)",
+     "JZ a",
+     {
+      "pt": "pula para a se o último resultado foi zero",
+      "en": "jumps to a if the last result was zero"
+     }
+    ],
+    [
+     "1110 (14)",
+     "OUT",
+     {
+      "pt": "escreve o ACC na fita de saída",
+      "en": "writes ACC to the output tape"
+     }
+    ],
+    [
+     "1111 (15)",
+     "HLT",
+     {
+      "pt": "para a máquina",
+      "en": "halts the machine"
+     }
+    ]
+   ]
+  },
+  "bancada": {
+   "tipo": "maquina",
+   "editavel": true,
+   "asm": "JMP 10\nORG 10\nDB 0      ; troque o 0 pelo número certo\nOUT\nHLT\nORG 15\nDB 7",
+   "solucao": "JMP 10\nORG 10\nDB 31\nOUT\nHLT\nORG 15\nDB 7",
+   "metas": [
+    {
+     "texto": {
+      "pt": "Fazer a fita mostrar 7",
+      "en": "Make the tape show 7"
+     },
+     "cond": {
+      "saida": [
+       7
+      ]
+     }
+    }
+   ]
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "LDA 15 em bits: opcode 0001, operando 1111.",
+    "en": "LDA 15 in bits: opcode 0001, operand 1111."
+   },
+   {
+    "pt": "0001 1111 em hexadecimal é 1F. Quanto vale 1F em decimal?",
+    "en": "0001 1111 in hexadecimal is 1F. What is 1F in decimal?"
+   },
+   {
+    "pt": "Exemplo resolvido: 1F = 16 + 15 = **31**. Escreva DB 31.",
+    "en": "Worked example: 1F = 16 + 15 = **31**. Write DB 31."
+   }
+  ],
+  "regra": {
+   "pt": "Saltar para um dado faz a máquina executá-lo como instrução.",
+   "en": "Jumping to data makes the machine run it as an instruction."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "faisca",
+   "pergunta": {
+    "pt": "Onde a Sílex-8 guarda o programa?",
+    "en": "Where does the Sílex-8 keep its program?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Na mesma memória dos dados",
+       "en": "In the same memory as the data"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Programa armazenado.",
+       "en": "Stored program."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nos fios",
+       "en": "In the wires"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Isso era nas máquinas antigas, antes do programa armazenado.",
+       "en": "That was on old machines, before the stored program."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Na ALU",
+       "en": "In the ALU"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A ALU só calcula.",
+       "en": "The ALU only computes."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Programa armazenado (von Neumann): instruções e dados na mesma memória, todos bytes. Um byte vira instrução quando o PC aponta para ele. Sem HLT, a máquina executa o que encontrar. Escrever na memória pode mudar o próprio programa.",
+  "en": "Stored program (von Neumann): instructions and data in the same memory, all bytes. A byte becomes an instruction when the PC points at it. Without HLT, the machine runs whatever it finds. Writing to memory can change the program itself."
+ }
+}

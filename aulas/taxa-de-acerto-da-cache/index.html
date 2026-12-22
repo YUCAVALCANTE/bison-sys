@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Taxa de acerto da cache e conjunto de trabalho: quando os dados não cabem · Bison.sys</title>
+<meta name="description" content="Calcule a taxa de acerto da cache e veja o que acontece quando o conjunto de dados que o programa usa não cabe nela: a taxa despenca e o tempo médio dispara.">
+<link rel="canonical" href="https://yucavalcante.com/bison-sys/aulas/taxa-de-acerto-da-cache/">
+<meta name="theme-color" content="#3B2416">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Taxa de acerto da cache e conjunto de trabalho: quando os dados não cabem">
+<meta property="og:description" content="Calcule a taxa de acerto da cache e veja o que acontece quando o conjunto de dados que o programa usa não cabe nela: a taxa despenca e o tempo médio dispara.">
+<meta property="og:url" content="https://yucavalcante.com/bison-sys/aulas/taxa-de-acerto-da-cache/">
+<meta property="og:image" content="https://yucavalcante.com/bison-sys/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Taxa de acerto da cache e conjunto de trabalho: quando os dados não cabem",
+  "description": "Calcule a taxa de acerto da cache e veja o que acontece quando o conjunto de dados que o programa usa não cabe nela: a taxa despenca e o tempo médio dispara.",
+  "url": "https://yucavalcante.com/bison-sys/aulas/taxa-de-acerto-da-cache/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Taxa de acerto",
+   "Conjunto de trabalho"
+  ],
+  "image": "https://yucavalcante.com/bison-sys/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de arquitetura de computadores grátis · Bison.sys",
+   "url": "https://yucavalcante.com/bison-sys/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Bison.sys",
+    "item": "https://yucavalcante.com/bison-sys/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Taxa de acerto da cache e conjunto de trabalho",
+    "item": "https://yucavalcante.com/bison-sys/aulas/taxa-de-acerto-da-cache/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Bison<em>.sys</em></span></a>
+    <a class="b-jogar" href="../../#/missao/a-taxa-de-acerto">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Bison.sys</a> › <a href="../../ementa/#ementa">Mundo 09 · <span lang="en">Hierarchy</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 09 · Perto e longe</p>
+    <h1>Taxa de acerto da cache e conjunto de trabalho: quando os dados não cabem</h1>
+    <p class="lead">Calcule a taxa de acerto da cache e veja o que acontece quando o conjunto de dados que o programa usa não cabe nela: a taxa despenca e o tempo médio dispara.</p>
+    <p><a class="cta" href="../../#/missao/a-taxa-de-acerto">Praticar esta aula jogando: “A taxa de acerto”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p><strong>Taxa de acerto</strong> = acertos ÷ leituras. 6 acertos em 8 leituras dão 75%. Ela decide o tempo médio: com falta custando 100 vezes mais, cada ponto percentual conta.</p>
+      <p>O <strong>conjunto de trabalho</strong> é o que o programa usa repetidamente. Se cabe na cache, depois da primeira volta tudo acerta. Se não cabe, cada bloco expulsa outro que logo será necessário, e a taxa pode cair a <strong>zero</strong>.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Taxa de acerto</dt><dd><p>Fração das leituras que encontram o dado na cache.</p></dd></div>
+        <div class="termo"><dt>Conjunto de trabalho</dt><dd><p>Os dados que o programa usa repetidamente num trecho.</p><p class="ex"><span>No dia a dia:</span> As ferramentas que você usa no conserto de hoje.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Cache de 4 linhas. Um laço lê um endereço de cada bloco, três voltas.</p>
+      <ol>
+        <li>4 blocos: 1ª volta só faltas (4); 2ª e 3ª só acertos (8). Taxa 8 ÷ 12 ≈ 67%.</li>
+        <li>8 blocos: dois disputam cada linha. Cada leitura expulsa o próximo da volta. Taxa <strong>0%</strong>.</li>
+      </ol>
+      <p class="conclusao">Dobrar os dados pode zerar os acertos.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Taxa de acerto = acertos ÷ leituras. Conjunto de trabalho = o que o programa reusa. Se cabe na cache, quase tudo acerta; se não cabe, a taxa pode ir a zero. Tempo médio = 1 + taxa de falta × custo da falta.</p>
+      <ul>
+        <li>Taxa de acerto = acertos ÷ leituras.</li>
+        <li>Se o conjunto de trabalho não cabe na cache, a taxa de acerto despenca.</li>
+        <li>Pouca diferença na taxa de acerto vira muita diferença no tempo.</li>
+        <li>Cache maior (ou mais níveis) faz caber um conjunto de trabalho maior.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de mexer na bancada você faz uma previsão e diz o quanto tem certeza. Depois acende lâmpadas, encaixa portas ou soma coluna por coluna, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/missao/a-taxa-de-acerto">Jogar “A taxa de acerto”</a> <a class="cta fantasma" href="../../">Abrir a oficina do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Cache hit rate and working set: when the data doesn&#x27;t fit</summary>
+      <div>
+        <p>Compute the cache hit rate and see what happens when the set of data a program uses doesn&#x27;t fit in it: the rate collapses and average time shoots up.</p>
+        <p><strong>Hit rate</strong> = hits ÷ reads. 6 hits in 8 reads give 75%. It decides the average time: with a miss costing 100 times more, every percentage point counts.</p>
+        <p>The <strong>working set</strong> is what a program uses repeatedly. If it fits in the cache, after the first pass everything hits. If not, each block evicts another that will soon be needed, and the rate can drop to <strong>zero</strong>.</p>
+        <p class="regra">Hit rate = hits ÷ reads. Working set = what the program reuses. If it fits in the cache, almost everything hits; if not, the rate can drop to zero. Average time = 1 + miss rate × miss cost.</p>
+        <p><a href="../../?lang=en#/missao/a-taxa-de-acerto">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Bison.sys</h2>
+      <ol>
+        <li><a href="../numeros-binarios/">Mundo 01 · Números binários</a></li>
+        <li><a href="../binario-decimal-hexadecimal/">Mundo 01 · Converter binário, decimal e hexadecimal</a></li>
+        <li><a href="../tabela-ascii/">Mundo 01 · Tabela ASCII</a></li>
+        <li><a href="../portas-logicas-and-or/">Mundo 02 · Portas lógicas E (AND) e OU (OR)</a></li>
+        <li><a href="../porta-not-nand-xor/">Mundo 02 · Portas lógicas NOT, NAND e XOR</a></li>
+        <li><a href="../circuitos-logicos/">Mundo 02 · Circuitos lógicos combinacionais</a></li>
+        <li><a href="../soma-binaria/">Mundo 03 · Soma binária com vai-um</a></li>
+        <li><a href="../meio-somador-somador-completo/">Mundo 03 · Meio-somador e somador completo</a></li>
+        <li><a href="../overflow-complemento-de-dois/">Mundo 03 · Overflow e complemento de dois</a></li>
+        <li><a href="../latch-sr/">Mundo 04 · Latch SR</a></li>
+        <li><a href="../flip-flop-d-clock/">Mundo 04 · Flip-flop D e clock</a></li>
+        <li><a href="../registrador/">Mundo 04 · Registrador</a></li>
+        <li><a href="../multiplexador/">Mundo 05 · Multiplexador (MUX)</a></li>
+        <li><a href="../subtracao-binaria/">Mundo 05 · Subtração binária com complemento de dois</a></li>
+        <li><a href="../flags-da-alu/">Mundo 05 · Flags da ALU</a></li>
+        <li><a href="../opcode-e-operando/">Mundo 06 · Opcode e operando</a></li>
+        <li><a href="../conjunto-de-instrucoes/">Mundo 06 · Conjunto de instruções (ISA)</a></li>
+        <li><a href="../programa-armazenado-von-neumann/">Mundo 06 · Programa armazenado (arquitetura de von Neumann)</a></li>
+        <li><a href="../ciclo-busca-decodifica-executa/">Mundo 07 · Ciclo de busca, decodificação e execução</a></li>
+        <li><a href="../contador-de-programa-e-saltos/">Mundo 07 · Contador de programa (PC) e saltos</a></li>
+        <li><a href="../primeiro-programa-em-linguagem-de-maquina/">Mundo 07 · Primeiro programa em linguagem de máquina</a></li>
+        <li><a href="../assembly-rotulos-e-lacos/">Mundo 08 · Assembly</a></li>
+        <li><a href="../multiplicacao-em-assembly/">Mundo 08 · Multiplicação em assembly com somas repetidas e contador</a></li>
+        <li><a href="../pilha-e-sub-rotinas/">Mundo 08 · Pilha (stack), PUSH, POP, CALL e RET</a></li>
+        <li><a href="../hierarquia-de-memoria/">Mundo 09 · Hierarquia de memória</a></li>
+        <li><a href="../localidade-espacial-e-blocos-de-cache/">Mundo 09 · Localidade espacial e blocos de cache</a></li>
+        <li aria-current="page"><span>Mundo 09 · Taxa de acerto da cache e conjunto de trabalho</span></li>
+        <li><a href="../interrupcoes-e-polling/">Mundo 10 · Interrupção ou polling</a></li>
+        <li><a href="../polling-intervalo/">Mundo 10 · Intervalo de polling</a></li>
+        <li><a href="../barramento-e-entrada-saida-mapeada-em-memoria/">Mundo 10 · Barramento e entrada e saída mapeada em memória, explicados na prática</a></li>
+        <li><a href="../pipeline-do-processador/">Mundo 11 · Pipeline do processador</a></li>
+        <li><a href="../conflitos-de-dados-no-pipeline/">Mundo 11 · Conflitos de dados no pipeline</a></li>
+        <li><a href="../lei-de-amdahl-e-processadores-multinucleo/">Mundo 11 · Lei de Amdahl</a></li>
+        <li><a href="../como-o-computador-funciona-do-bit-ao-programa/">Mundo 12 · Como o computador funciona, do bit ao programa</a></li>
+        <li><a href="../projeto-final-arquitetura-de-computadores/">Mundo 12 · Projeto final de arquitetura de computadores</a></li>
+      </ol>
+      <p><a href="../../ementa/">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Bison.sys faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A Sílex-8 é um modelo simplificado, feito para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

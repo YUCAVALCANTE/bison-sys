@@ -1,0 +1,707 @@
+{
+ "id": "guardar-para-depois",
+ "mundo": "08",
+ "quem": "quartzo",
+ "titulo": {
+  "pt": "Guardar para depois",
+  "en": "Saving for later"
+ },
+ "seo": {
+  "slug": "pilha-e-sub-rotinas",
+  "titulo": {
+   "pt": "Pilha (stack), PUSH, POP, CALL e RET: sub-rotinas em assembly",
+   "en": "Stack, PUSH, POP, CALL and RET: subroutines in assembly"
+  },
+  "descricao": {
+   "pt": "Entenda a pilha do processador: o último a entrar é o primeiro a sair. Use PUSH e POP para guardar valores e CALL e RET para chamar sub-rotinas e voltar ao lugar certo.",
+   "en": "Understand the processor's stack: last in, first out. Use PUSH and POP to save values and CALL and RET to call subroutines and return to the right place."
+  }
+ },
+ "abertura": {
+  "pt": "O Quartzo empilha pratos na pia: “O último que entra é o primeiro que sai.” Depois aponta para o fim da memória da Sílex-8: “Ela também tem uma pilha. E é com ela que um programa consegue **chamar outro e voltar**.”",
+  "en": "Quartzo stacks plates in the sink: “The last one in is the first one out.” Then he points to the end of the Sílex-8's memory: “It has a stack too. And that's how a program can **call another and come back**.”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "A **pilha** é um pedaço da memória usado de trás para frente. O **SP** (ponteiro de pilha) aponta o topo. **PUSH** desce o SP e guarda o ACC; **POP** devolve o topo ao ACC e sobe o SP. O último guardado é o primeiro a sair (**LIFO**).",
+    "en": "The **stack** is a piece of memory used back to front. The **SP** (stack pointer) points at the top. **PUSH** lowers SP and stores ACC; **POP** returns the top to ACC and raises SP. The last saved is the first out (**LIFO**)."
+   },
+   {
+    "pt": "Uma **sub-rotina** é um trecho que vários lugares usam. **CALL a** guarda na pilha o endereço de volta (o PC) e pula para a; **RET** tira esse endereço da pilha e volta. Como é uma pilha, uma sub-rotina pode até chamar outra.",
+    "en": "A **subroutine** is a section many places use. **CALL a** pushes the return address (the PC) and jumps to a; **RET** pops that address and returns. Because it's a stack, a subroutine can even call another."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Pilha (stack)",
+     "en": "Stack"
+    },
+    "def": {
+     "pt": "Área da memória onde o último valor guardado é o primeiro a sair.",
+     "en": "A memory area where the last value saved is the first out."
+    },
+    "dia": {
+     "pt": "Pilha de pratos.",
+     "en": "A stack of plates."
+    },
+    "maquina": {
+     "pt": "Na Sílex-8 começa no endereço 15 e cresce para baixo.",
+     "en": "On the Sílex-8 it starts at address 15 and grows downward."
+    }
+   },
+   {
+    "termo": {
+     "pt": "SP (ponteiro de pilha)",
+     "en": "SP (stack pointer)"
+    },
+    "def": {
+     "pt": "Registrador com o endereço do topo da pilha.",
+     "en": "Register holding the address of the top of the stack."
+    },
+    "maquina": {
+     "pt": "Começa em 16: pilha vazia.",
+     "en": "Starts at 16: empty stack."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Sub-rotina",
+     "en": "Subroutine"
+    },
+    "def": {
+     "pt": "Trecho de código chamado com CALL e encerrado com RET.",
+     "en": "A section of code called with CALL and ended with RET."
+    },
+    "dia": {
+     "pt": "Uma receita de molho usada em vários pratos.",
+     "en": "A sauce recipe used in several dishes."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "PUSH do 2, PUSH do 5, depois dois POP.",
+    "en": "PUSH 2, PUSH 5, then two POPs."
+   },
+   "passos": [
+    {
+     "pt": "PUSH (ACC = 2): SP 16 → 15; memória[15] = 2.",
+     "en": "PUSH (ACC = 2): SP 16 → 15; memory[15] = 2."
+    },
+    {
+     "pt": "PUSH (ACC = 5): SP → 14; memória[14] = 5.",
+     "en": "PUSH (ACC = 5): SP → 14; memory[14] = 5."
+    },
+    {
+     "pt": "POP: ACC = 5 (o último), SP → 15. POP: ACC = 2, SP → 16.",
+     "en": "POP: ACC = 5 (the last one), SP → 15. POP: ACC = 2, SP → 16."
+    }
+   ],
+   "bancada": {
+    "tipo": "tabela",
+    "legenda": {
+     "pt": "Instruções da pilha e de sub-rotina",
+     "en": "Stack and subroutine instructions"
+    },
+    "colunas": [
+     {
+      "pt": "Opcode",
+      "en": "Opcode"
+     },
+     {
+      "pt": "Nome",
+      "en": "Name"
+     },
+     {
+      "pt": "O que faz",
+      "en": "What it does"
+     }
+    ],
+    "linhas": [
+     [
+      "1001 (9)",
+      "PUSH",
+      {
+       "pt": "SP desce 1 e o ACC é guardado no topo da pilha",
+       "en": "SP goes down 1 and ACC is stored on top of the stack"
+      }
+     ],
+     [
+      "1010 (10)",
+      "POP",
+      {
+       "pt": "o topo da pilha volta para o ACC e o SP sobe 1",
+       "en": "the top of the stack goes back to ACC and SP goes up 1"
+      }
+     ],
+     [
+      "1011 (11)",
+      "CALL a",
+      {
+       "pt": "guarda na pilha o endereço de volta e pula para a",
+       "en": "pushes the return address and jumps to a"
+      }
+     ],
+     [
+      "1100 (12)",
+      "RET",
+      {
+       "pt": "tira o endereço de volta da pilha e pula para ele",
+       "en": "pops the return address and jumps to it"
+      }
+     ]
+    ]
+   },
+   "conclusao": {
+    "pt": "Saem na ordem contrária à que entraram.",
+    "en": "They come out in the reverse order they went in."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "PUSH 1, PUSH 2, PUSH 3 e um POP. O que volta para o ACC?",
+    "en": "PUSH 1, PUSH 2, PUSH 3 and one POP. What comes back to ACC?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "3",
+      "en": "3"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "O último a entrar.",
+      "en": "The last one in."
+     }
+    },
+    {
+     "texto": {
+      "pt": "1",
+      "en": "1"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso seria uma fila, não uma pilha.",
+      "en": "That would be a queue, not a stack."
+     }
+    },
+    {
+     "texto": {
+      "pt": "6",
+      "en": "6"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A pilha guarda, não soma.",
+      "en": "The stack stores, it doesn't add."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "quartzo",
+   "pergunta": [
+    {
+     "pt": "Rode o programa: ele empilha 2 e 5, mostra 9 e depois desempilha duas vezes, mostrando cada valor. Acompanhe o SP e o fim da memória.",
+     "en": "Run the program: it pushes 2 and 5, outputs 9 and then pops twice, outputting each value. Watch SP and the end of memory."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Em que ordem a fita vai mostrar os números?",
+     "en": "In what order will the tape show the numbers?"
+    },
+    "opcoes": [
+     {
+      "pt": "9, 2, 5",
+      "en": "9, 2, 5"
+     },
+     {
+      "pt": "9, 5, 2",
+      "en": "9, 5, 2"
+     },
+     {
+      "pt": "2, 5, 9",
+      "en": "2, 5, 9"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "O 9 sai primeiro (OUT direto). Depois a pilha devolve o último guardado, 5, e só então o 2.",
+     "en": "The 9 comes out first (direct OUT). Then the stack returns the last saved, 5, and only then 2."
+    }
+   },
+   "dados": {
+    "legenda": {
+     "pt": "Instruções da pilha e de sub-rotina",
+     "en": "Stack and subroutine instructions"
+    },
+    "colunas": [
+     {
+      "pt": "Opcode",
+      "en": "Opcode"
+     },
+     {
+      "pt": "Nome",
+      "en": "Name"
+     },
+     {
+      "pt": "O que faz",
+      "en": "What it does"
+     }
+    ],
+    "linhas": [
+     [
+      "1001 (9)",
+      "PUSH",
+      {
+       "pt": "SP desce 1 e o ACC é guardado no topo da pilha",
+       "en": "SP goes down 1 and ACC is stored on top of the stack"
+      }
+     ],
+     [
+      "1010 (10)",
+      "POP",
+      {
+       "pt": "o topo da pilha volta para o ACC e o SP sobe 1",
+       "en": "the top of the stack goes back to ACC and SP goes up 1"
+      }
+     ],
+     [
+      "1011 (11)",
+      "CALL a",
+      {
+       "pt": "guarda na pilha o endereço de volta e pula para a",
+       "en": "pushes the return address and jumps to a"
+      }
+     ],
+     [
+      "1100 (12)",
+      "RET",
+      {
+       "pt": "tira o endereço de volta da pilha e pula para ele",
+       "en": "pops the return address and jumps to it"
+      }
+     ]
+    ]
+   },
+   "bancada": {
+    "tipo": "maquina",
+    "pilha": true,
+    "asm": "LDI 2\nPUSH\nLDI 5\nPUSH\nLDI 9\nOUT\nPOP\nOUT\nPOP\nOUT\nHLT",
+    "metas": [
+     {
+      "texto": {
+       "pt": "Primeiro PUSH: SP vai para 15",
+       "en": "First PUSH: SP goes to 15"
+      },
+      "cond": {
+       "sp": 15
+      }
+     },
+     {
+      "texto": {
+       "pt": "Segundo PUSH: SP vai para 14",
+       "en": "Second PUSH: SP goes to 14"
+      },
+      "cond": {
+       "sp": 14
+      }
+     },
+     {
+      "texto": {
+       "pt": "Esvaziar a pilha mostrando 9, 5, 2",
+       "en": "Empty the stack, outputting 9, 5, 2"
+      },
+      "cond": {
+       "saida": [
+        9,
+        5,
+        2
+       ],
+       "sp": 16
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "O SP desce a cada PUSH e sobe a cada POP.",
+     "en": "SP goes down with each PUSH and up with each POP."
+    },
+    {
+     "pt": "POP devolve o topo: o último guardado.",
+     "en": "POP returns the top: the last saved."
+    },
+    {
+     "pt": "Exemplo resolvido: SP 16 → 15 → 14 → 15 → 16; fita 9, 5, 2.",
+     "en": "Worked example: SP 16 → 15 → 14 → 15 → 16; tape 9, 5, 2."
+    }
+   ],
+   "regra": {
+    "pt": "Pilha: PUSH desce o SP e guarda; POP devolve o topo e sobe o SP. Último a entrar, primeiro a sair.",
+    "en": "Stack: PUSH lowers SP and stores; POP returns the top and raises SP. Last in, first out."
+   }
+  },
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "Agora a sub-rotina **dobra**, chamada duas vezes. Rode e veja o endereço de volta aparecer na pilha a cada CALL.",
+     "en": "Now the **double** subroutine, called twice. Run it and watch the return address appear on the stack at each CALL."
+    }
+   ],
+   "dados": {
+    "legenda": {
+     "pt": "Instruções da pilha e de sub-rotina",
+     "en": "Stack and subroutine instructions"
+    },
+    "colunas": [
+     {
+      "pt": "Opcode",
+      "en": "Opcode"
+     },
+     {
+      "pt": "Nome",
+      "en": "Name"
+     },
+     {
+      "pt": "O que faz",
+      "en": "What it does"
+     }
+    ],
+    "linhas": [
+     [
+      "1001 (9)",
+      "PUSH",
+      {
+       "pt": "SP desce 1 e o ACC é guardado no topo da pilha",
+       "en": "SP goes down 1 and ACC is stored on top of the stack"
+      }
+     ],
+     [
+      "1010 (10)",
+      "POP",
+      {
+       "pt": "o topo da pilha volta para o ACC e o SP sobe 1",
+       "en": "the top of the stack goes back to ACC and SP goes up 1"
+      }
+     ],
+     [
+      "1011 (11)",
+      "CALL a",
+      {
+       "pt": "guarda na pilha o endereço de volta e pula para a",
+       "en": "pushes the return address and jumps to a"
+      }
+     ],
+     [
+      "1100 (12)",
+      "RET",
+      {
+       "pt": "tira o endereço de volta da pilha e pula para ele",
+       "en": "pops the return address and jumps to it"
+      }
+     ]
+    ]
+   },
+   "bancada": {
+    "tipo": "maquina",
+    "pilha": true,
+    "asm": "       LDI 3\n       CALL dobra\n       OUT\n       LDI 5\n       CALL dobra\n       OUT\n       HLT\ndobra: STA t      ; sub-rotina: ACC = ACC + ACC\n       ADD t\n       RET\nt:     DB 0",
+    "metas": [
+     {
+      "texto": {
+       "pt": "Primeiro CALL: o endereço de volta (2) entra na pilha",
+       "en": "First CALL: the return address (2) goes on the stack"
+      },
+      "cond": {
+       "mem": {
+        "15": 2
+       },
+       "sp": 15
+      }
+     },
+     {
+      "texto": {
+       "pt": "RET volta e mostra o dobro de 3",
+       "en": "RET returns and outputs double 3"
+      },
+      "cond": {
+       "saida": [
+        6
+       ]
+      }
+     },
+     {
+      "texto": {
+       "pt": "Segunda chamada: mostra o dobro de 5",
+       "en": "Second call: outputs double 5"
+      },
+      "cond": {
+       "saida": [
+        6,
+        10
+       ],
+       "parada": true
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "CALL dobra guarda o PC (que já aponta para a linha de baixo) e pula.",
+     "en": "CALL double saves the PC (already pointing at the next line) and jumps."
+    },
+    {
+     "pt": "RET tira esse endereço da pilha e volta para ele.",
+     "en": "RET pops that address and returns to it."
+    },
+    {
+     "pt": "Exemplo resolvido: pilha recebe 2 (volta para o OUT), depois 5; a fita mostra 6 e 10.",
+     "en": "Worked example: the stack receives 2 (back to the OUT), then 5; the tape shows 6 and 10."
+    }
+   ],
+   "concluir": {
+    "pt": "A mesma sub-rotina voltou para lugares diferentes, porque cada CALL guardou o seu endereço de volta.",
+    "en": "The same subroutine returned to different places, because each CALL saved its own return address."
+   },
+   "regra": {
+    "pt": "CALL guarda o endereço de volta na pilha; RET usa esse endereço para voltar.",
+    "en": "CALL pushes the return address; RET uses it to come back."
+   }
+  },
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "A Faísca escreveu uma sub-rotina, mas esqueceu o **RET**. O que acontece quando o programa chega ao fim dela?",
+     "en": "Faísca wrote a subroutine but forgot the **RET**. What happens when the program reaches its end?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "A máquina segue executando o que vier depois na memória, sem voltar",
+       "en": "The machine keeps running whatever comes next in memory, without returning"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Sem RET, ninguém usa o endereço guardado na pilha.",
+       "en": "Without RET, nobody uses the address saved on the stack."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ela volta sozinha para depois do CALL",
+       "en": "It returns by itself to after the CALL"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Quem volta é o RET. Sem ele, o PC só anda para a frente.",
+       "en": "RET is what returns. Without it, the PC just moves forward."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A pilha some",
+       "en": "The stack disappears"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O endereço continua na pilha, esquecido.",
+       "en": "The address stays on the stack, forgotten."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O PC só muda de lugar com saltos, CALL e RET.",
+     "en": "The PC only jumps with jumps, CALL and RET."
+    },
+    {
+     "pt": "Sem RET, a próxima busca é o endereço seguinte.",
+     "en": "Without RET, the next fetch is the following address."
+    },
+    {
+     "pt": "Exemplo resolvido: sem RET a máquina “cai” no que vier depois, como no Mundo 06.",
+     "en": "Worked example: without RET the machine “falls” into whatever comes next, as in World 06."
+    }
+   ],
+   "regra": {
+    "pt": "Toda sub-rotina termina com RET.",
+    "en": "Every subroutine ends with RET."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "quartzo",
+  "pergunta": [
+   {
+    "pt": "Transforme **dobra** em **triplo** (ACC + ACC + ACC) e faça o programa mostrar o triplo de **4** e o triplo de **2**.",
+    "en": "Turn **double** into **triple** (ACC + ACC + ACC) and make the program output triple **4** and triple **2**."
+   }
+  ],
+  "dados": {
+   "legenda": {
+    "pt": "Instruções da pilha e de sub-rotina",
+    "en": "Stack and subroutine instructions"
+   },
+   "colunas": [
+    {
+     "pt": "Opcode",
+     "en": "Opcode"
+    },
+    {
+     "pt": "Nome",
+     "en": "Name"
+    },
+    {
+     "pt": "O que faz",
+     "en": "What it does"
+    }
+   ],
+   "linhas": [
+    [
+     "1001 (9)",
+     "PUSH",
+     {
+      "pt": "SP desce 1 e o ACC é guardado no topo da pilha",
+      "en": "SP goes down 1 and ACC is stored on top of the stack"
+     }
+    ],
+    [
+     "1010 (10)",
+     "POP",
+     {
+      "pt": "o topo da pilha volta para o ACC e o SP sobe 1",
+      "en": "the top of the stack goes back to ACC and SP goes up 1"
+     }
+    ],
+    [
+     "1011 (11)",
+     "CALL a",
+     {
+      "pt": "guarda na pilha o endereço de volta e pula para a",
+      "en": "pushes the return address and jumps to a"
+     }
+    ],
+    [
+     "1100 (12)",
+     "RET",
+     {
+      "pt": "tira o endereço de volta da pilha e pula para ele",
+      "en": "pops the return address and jumps to it"
+     }
+    ]
+   ]
+  },
+  "bancada": {
+   "tipo": "maquina",
+   "editavel": true,
+   "pilha": true,
+   "asm": "       LDI 3\n       CALL dobra\n       OUT\n       LDI 5\n       CALL dobra\n       OUT\n       HLT\ndobra: STA t      ; sub-rotina: ACC = ACC + ACC\n       ADD t\n       RET\nt:     DB 0",
+   "solucao": "       LDI 4\n       CALL dobra\n       OUT\n       LDI 2\n       CALL dobra\n       OUT\n       HLT\ndobra: STA t      ; sub-rotina: ACC = ACC + ACC\n       ADD t\n       ADD t\n       RET\nt:     DB 0",
+   "metas": [
+    {
+     "texto": {
+      "pt": "Fazer a fita mostrar 12 e 6",
+      "en": "Make the tape show 12 and 6"
+     },
+     "cond": {
+      "saida": [
+       12,
+       6
+      ],
+      "parada": true
+     }
+    }
+   ]
+  },
+  "resposta": {
+   "tipo": "meta"
+  },
+  "pistas": [
+   {
+    "pt": "Dentro da sub-rotina, t guarda o valor original. Some t mais uma vez.",
+    "en": "Inside the subroutine, t holds the original value. Add t one more time."
+   },
+   {
+    "pt": "Troque também os LDI para 4 e 2.",
+    "en": "Also change the LDIs to 4 and 2."
+   },
+   {
+    "pt": "Exemplo resolvido: dobra vira STA t / ADD t / ADD t / RET; LDI 4 e LDI 2.",
+    "en": "Worked example: double becomes STA t / ADD t / ADD t / RET; LDI 4 and LDI 2."
+   }
+  ],
+  "regra": {
+   "pt": "Mudar uma sub-rotina muda todos os lugares que a chamam.",
+   "en": "Changing a subroutine changes every place that calls it."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "quartzo",
+   "pergunta": {
+    "pt": "O que CALL guarda na pilha?",
+    "en": "What does CALL push onto the stack?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "O endereço de volta",
+       "en": "The return address"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Para o RET saber aonde voltar.",
+       "en": "So RET knows where to go back."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O ACC",
+       "en": "ACC"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Quem guarda o ACC é PUSH.",
+       "en": "PUSH saves ACC."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A sub-rotina inteira",
+       "en": "The whole subroutine"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A sub-rotina fica onde está; só o endereço de volta é guardado.",
+       "en": "The subroutine stays where it is; only the return address is saved."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Pilha: memória usada de trás para frente, SP aponta o topo. PUSH guarda o ACC, POP devolve (LIFO). CALL guarda o endereço de volta e pula; RET volta. Toda sub-rotina termina com RET.",
+  "en": "Stack: memory used back to front, SP points at the top. PUSH saves ACC, POP returns it (LIFO). CALL pushes the return address and jumps; RET returns. Every subroutine ends with RET."
+ }
+}

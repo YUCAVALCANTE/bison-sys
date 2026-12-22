@@ -1,4 +1,4 @@
-// Bison.sys · ponta a ponta do jogo: um navegador joga as 12 missões do MVP até o fim, com as respostas
+// Bison.sys · ponta a ponta do jogo: um navegador joga as 35 missões dos 12 mundos até o fim, com as respostas
 // tiradas do próprio conteúdo (e das contas da logica.js), e confere a oficina (placar, trilha com travas),
 // o teste "Já sei um pouco", diário, certificado, revisão, inglês, celular, ausência de erros no console
 // e de envios ao Supabase em localhost.
@@ -79,6 +79,39 @@ async function cumprirBancada(p, b) {
         await corpo.locator('.relogio-btn').click();
       }
     }
+  } else if (b.tipo === 'alu') {
+    const n = b.n || 4;
+    const ent = corpo.locator('.alu-entrada');
+    for (const mt of b.metas) {
+      const { a, b: bb, op } = mt.sol;
+      const ba = M.paraBits(a, n), bb2 = M.paraBits(bb, n);
+      for (let i = 0; i < n; i++) await definir(ent.nth(0).locator('.chave').nth(i), ba[i]);
+      for (let i = 0; i < n; i++) await definir(ent.nth(1).locator('.chave').nth(i), bb2[i]);
+      await corpo.locator(`.alu-op[data-op="${op}"]`).click();
+    }
+    ok(await corpo.locator('.metas-lista li.feita').count() === b.metas.length, 'ALU: todas as metas cumpridas');
+  } else if (b.tipo === 'maquina') {
+    if (b.editavel) {
+      // primeiro um programa com erro, para exercitar o retorno do montador
+      await corpo.locator('.maq-asm').fill('XYZ 3\nLDA 99');
+      await corpo.locator('.maq-montar').click();
+      ok(await corpo.locator('.maq-erros li').count() === 2, 'montador aponta as linhas com erro');
+      await corpo.locator('.maq-asm').fill(b.solucao);
+      await corpo.locator('.maq-montar').click();
+    }
+    const feitas = () => corpo.locator('.metas-lista li.feita').count();
+    if (await corpo.locator('.maq-rodar').count()) await corpo.locator('.maq-rodar').click();
+    else {
+      const btn = corpo.locator((await corpo.locator('.maq-instrucao').count()) ? '.maq-instrucao' : '.maq-fase');
+      for (let k = 0; k < 300 && (await feitas()) < b.metas.length; k++) await btn.click();
+    }
+    ok(await feitas() === b.metas.length, `máquina: ${b.metas.length} metas cumpridas`);
+  } else if (['cache', 'entrada', 'pipeline', 'nucleos'].includes(b.tipo)) {
+    for (const mt of b.metas) {
+      await corpo.locator(`.modos-escolha input[value="${mt.modo}"]`).check();
+      await corpo.locator('.modos-rodar').click();
+    }
+    ok(await corpo.locator('.modos-tabela tbody tr').count() === new Set(b.metas.map(m => m.modo)).size, `${b.tipo}: tabela de comparação com uma linha por rodada`);
   } else if (b.tipo === 'classificar') {
     const itens = corpo.locator('.cl-item');
     for (let i = 0; i < b.itens.length; i++) await itens.nth(i).locator(`input[value="${b.itens[i].certa}"]`).check();
@@ -167,7 +200,7 @@ async function jogarMissao(p, id) {
   ok(await p.locator('.placar-item').count() === 2, 'placar com sequência e XP');
   ok(await p.locator('.trilha .mundo').count() === 12, 'trilha com os 12 mundos');
   ok(await p.locator('.degrau.trancada').count() === IDS.length - 1, 'só a primeira missão começa liberada');
-  ok(await p.locator('.mundo.futuro').count() === 8, 'mundos 05 a 12 aparecem como "em breve"');
+  ok(await p.locator('.mundo.futuro').count() === 0, 'os 12 mundos estão prontos (nenhum sob a lona)');
   ok(await p.locator('a[href="#/diagnostico"]').count() === 1, 'atalho "Já sei um pouco"');
   ok(await p.locator('a[href^="/code-fauna/privacidade/"]').count() >= 1 && await p.locator('a[href^="/code-fauna/termos/"]').count() >= 1, 'links de privacidade e termos');
   // missão trancada não abre pelo endereço
@@ -185,7 +218,7 @@ async function jogarMissao(p, id) {
   await p.waitForSelector('.jornada');
   ok(await p.locator('.degrau.concluida').count() === IDS.length, 'trilha mostra as missões concluídas');
   ok(await p.locator('.conq.ganha').count() >= 5, 'insígnias de mundo e de surpresa ganhas');
-  ok(Number(await p.locator('.xp-item b').innerText()) >= 360, 'XP somado no placar');
+  ok(Number(await p.locator('.xp-item b').innerText()) >= IDS.length * 50, 'XP somado no placar');
   ok(/certificado/i.test(await p.locator('.jornada').innerText()), 'cartão leva ao certificado no fim');
 
   await p.goto(`${BASE}#/diario`);
@@ -195,7 +228,7 @@ async function jogarMissao(p, id) {
 
   await p.goto(`${BASE}#/certificado`);
   await p.waitForSelector('.certificado');
-  ok(/12 missões/.test(await p.locator('.certificado').innerText()), 'certificado cita as 12 missões');
+  ok(new RegExp(`${IDS.length} missões`).test(await p.locator('.certificado').innerText()), `certificado cita as ${IDS.length} missões`);
 
   await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('bison-sys:v1')); for (const r of Object.values(s.missoes)) r.concluidaEm -= 2 * 86400000; localStorage.setItem('bison-sys:v1', JSON.stringify(s)); });
   await p.goto(`${BASE}#/revisao`);
@@ -207,7 +240,7 @@ async function jogarMissao(p, id) {
   await p.waitForSelector('.trilha');
   ok(/Your trail through the machine/.test(await p.locator('.trilha-tit').innerText()), 'tela em inglês');
 
-  // "Já sei um pouco": acertando tudo, os quatro mundos ficam liberados
+  // "Já sei um pouco": acertando tudo, os mundos 01 a 11 ficam liberados (o projeto final do 12 não se pula)
   const dctx = await b.newContext({ locale: 'pt-BR', reducedMotion: 'reduce' });
   const pd = await dctx.newPage();
   pd.on('pageerror', e => erros.push(e.message));
@@ -215,10 +248,14 @@ async function jogarMissao(p, id) {
   await pd.waitForSelector('.missao-titulo');
   const { PERGUNTAS } = await import('../js/jogo/diagnostico.js').catch(() => ({ PERGUNTAS: null }));
   await pd.locator('.missao-pe .btn').click();
-  for (let k = 0; k < 8; k++) {
+  // na ordem dos mundos (Object.values poria '10' e '11' antes de '01', por serem chaves numéricas)
+  const FILA = PERGUNTAS ? MUNDOS.flatMap(m => PERGUNTAS[m.numero] || []) : [];
+  const NPERG = FILA.length || 8;
+  ok(NPERG === 22, `diagnóstico com 2 perguntas por mundo, do 01 ao 11 (${NPERG})`);
+  for (let k = 0; k < NPERG; k++) {
     await pd.waitForSelector('.missao-palco .opcao');
     const textos = await pd.locator('.missao-palco .opcao').allInnerTexts();
-    const q = PERGUNTAS && Object.values(PERGUNTAS).flat()[k];
+    const q = FILA[k];
     const certa = q ? q.op.findIndex(o => o.ok) : 0;
     ok(textos.length === 4, `diagnóstico: pergunta ${k + 1} com 4 opções`);
     await pd.locator('.missao-palco .opcao').nth(certa).click();
@@ -226,10 +263,10 @@ async function jogarMissao(p, id) {
   }
   await pd.waitForSelector('.resultado');
   const lib = await pd.evaluate(() => JSON.parse(localStorage.getItem('bison-sys:v1')).liberado);
-  ok(['01', '02', '03', '04'].every(m => lib[m]), 'diagnóstico libera os mundos acertados');
+  ok(['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11'].every(m => lib[m]), 'diagnóstico libera os mundos acertados');
   await pd.goto(BASE);
   await pd.waitForSelector('.trilha');
-  ok(await pd.locator('.degrau.trancada').count() === 0, 'com o diagnóstico, nenhuma missão fica trancada');
+  ok(await pd.locator('.degrau.trancada').count() === 1, 'com o diagnóstico, só o projeto final continua trancado');
 
   // celular sem rolagem lateral
   const cel = await b.newContext({ viewport: { width: 375, height: 800 }, locale: 'pt-BR', reducedMotion: 'reduce' });

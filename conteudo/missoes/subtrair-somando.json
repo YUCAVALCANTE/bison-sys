@@ -1,0 +1,518 @@
+{
+ "id": "subtrair-somando",
+ "mundo": "05",
+ "quem": "bison",
+ "titulo": {
+  "pt": "Subtrair somando",
+  "en": "Subtracting by adding"
+ },
+ "seo": {
+  "slug": "subtracao-binaria",
+  "titulo": {
+   "pt": "Subtração binária com complemento de dois: como a ALU subtrai somando",
+   "en": "Binary subtraction with two's complement: how the ALU subtracts by adding"
+  },
+  "descricao": {
+   "pt": "Aprenda a subtrair em binário com o complemento de dois: inverter os bits, somar 1 e usar o mesmo somador. Pratique na ALU de 4 bits com resultados negativos.",
+   "en": "Learn to subtract in binary with two's complement: invert the bits, add 1 and reuse the same adder. Practice on a 4-bit ALU with negative results."
+  }
+ },
+ "abertura": {
+  "pt": "A Faísca pede um **subtrator** novo para a Sílex-8. O Bison ri: “Gastar peça à toa? A gente já tem um somador. Com dois truques ele subtrai.”",
+  "en": "Faísca asks for a new **subtractor** for the Sílex-8. Bison laughs: “Waste parts? We already have an adder. With two tricks it subtracts.”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "No Mundo 03 você viu o **complemento de dois**: −B se escreve **invertendo os bits de B e somando 1**. Então **A − B = A + (NÃO B) + 1**. Não precisa de peça nova: só inversores na entrada B e um vai-um inicial de 1.",
+    "en": "In World 03 you saw **two's complement**: −B is written by **inverting B's bits and adding 1**. So **A − B = A + (NOT B) + 1**. No new part needed: just inverters on input B and a starting carry of 1."
+   },
+   {
+    "pt": "O resultado são 4 bits. Se A ≥ B, lê-se normalmente. Se A < B, o resultado é negativo e aparece em complemento de dois: 1101 é **−3**.",
+    "en": "The result is 4 bits. If A ≥ B, read it normally. If A < B, the result is negative and shows up in two's complement: 1101 is **−3**."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Complemento de dois de B",
+     "en": "Two's complement of B"
+    },
+    "def": {
+     "pt": "NÃO B + 1: o jeito de escrever −B em binário.",
+     "en": "NOT B + 1: the way to write −B in binary."
+    },
+    "maquina": {
+     "pt": "−3 em 4 bits: NÃO 0011 = 1100; + 1 = 1101.",
+     "en": "−3 in 4 bits: NOT 0011 = 1100; + 1 = 1101."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Subtração na ALU",
+     "en": "Subtraction in the ALU"
+    },
+    "def": {
+     "pt": "A − B calculado como A + NÃO B + 1, com o mesmo somador.",
+     "en": "A − B computed as A + NOT B + 1, with the same adder."
+    },
+    "dia": {
+     "pt": "Andar 3 casas para trás é o mesmo que somar −3.",
+     "en": "Taking 3 steps back is the same as adding −3."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "**7 − 2** em 4 bits.",
+    "en": "**7 − 2** in 4 bits."
+   },
+   "passos": [
+    {
+     "pt": "B = 2 = 0010. Inverta: **1101**.",
+     "en": "B = 2 = 0010. Invert: **1101**."
+    },
+    {
+     "pt": "Some 1: 1101 + 1 = **1110** (é −2).",
+     "en": "Add 1: 1101 + 1 = **1110** (that's −2)."
+    },
+    {
+     "pt": "Some com A: 0111 + 1110 = 1 0101. O vai-um que sobra da última coluna é descartado: **0101** = 5.",
+     "en": "Add A: 0111 + 1110 = 1 0101. The carry left over from the last column is dropped: **0101** = 5."
+    }
+   ],
+   "conclusao": {
+    "pt": "7 − 2 = 5, sem nenhum subtrator.",
+    "en": "7 − 2 = 5, with no subtractor at all."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Como a ALU calcula A − B?",
+    "en": "How does the ALU compute A − B?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A + (NÃO B) + 1",
+      "en": "A + (NOT B) + 1"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: somar o complemento de dois de B.",
+      "en": "Right: add B's two's complement."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A + B, e depois troca o sinal",
+      "en": "A + B, then flip the sign"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso daria −(A + B), outra conta.",
+      "en": "That would give −(A + B), a different sum."
+     }
+    },
+    {
+     "texto": {
+      "pt": "(NÃO A) + B",
+      "en": "(NOT A) + B"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Quem é invertido é o número que se subtrai, B.",
+      "en": "The number being subtracted, B, is the one inverted."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "Para aquecer: escreva **−3** em 4 bits. Inverta 0011 e some 1.",
+     "en": "To warm up: write **−3** in 4 bits. Invert 0011 and add 1."
+    }
+   ],
+   "resposta": {
+    "tipo": "texto",
+    "aceitas": [
+     "1101"
+    ],
+    "erros": [
+     {
+      "valor": "1100",
+      "fb": {
+       "pt": "Isso é só o NÃO 0011. Falta somar 1.",
+       "en": "That's only NOT 0011. You still need to add 1."
+      }
+     },
+     {
+      "valor": "0011",
+      "fb": {
+       "pt": "Esse é +3. Inverta os bits e some 1.",
+       "en": "That's +3. Invert the bits and add 1."
+      }
+     },
+     {
+      "valor": "1011",
+      "fb": {
+       "pt": "Parece que trocou o sinal só do bit da esquerda. Inverta todos os bits e some 1.",
+       "en": "Looks like only the leftmost bit was flipped. Invert all the bits and add 1."
+      }
+     }
+    ],
+    "formato": "bits"
+   },
+   "pistas": [
+    {
+     "pt": "NÃO 0011 troca cada bit: 0 vira 1, 1 vira 0.",
+     "en": "NOT 0011 flips each bit: 0 becomes 1, 1 becomes 0."
+    },
+    {
+     "pt": "NÃO 0011 = 1100. Agora some 1.",
+     "en": "NOT 0011 = 1100. Now add 1."
+    },
+    {
+     "pt": "Exemplo resolvido: 1100 + 1 = **1101** = −8 + 4 + 1 = −3.",
+     "en": "Worked example: 1100 + 1 = **1101** = −8 + 4 + 1 = −3."
+    }
+   ],
+   "regra": {
+    "pt": "−B = NÃO B + 1 (complemento de dois).",
+    "en": "−B = NOT B + 1 (two's complement)."
+   }
+  },
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "A Faísca quer ver a ALU subtrair. Faça **7 − 2** e depois **9 − 4**.",
+     "en": "Faísca wants to see the ALU subtract. Do **7 − 2** and then **9 − 4**."
+    }
+   ],
+   "bancada": {
+    "tipo": "alu",
+    "ops": [
+     "ADD",
+     "SUB"
+    ],
+    "flags": [
+     "c"
+    ],
+    "inicial": {
+     "op": "ADD"
+    },
+    "metas": [
+     {
+      "texto": {
+       "pt": "Calcular 7 − 2",
+       "en": "Compute 7 − 2"
+      },
+      "cond": {
+       "a": 7,
+       "b": 2,
+       "op": "SUB",
+       "r": 5
+      },
+      "sol": {
+       "a": 7,
+       "b": 2,
+       "op": "SUB"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Calcular 9 − 4",
+       "en": "Compute 9 − 4"
+      },
+      "cond": {
+       "a": 9,
+       "b": 4,
+       "op": "SUB",
+       "r": 5
+      },
+      "sol": {
+       "a": 9,
+       "b": 4,
+       "op": "SUB"
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Ponha A = 7 (0111), B = 2 (0010) e escolha Subtrair.",
+     "en": "Set A = 7 (0111), B = 2 (0010) and choose Subtract."
+    },
+    {
+     "pt": "Repare no C: ao subtrair sem “pedir emprestado”, o vai-um que sobra é 1.",
+     "en": "Look at C: when subtracting without “borrowing”, the leftover carry is 1."
+    },
+    {
+     "pt": "Exemplo resolvido: 0111 − 0010 = **0101** (5); 1001 − 0100 = **0101** (5).",
+     "en": "Worked example: 0111 − 0010 = **0101** (5); 1001 − 0100 = **0101** (5)."
+    }
+   ],
+   "regra": {
+    "pt": "Na ALU, Subtrair usa o mesmo somador: A + NÃO B + 1.",
+    "en": "In the ALU, Subtract uses the same adder: A + NOT B + 1."
+   }
+  },
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "E quando o resultado é negativo? Calcule **2 − 5** e leia o resultado **com sinal**.",
+     "en": "And when the result is negative? Compute **2 − 5** and read the result **as signed**."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "O que a ALU mostra em 2 − 5?",
+     "en": "What does the ALU show for 2 − 5?"
+    },
+    "opcoes": [
+     {
+      "pt": "Um erro",
+      "en": "An error"
+     },
+     {
+      "pt": "0000",
+      "en": "0000"
+     },
+     {
+      "pt": "1101, que com sinal vale −3",
+      "en": "1101, which as signed is −3"
+     }
+    ],
+    "certa": 2,
+    "explica": {
+     "pt": "Os 4 bits dão a volta, como o contador do Mundo 03: 2 − 5 cai em 1101, que lido em complemento de dois é −3.",
+     "en": "The 4 bits wrap around, like the counter in World 03: 2 − 5 lands on 1101, which read as two's complement is −3."
+    }
+   },
+   "bancada": {
+    "tipo": "alu",
+    "ops": [
+     "ADD",
+     "SUB"
+    ],
+    "sinal": true,
+    "flags": [
+     "n"
+    ],
+    "inicial": {
+     "op": "SUB"
+    },
+    "metas": [
+     {
+      "texto": {
+       "pt": "Calcular 2 − 5",
+       "en": "Compute 2 − 5"
+      },
+      "cond": {
+       "a": 2,
+       "b": 5,
+       "op": "SUB",
+       "r": 13
+      },
+      "sol": {
+       "a": 2,
+       "b": 5,
+       "op": "SUB"
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": -3,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 13,
+      "fb": {
+       "pt": "13 é a leitura sem sinal de 1101. Com sinal, o bit da esquerda vale −8.",
+       "en": "13 is the unsigned reading of 1101. Signed, the leftmost bit is worth −8."
+      }
+     },
+     {
+      "valor": 3,
+      "fb": {
+       "pt": "Quase: 2 − 5 é negativo.",
+       "en": "Almost: 2 − 5 is negative."
+      }
+     }
+    ],
+    "pergunta": {
+     "pt": "Quanto vale o resultado lido com sinal?",
+     "en": "What is the result worth, read as signed?"
+    }
+   },
+   "esperarMeta": true,
+   "pistas": [
+    {
+     "pt": "1101 com sinal: o 1 da esquerda vale −8.",
+     "en": "1101 signed: the leftmost 1 is worth −8."
+    },
+    {
+     "pt": "−8 + 4 + 0 + 1 = ?",
+     "en": "−8 + 4 + 0 + 1 = ?"
+    },
+    {
+     "pt": "Exemplo resolvido: 1101 = −8 + 4 + 1 = **−3**.",
+     "en": "Worked example: 1101 = −8 + 4 + 1 = **−3**."
+    }
+   ],
+   "concluir": {
+    "pt": "Repare no N aceso: o bit da esquerda do resultado é 1, sinal de número negativo quando se lê com sinal.",
+    "en": "Notice N is lit: the result's leftmost bit is 1, the sign of a negative number when read as signed."
+   },
+   "regra": {
+    "pt": "Resultado negativo sai em complemento de dois: o bit da esquerda 1 indica negativo.",
+    "en": "A negative result comes out in two's complement: a leftmost bit of 1 means negative."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "quartzo",
+  "pergunta": [
+   {
+    "pt": "O Quartzo quer saber se a ALU percebe quando dois números são **iguais**. Subtraia dois números iguais à sua escolha (diferentes de 0) e veja o que sai.",
+    "en": "Quartzo wants to know whether the ALU notices when two numbers are **equal**. Subtract two equal numbers of your choice (other than 0) and see what comes out."
+   }
+  ],
+  "bancada": {
+   "tipo": "alu",
+   "ops": [
+    "ADD",
+    "SUB"
+   ],
+   "flags": [
+    "z",
+    "n"
+   ],
+   "inicial": {
+    "a": 5,
+    "b": 2,
+    "op": "ADD"
+   },
+   "metas": [
+    {
+     "texto": {
+      "pt": "Subtrair dois números iguais e fazer sair 0",
+      "en": "Subtract two equal numbers so that 0 comes out"
+     },
+     "cond": {
+      "op": "SUB",
+      "r": 0,
+      "z": 1
+     },
+     "sol": {
+      "a": 6,
+      "b": 6,
+      "op": "SUB"
+     }
+    }
+   ]
+  },
+  "resposta": {
+   "tipo": "escolha",
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O resultado é 0 e a luz Z acende: A − B = 0 quer dizer A = B",
+      "en": "The result is 0 and the Z light turns on: A − B = 0 means A = B"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. É assim que o processador compara dois números: subtrai e olha o Z.",
+      "en": "Right. That's how the processor compares two numbers: subtract and look at Z."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A ALU dá erro, porque não sabe comparar",
+      "en": "The ALU gives an error, because it can't compare"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ela não precisa de uma peça de comparar: a subtração já responde.",
+      "en": "It doesn't need a comparing part: the subtraction already answers."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A luz N acende, porque o resultado é negativo",
+      "en": "The N light turns on, because the result is negative"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Com números iguais o resultado é 0, que não é negativo.",
+      "en": "With equal numbers the result is 0, which isn't negative."
+     }
+    }
+   ],
+   "pergunta": {
+    "pt": "O que isso mostra?",
+    "en": "What does that show?"
+   }
+  },
+  "esperarMeta": true,
+  "pistas": [
+   {
+    "pt": "Escolha Subtrair e ponha o mesmo número em A e em B.",
+    "en": "Choose Subtract and put the same number in A and B."
+   },
+   {
+    "pt": "Observe o resultado e a luz Z.",
+    "en": "Look at the result and the Z light."
+   },
+   {
+    "pt": "Exemplo resolvido: 6 − 6 = 0000 e **Z = 1**: os números eram iguais.",
+    "en": "Worked example: 6 − 6 = 0000 and **Z = 1**: the numbers were equal."
+   }
+  ],
+  "regra": {
+   "pt": "Para comparar A e B, a máquina subtrai: Z = 1 quer dizer A = B.",
+   "en": "To compare A and B, the machine subtracts: Z = 1 means A = B."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "bison",
+   "pergunta": {
+    "pt": "Quanto é **5 − 1** feito como 0101 + NÃO 0001 + 1? Escreva os 4 bits.",
+    "en": "What is **5 − 1** done as 0101 + NOT 0001 + 1? Write the 4 bits."
+   },
+   "resposta": {
+    "tipo": "texto",
+    "aceitas": [
+     "0100",
+     "100"
+    ],
+    "erros": [
+     {
+      "valor": "0110",
+      "fb": {
+       "pt": "Isso é 5 + 1. Para subtrair, inverta B e some 1.",
+       "en": "That's 5 + 1. To subtract, invert B and add 1."
+      }
+     }
+    ],
+    "formato": "bits"
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Subtração: A − B = A + NÃO B + 1 (somar o complemento de dois). O vai-um que sobra da última coluna é descartado. Resultado negativo sai em complemento de dois. Subtrair iguais dá 0 e acende Z: é assim que a máquina compara.",
+  "en": "Subtraction: A − B = A + NOT B + 1 (add the two's complement). The carry left over from the last column is dropped. A negative result comes out in two's complement. Subtracting equal numbers gives 0 and lights Z: that's how the machine compares."
+ }
+}

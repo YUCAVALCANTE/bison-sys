@@ -1,0 +1,465 @@
+{
+ "id": "um-passo-de-cada-vez",
+ "mundo": "07",
+ "quem": "bison",
+ "titulo": {
+  "pt": "Um passo de cada vez",
+  "en": "One step at a time"
+ },
+ "seo": {
+  "slug": "ciclo-busca-decodifica-executa",
+  "titulo": {
+   "pt": "Ciclo de busca, decodificação e execução: como a CPU roda uma instrução",
+   "en": "Fetch, decode, execute cycle: how the CPU runs an instruction"
+  },
+  "descricao": {
+   "pt": "Veja a CPU por dentro, fase por fase: a busca da instrução na memória, a decodificação pela unidade de controle e a execução. Acompanhe PC, IR e acumulador na Sílex-8.",
+   "en": "See inside the CPU, phase by phase: fetching the instruction from memory, decoding by the control unit and execution. Follow PC, IR and the accumulator on the Sílex-8."
+  }
+ },
+ "abertura": {
+  "pt": "“Uma instrução” parece um passo só. O Bison abre a tampa da Sílex-8 e liga um relógio bem lento: “Olhe de perto. Cada instrução são **três movimentos**, sempre os mesmos.”",
+  "en": "“One instruction” looks like a single step. Bison opens the Sílex-8's lid and sets a very slow clock: “Look closely. Every instruction is **three moves**, always the same.”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "A CPU repete para sempre o **ciclo**: **busca** (copia para o **IR** o byte apontado pelo **PC** e soma 1 no PC), **decodifica** (a **unidade de controle** lê o opcode e prepara os caminhos: qual MUX, qual operação da ALU) e **executa** (faz a operação e guarda o resultado).",
+    "en": "The CPU repeats the **cycle** forever: **fetch** (copies the byte the **PC** points at into the **IR** and adds 1 to the PC), **decode** (the **control unit** reads the opcode and sets up the paths: which MUX, which ALU operation) and **execute** (does the operation and stores the result)."
+   },
+   {
+    "pt": "Cada fase acontece num tique do relógio. Ver uma fase de cada vez é como ver um filme quadro a quadro: dá para perceber exatamente quando cada registrador muda.",
+    "en": "Each phase happens on a clock tick. Watching one phase at a time is like watching a film frame by frame: you can see exactly when each register changes."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "IR (registrador de instrução)",
+     "en": "IR (instruction register)"
+    },
+    "def": {
+     "pt": "Guarda a instrução que está sendo decodificada e executada.",
+     "en": "Holds the instruction being decoded and executed."
+    },
+    "dia": {
+     "pt": "A receita aberta em cima da bancada.",
+     "en": "The recipe lying open on the counter."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Unidade de controle",
+     "en": "Control unit"
+    },
+    "def": {
+     "pt": "A parte da CPU que lê o opcode e liga os caminhos certos para cada instrução.",
+     "en": "The CPU part that reads the opcode and switches on the right paths for each instruction."
+    },
+    "dia": {
+     "pt": "O maestro: não toca nada, mas diz quem toca.",
+     "en": "The conductor: plays nothing, but says who plays."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Ciclo de instrução",
+     "en": "Instruction cycle"
+    },
+    "def": {
+     "pt": "Busca, decodifica, executa, e de novo.",
+     "en": "Fetch, decode, execute, and again."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "O PC vale 0 e o endereço 0 guarda **LDI 6**.",
+    "en": "The PC is 0 and address 0 holds **LDI 6**."
+   },
+   "passos": [
+    {
+     "pt": "**Busca**: IR ← LDI 6; PC vira 1.",
+     "en": "**Fetch**: IR ← LDI 6; PC becomes 1."
+    },
+    {
+     "pt": "**Decodifica**: a unidade de controle vê o opcode 5 (LDI) e liga o caminho do operando até o ACC.",
+     "en": "**Decode**: the control unit sees opcode 5 (LDI) and connects the operand's path to ACC."
+    },
+    {
+     "pt": "**Executa**: ACC ← 6.",
+     "en": "**Execute**: ACC ← 6."
+    }
+   ],
+   "conclusao": {
+    "pt": "Repare: o PC já aponta para a **próxima** instrução antes de a atual terminar.",
+    "en": "Notice: the PC already points at the **next** instruction before the current one finishes."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Em qual fase o PC avança?",
+    "en": "In which phase does the PC move forward?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Na busca",
+      "en": "In fetch"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Logo depois de copiar a instrução para o IR.",
+      "en": "Right after copying the instruction into the IR."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Na decodificação",
+      "en": "In decode"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A decodificação só lê o opcode.",
+      "en": "Decoding only reads the opcode."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Só depois de executar",
+      "en": "Only after executing"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Na Sílex-8, o PC já anda na busca.",
+      "en": "On the Sílex-8, the PC already moves in fetch."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "Aperte **Uma fase** e acompanhe a primeira instrução, LDI 6, até ela terminar.",
+     "en": "Press **One phase** and follow the first instruction, LDI 6, until it finishes."
+    }
+   ],
+   "bancada": {
+    "tipo": "maquina",
+    "asm": "LDI 6\nOUT\nHLT",
+    "botoes": [
+     "fase"
+    ],
+    "metas": [
+     {
+      "texto": {
+       "pt": "Buscar: o IR recebe LDI 6 e o PC vai para 1",
+       "en": "Fetch: IR gets LDI 6 and the PC goes to 1"
+      },
+      "cond": {
+       "fase": "decodifica",
+       "pc": 1
+      }
+     },
+     {
+      "texto": {
+       "pt": "Decodificar",
+       "en": "Decode"
+      },
+      "cond": {
+       "fase": "executa",
+       "pc": 1
+      }
+     },
+     {
+      "texto": {
+       "pt": "Executar: o ACC recebe 6",
+       "en": "Execute: ACC gets 6"
+      },
+      "cond": {
+       "fase": "busca",
+       "acc": 6
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Cada clique é uma fase. A faixa “Busca, Decodifica, Executa” mostra qual vem a seguir.",
+     "en": "Each click is one phase. The “Fetch, Decode, Execute” strip shows which one is next."
+    },
+    {
+     "pt": "O ACC só muda na execução.",
+     "en": "ACC only changes during execution."
+    },
+    {
+     "pt": "Exemplo resolvido: três cliques: busca (PC = 1), decodifica, executa (ACC = 6).",
+     "en": "Worked example: three clicks: fetch (PC = 1), decode, execute (ACC = 6)."
+    }
+   ],
+   "regra": {
+    "pt": "Toda instrução passa por busca, decodificação e execução, nessa ordem.",
+    "en": "Every instruction goes through fetch, decode and execute, in that order."
+   }
+  },
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "A Faísca quer saber quantas fases a Sílex-8 gasta num programa inteiro. Rode este de três instruções **por fases**, até parar.",
+     "en": "Faísca wants to know how many phases the Sílex-8 spends on a whole program. Run this three-instruction program **phase by phase**, until it halts."
+    }
+   ],
+   "bancada": {
+    "tipo": "maquina",
+    "asm": "LDI 6\nOUT\nHLT",
+    "botoes": [
+     "fase"
+    ],
+    "metas": [
+     {
+      "texto": {
+       "pt": "Rodar o programa inteiro por fases",
+       "en": "Run the whole program phase by phase"
+      },
+      "cond": {
+       "parada": true,
+       "ciclos": 3
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 9,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 3,
+      "fb": {
+       "pt": "3 são as instruções. Cada uma tem três fases.",
+       "en": "3 is the number of instructions. Each has three phases."
+      }
+     }
+    ],
+    "pergunta": {
+     "pt": "Quantas fases foram, ao todo?",
+     "en": "How many phases were there in total?"
+    }
+   },
+   "esperarMeta": true,
+   "pistas": [
+    {
+     "pt": "Conte seus cliques.",
+     "en": "Count your clicks."
+    },
+    {
+     "pt": "Três instruções × três fases.",
+     "en": "Three instructions × three phases."
+    },
+    {
+     "pt": "Exemplo resolvido: 3 × 3 = **9** fases.",
+     "en": "Worked example: 3 × 3 = **9** phases."
+    }
+   ],
+   "regra": {
+    "pt": "Fases de um programa = instruções executadas × 3 (na Sílex-8).",
+    "en": "Phases in a program = instructions run × 3 (on the Sílex-8)."
+   }
+  },
+  {
+   "quem": "quartzo",
+   "pergunta": [
+    {
+     "pt": "O Quartzo pergunta sobre a decodificação: na instrução ADD 15, o que a unidade de controle faz?",
+     "en": "Quartzo asks about decoding: for the instruction ADD 15, what does the control unit do?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Lê o opcode 2 e prepara a ALU para somar o ACC com o valor do endereço 15",
+       "en": "Reads opcode 2 and sets the ALU to add ACC and the value at address 15"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Isso: ela não soma, ela prepara quem soma.",
+       "en": "Right: it doesn't add, it prepares whoever adds."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Soma o ACC com 15",
+       "en": "Adds 15 to ACC"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Somar é trabalho da ALU, na execução. E o 15 é um endereço.",
+       "en": "Adding is the ALU's job, in execute. And 15 is an address."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Busca a próxima instrução",
+       "en": "Fetches the next instruction"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Isso é a busca, a fase anterior.",
+       "en": "That's fetch, the previous phase."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "A unidade de controle é o maestro.",
+     "en": "The control unit is the conductor."
+    },
+    {
+     "pt": "Ela liga caminhos; quem faz a conta é a ALU.",
+     "en": "It connects paths; the ALU does the arithmetic."
+    },
+    {
+     "pt": "Exemplo resolvido: decodificar ADD 15 = escolher a operação Somar na ALU e ligar o endereço 15 à entrada dela.",
+     "en": "Worked example: decoding ADD 15 = choosing Add on the ALU and wiring address 15 to its input."
+    }
+   ],
+   "regra": {
+    "pt": "Decodificar é preparar: a unidade de controle escolhe operação e caminhos a partir do opcode.",
+    "en": "Decoding is preparing: the control unit picks the operation and paths from the opcode."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "quartzo",
+  "pergunta": [
+   {
+    "pt": "Pare a máquina **exatamente** quando ela acabou de buscar ADD 15, antes de decodificar. Nesse instante, quanto vale o ACC?",
+    "en": "Stop the machine **exactly** when it has just fetched ADD 15, before decoding. At that instant, what is ACC?"
+   }
+  ],
+  "bancada": {
+   "tipo": "maquina",
+   "asm": "LDA 14\nADD 15\nOUT\nHLT\nORG 14\nDB 2\nDB 9",
+   "botoes": [
+    "fase"
+   ],
+   "metas": [
+    {
+     "texto": {
+      "pt": "Parar logo depois da busca de ADD 15",
+      "en": "Stop right after fetching ADD 15"
+     },
+     "cond": {
+      "fase": "decodifica",
+      "pc": 2
+     }
+    }
+   ]
+  },
+  "resposta": {
+   "tipo": "numero",
+   "valor": 2,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 11,
+     "fb": {
+      "pt": "ADD 15 ainda não foi executado: só buscado.",
+      "en": "ADD 15 hasn't run yet: it's only been fetched."
+     }
+    },
+    {
+     "valor": 9,
+     "fb": {
+      "pt": "O 9 está no endereço 15; ainda não entrou no ACC.",
+      "en": "The 9 is at address 15; it hasn't entered ACC yet."
+     }
+    }
+   ],
+   "pergunta": {
+    "pt": "Quanto vale o ACC agora?",
+    "en": "What is ACC now?"
+   }
+  },
+  "esperarMeta": true,
+  "pistas": [
+   {
+    "pt": "Depois de LDA 14, o ACC vale 2. ADD 15 só muda o ACC na execução.",
+    "en": "After LDA 14, ACC is 2. ADD 15 only changes ACC in execute."
+   },
+   {
+    "pt": "A meta é a 4ª fase: busca, decodifica, executa (LDA) e busca (ADD).",
+    "en": "The goal is the 4th phase: fetch, decode, execute (LDA) and fetch (ADD)."
+   },
+   {
+    "pt": "Exemplo resolvido: 4 cliques; o IR mostra ADD 15 e o ACC ainda vale **2**.",
+    "en": "Worked example: 4 clicks; the IR shows ADD 15 and ACC is still **2**."
+   }
+  ],
+  "regra": {
+   "pt": "Buscar não executa: o resultado só aparece na fase de execução.",
+   "en": "Fetching doesn't execute: the result only shows up in the execute phase."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "bison",
+   "pergunta": {
+    "pt": "Qual é a ordem das fases?",
+    "en": "What is the order of the phases?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Busca, decodifica, executa",
+       "en": "Fetch, decode, execute"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Sempre.",
+       "en": "Always."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Decodifica, busca, executa",
+       "en": "Decode, fetch, execute"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Não dá para decodificar o que ainda não foi buscado.",
+       "en": "You can't decode what hasn't been fetched."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Executa, busca, decodifica",
+       "en": "Execute, fetch, decode"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "A execução é a última.",
+       "en": "Execution comes last."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Ciclo da CPU: busca (IR ← memória[PC], PC + 1), decodifica (a unidade de controle lê o opcode e prepara caminhos), executa (a operação acontece). Um tique por fase.",
+  "en": "CPU cycle: fetch (IR ← memory[PC], PC + 1), decode (the control unit reads the opcode and sets up paths), execute (the operation happens). One tick per phase."
+ }
+}

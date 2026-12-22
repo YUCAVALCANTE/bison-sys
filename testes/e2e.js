@@ -38,7 +38,7 @@ function arquivosExistem(html, dir) {
   ok(ld['@type'] === 'Course' && ld.syllabusSections.length === 12 && ld.isAccessibleForFree, 'JSON-LD Course válido, com os 12 mundos e gratuito');
   ok(/<h1[^>]*>[\s\S]*Curso de arquitetura de computadores grátis/.test(ementa), 'o <h1> da ementa tem a busca principal (SEO)');
   const aulas = fs.readdirSync(path.join(RAIZ, 'aulas'));
-  ok(aulas.length === 12, 'uma aula aberta por missão (12)');
+  ok(aulas.length === 35, 'uma aula aberta por missão (35)');
   for (const a of aulas) {
     const h = ler(`aulas/${a}/index.html`);
     const faltam = arquivosExistem(h, `aulas/${a}`);
@@ -58,9 +58,9 @@ function arquivosExistem(html, dir) {
   ok((await p.locator('.voltar-cf[href="/code-fauna/"]').count()) === 1, 'botão "< Code Fauna" no topo');
   ok((await p.locator('.mundo').count()) === 12, 'a ementa mostra os 12 mundos');
   ok((await p.locator('.ato').count()) === 4, 'os 4 atos aparecem');
-  ok((await p.locator('.mundo.jogavel').count()) === 4, 'os 4 mundos jogáveis estão marcados');
+  ok((await p.locator('.mundo.jogavel').count()) === 12, 'os 12 mundos jogáveis estão marcados');
   ok((await p.locator('.etapa').count()) === 6, 'o ciclo tem as 6 etapas');
-  ok((await p.locator('a[href^="../#/missao/"]').count()) === 12, 'cada missão jogável tem link direto para o jogo');
+  ok((await p.locator('a[href^="../#/missao/"]').count()) === 35, 'cada missão jogável tem link direto para o jogo');
   const semPar = await p.evaluate(() => [...document.querySelectorAll('[data-pt]')].filter(e => !e.hasAttribute('data-en')).length);
   ok(semPar === 0, 'todo texto em PT tem versão em EN');
   const filhos = await p.evaluate(() => [...document.querySelectorAll('[data-pt]')].filter(e => e.children.length).length);

@@ -33,6 +33,48 @@ export const PERGUNTAS = {
     { p: { pt: 'Num latch SR, S = 0 e R = 0. O que acontece com a luz?', en: 'In an SR latch, S = 0 and R = 0. What happens to the light?' },
       op: [o('Apaga', 'It turns off'), o('Acende', 'It turns on'), o('Guarda o que estava', 'It keeps what it had', true), o('Pisca', 'It blinks')] },
   ],
+  '05': [
+    { p: { pt: 'Um multiplexador tem A = 0, B = 1 e seletor S = 0. O que sai?', en: 'A multiplexer has A = 0, B = 1 and selector S = 0. What comes out?' },
+      op: [o('0, porque S = 0 escolhe A', '0, because S = 0 picks A', true), o('1, porque S = 0 escolhe B', '1, because S = 0 picks B'), o('1, a soma de A e B', '1, the sum of A and B'), o('Nada', 'Nothing')] },
+    { p: { pt: 'Como a ALU calcula A − B?', en: 'How does the ALU compute A − B?' },
+      op: [o('A + (NÃO B) + 1', 'A + (NOT B) + 1', true), o('A + B', 'A + B'), o('(NÃO A) + B', '(NOT A) + B'), o('Com uma peça só para subtrair', 'With a part just for subtracting')] },
+  ],
+  '06': [
+    { p: { pt: 'Na Sílex-8, a instrução 0001 1110 é LDA 14. Qual parte é o opcode?', en: 'On the Sílex-8, the instruction 0001 1110 is LDA 14. Which part is the opcode?' },
+      op: [o('0001', '0001', true), o('1110', '1110'), o('O byte inteiro', 'The whole byte'), o('14', '14')] },
+    { p: { pt: 'O que faz um byte da memória ser executado como instrução?', en: 'What makes a memory byte get executed as an instruction?' },
+      op: [o('O PC apontar para ele', 'The PC pointing at it', true), o('Ser maior que 15', 'Being greater than 15'), o('Estar no endereço 0', 'Being at address 0'), o('Nada: dados nunca são executados', 'Nothing: data is never executed')] },
+  ],
+  '07': [
+    { p: { pt: 'Qual é a ordem das fases da CPU?', en: 'What is the order of the CPU phases?' },
+      op: [o('Busca, decodifica, executa', 'Fetch, decode, execute', true), o('Executa, busca, decodifica', 'Execute, fetch, decode'), o('Decodifica, executa, busca', 'Decode, execute, fetch'), o('Só executa', 'Only execute')] },
+    { p: { pt: 'O último resultado foi zero e a instrução é JZ 9. Para onde vai o PC?', en: 'The last result was zero and the instruction is JZ 9. Where does the PC go?' },
+      op: [o('Para 9', 'To 9', true), o('Para a instrução de baixo', 'To the next instruction'), o('Para 0', 'To 0'), o('A máquina para', 'The machine halts')] },
+  ],
+  '08': [
+    { p: { pt: 'Num laço de contagem regressiva, o que faz o programa sair do laço?', en: 'In a countdown loop, what makes the program leave the loop?' },
+      op: [o('Um JZ quando a conta chega a zero', 'A JZ when the count reaches zero', true), o('O JMP do fim', 'The JMP at the end'), o('O rótulo', 'The label'), o('O HLT do começo', 'The HLT at the start')] },
+    { p: { pt: 'PUSH 1, PUSH 2, PUSH 3 e um POP. O que volta para o ACC?', en: 'PUSH 1, PUSH 2, PUSH 3 and one POP. What comes back to ACC?' },
+      op: [o('3', '3', true), o('1', '1'), o('6', '6'), o('2', '2')] },
+  ],
+  '09': [
+    { p: { pt: 'O que é um acerto (hit) de cache?', en: 'What is a cache hit?' },
+      op: [o('O dado já estava na cache', 'The data was already in the cache', true), o('O dado foi buscado na RAM', 'The data was fetched from RAM'), o('Um erro de memória', 'A memory error'), o('Apagar a cache', 'Clearing the cache')] },
+    { p: { pt: 'Uma tabela está guardada linha por linha. Qual percurso aproveita melhor a cache?', en: 'A table is stored row by row. Which traversal makes best use of the cache?' },
+      op: [o('Por linhas', 'By rows', true), o('Por colunas', 'By columns'), o('Tanto faz', 'It doesn\'t matter'), o('Em ordem aleatória', 'In random order')] },
+  ],
+  '10': [
+    { p: { pt: 'Na interrupção, quem avisa que há algo novo?', en: 'With an interrupt, who signals that there is something new?' },
+      op: [o('O aparelho', 'The device', true), o('O processador, perguntando', 'The processor, by asking'), o('O programador', 'The programmer'), o('A cache', 'The cache')] },
+    { p: { pt: 'Na E/S mapeada em memória, como se acende um painel no endereço 15?', en: 'With memory-mapped I/O, how do you light a panel at address 15?' },
+      op: [o('Escrevendo nele com STA 15', 'Writing to it with STA 15', true), o('Com uma instrução especial de painel', 'With a special panel instruction'), o('Somando 15 no ACC', 'Adding 15 to ACC'), o('Não dá', 'You can\'t')] },
+  ],
+  '11': [
+    { p: { pt: 'Num pipeline de 4 estágios, quantos ciclos levam 4 instruções independentes?', en: 'In a 4-stage pipeline, how many cycles do 4 independent instructions take?' },
+      op: [o('7', '7', true), o('16', '16'), o('4', '4'), o('8', '8')] },
+    { p: { pt: 'Um trabalho tem 2 s que não se dividem e 8 s que se dividem. Quanto leva com 4 núcleos?', en: 'A job has 2 s that can\'t be split and 8 s that can. How long with 4 cores?' },
+      op: [o('4 s', '4 s', true), o('2,5 s', '2.5 s'), o('10 s', '10 s'), o('2 s', '2 s')] },
+  ],
 };
 
 export function telaDiagnostico(C, raiz, { aoSair }) {

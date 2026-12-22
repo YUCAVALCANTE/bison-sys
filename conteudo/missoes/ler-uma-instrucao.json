@@ -1,0 +1,864 @@
+{
+ "id": "ler-uma-instrucao",
+ "mundo": "06",
+ "quem": "bison",
+ "titulo": {
+  "pt": "Ler uma instrução",
+  "en": "Reading an instruction"
+ },
+ "seo": {
+  "slug": "opcode-e-operando",
+  "titulo": {
+   "pt": "Opcode e operando: como uma instrução de máquina é escrita em bits",
+   "en": "Opcode and operand: how a machine instruction is written in bits"
+  },
+  "descricao": {
+   "pt": "Entenda como o processador lê uma instrução: os bits do opcode dizem o que fazer e os bits do operando dizem com o quê. Decodifique instruções de 8 bits da Sílex-8.",
+   "en": "Understand how the processor reads an instruction: the opcode bits say what to do and the operand bits say what with. Decode the Sílex-8's 8-bit instructions."
+  }
+ },
+ "abertura": {
+  "pt": "A ALU está pronta, mas ninguém diz a ela **o que fazer**. O Bison abre uma gaveta cheia de cartões perfurados: “Cada cartão é uma ordem. A Sílex-8 lê **8 bits por vez** e sabe, só pelos bits, o que fazer.”",
+  "en": "The ALU is ready, but nobody tells it **what to do**. Bison opens a drawer full of punched cards: “Each card is an order. The Sílex-8 reads **8 bits at a time** and knows, from the bits alone, what to do.”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "Uma **instrução** da Sílex-8 é um byte (8 bits) dividido em duas metades. Os 4 bits da esquerda são o **opcode**: o código da operação. Os 4 da direita são o **operando**: geralmente um endereço da memória (0 a 15).",
+    "en": "A Sílex-8 **instruction** is a byte (8 bits) split into two halves. The 4 leftmost bits are the **opcode**: the operation's code. The 4 on the right are the **operand**: usually a memory address (0 to 15)."
+   },
+   {
+    "pt": "**0001 1110** é opcode 1 (LDA, carregar) com operando 14: “ponha no acumulador o que está no endereço 14”. Para as pessoas, escrevemos **LDA 14**; para a máquina, são só bits. Esse apelido curto é o **mnemônico**.",
+    "en": "**0001 1110** is opcode 1 (LDA, load) with operand 14: “put what's at address 14 in the accumulator”. For people we write **LDA 14**; for the machine it's just bits. That short nickname is the **mnemonic**."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Opcode",
+     "en": "Opcode"
+    },
+    "def": {
+     "pt": "Os bits da instrução que dizem qual operação fazer.",
+     "en": "The instruction bits that say which operation to do."
+    },
+    "dia": {
+     "pt": "O verbo da frase: “carregue”, “some”, “pule”.",
+     "en": "The sentence's verb: “load”, “add”, “jump”."
+    },
+    "maquina": {
+     "pt": "Na Sílex-8, os 4 bits da esquerda.",
+     "en": "On the Sílex-8, the 4 leftmost bits."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Operando",
+     "en": "Operand"
+    },
+    "def": {
+     "pt": "Os bits que dizem com o quê a operação trabalha, como um endereço.",
+     "en": "The bits that say what the operation works on, such as an address."
+    },
+    "dia": {
+     "pt": "O complemento da frase: “carregue **a caixa 14**”.",
+     "en": "The sentence's object: “load **box 14**”."
+    },
+    "maquina": {
+     "pt": "Na Sílex-8, os 4 bits da direita.",
+     "en": "On the Sílex-8, the 4 rightmost bits."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Acumulador (ACC)",
+     "en": "Accumulator (ACC)"
+    },
+    "def": {
+     "pt": "O registrador onde a Sílex-8 faz as contas: a ALU sempre usa o ACC e devolve o resultado nele.",
+     "en": "The register where the Sílex-8 does its arithmetic: the ALU always uses ACC and returns the result to it."
+    },
+    "maquina": {
+     "pt": "LDA enche o ACC; ADD soma no ACC.",
+     "en": "LDA fills ACC; ADD adds into ACC."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "O byte **0010 1111** (2F em hexadecimal).",
+    "en": "The byte **0010 1111** (2F in hexadecimal)."
+   },
+   "passos": [
+    {
+     "pt": "Metade esquerda: 0010 = 2. Na tabela, opcode 2 é **ADD**.",
+     "en": "Left half: 0010 = 2. In the table, opcode 2 is **ADD**."
+    },
+    {
+     "pt": "Metade direita: 1111 = 15. É o endereço.",
+     "en": "Right half: 1111 = 15. That's the address."
+    },
+    {
+     "pt": "Instrução: **ADD 15**, “some ao ACC o que está no endereço 15”.",
+     "en": "Instruction: **ADD 15**, “add what's at address 15 to ACC”."
+    }
+   ],
+   "bancada": {
+    "tipo": "tabela",
+    "legenda": {
+     "pt": "A tabela de opcodes da Sílex-8, pregada na parede",
+     "en": "The Sílex-8 opcode table, pinned to the wall"
+    },
+    "colunas": [
+     {
+      "pt": "Opcode",
+      "en": "Opcode"
+     },
+     {
+      "pt": "Nome",
+      "en": "Name"
+     },
+     {
+      "pt": "O que faz",
+      "en": "What it does"
+     }
+    ],
+    "linhas": [
+     [
+      "0001 (1)",
+      "LDA a",
+      {
+       "pt": "carrega no ACC o valor do endereço a",
+       "en": "loads the value at address a into ACC"
+      }
+     ],
+     [
+      "0010 (2)",
+      "ADD a",
+      {
+       "pt": "soma ao ACC o valor do endereço a",
+       "en": "adds the value at address a to ACC"
+      }
+     ],
+     [
+      "0011 (3)",
+      "SUB a",
+      {
+       "pt": "subtrai do ACC o valor do endereço a",
+       "en": "subtracts the value at address a from ACC"
+      }
+     ],
+     [
+      "0100 (4)",
+      "STA a",
+      {
+       "pt": "guarda o ACC no endereço a",
+       "en": "stores ACC at address a"
+      }
+     ],
+     [
+      "0101 (5)",
+      "LDI n",
+      {
+       "pt": "põe o número n (0 a 15) no ACC",
+       "en": "puts the number n (0 to 15) in ACC"
+      }
+     ],
+     [
+      "0110 (6)",
+      "JMP a",
+      {
+       "pt": "pula para o endereço a",
+       "en": "jumps to address a"
+      }
+     ],
+     [
+      "0111 (7)",
+      "JZ a",
+      {
+       "pt": "pula para a se o último resultado foi zero",
+       "en": "jumps to a if the last result was zero"
+      }
+     ],
+     [
+      "1110 (14)",
+      "OUT",
+      {
+       "pt": "escreve o ACC na fita de saída",
+       "en": "writes ACC to the output tape"
+      }
+     ],
+     [
+      "1111 (15)",
+      "HLT",
+      {
+       "pt": "para a máquina",
+       "en": "halts the machine"
+      }
+     ]
+    ]
+   },
+   "conclusao": {
+    "pt": "Cada dígito hexadecimal é uma metade: 2F → opcode 2, endereço F (15).",
+    "en": "Each hex digit is one half: 2F → opcode 2, address F (15)."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Na instrução 0001 0111, qual é o opcode?",
+    "en": "In the instruction 0001 0111, what is the opcode?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "0001 (LDA)",
+      "en": "0001 (LDA)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Os 4 bits da esquerda.",
+      "en": "The 4 leftmost bits."
+     }
+    },
+    {
+     "texto": {
+      "pt": "0111",
+      "en": "0111"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Essa é a metade da direita: o operando (7).",
+      "en": "That's the right half: the operand (7)."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A instrução inteira",
+      "en": "The whole instruction"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O opcode é só a parte que diz a operação.",
+      "en": "The opcode is just the part that says the operation."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "A instrução **LDA 14** em bits é 0001 1110. Escreva só o **operando**, em binário.",
+     "en": "The instruction **LDA 14** in bits is 0001 1110. Write just the **operand**, in binary."
+    }
+   ],
+   "dados": {
+    "legenda": {
+     "pt": "A tabela de opcodes da Sílex-8, pregada na parede",
+     "en": "The Sílex-8 opcode table, pinned to the wall"
+    },
+    "colunas": [
+     {
+      "pt": "Opcode",
+      "en": "Opcode"
+     },
+     {
+      "pt": "Nome",
+      "en": "Name"
+     },
+     {
+      "pt": "O que faz",
+      "en": "What it does"
+     }
+    ],
+    "linhas": [
+     [
+      "0001 (1)",
+      "LDA a",
+      {
+       "pt": "carrega no ACC o valor do endereço a",
+       "en": "loads the value at address a into ACC"
+      }
+     ],
+     [
+      "0010 (2)",
+      "ADD a",
+      {
+       "pt": "soma ao ACC o valor do endereço a",
+       "en": "adds the value at address a to ACC"
+      }
+     ],
+     [
+      "0011 (3)",
+      "SUB a",
+      {
+       "pt": "subtrai do ACC o valor do endereço a",
+       "en": "subtracts the value at address a from ACC"
+      }
+     ],
+     [
+      "0100 (4)",
+      "STA a",
+      {
+       "pt": "guarda o ACC no endereço a",
+       "en": "stores ACC at address a"
+      }
+     ],
+     [
+      "0101 (5)",
+      "LDI n",
+      {
+       "pt": "põe o número n (0 a 15) no ACC",
+       "en": "puts the number n (0 to 15) in ACC"
+      }
+     ],
+     [
+      "0110 (6)",
+      "JMP a",
+      {
+       "pt": "pula para o endereço a",
+       "en": "jumps to address a"
+      }
+     ],
+     [
+      "0111 (7)",
+      "JZ a",
+      {
+       "pt": "pula para a se o último resultado foi zero",
+       "en": "jumps to a if the last result was zero"
+      }
+     ],
+     [
+      "1110 (14)",
+      "OUT",
+      {
+       "pt": "escreve o ACC na fita de saída",
+       "en": "writes ACC to the output tape"
+      }
+     ],
+     [
+      "1111 (15)",
+      "HLT",
+      {
+       "pt": "para a máquina",
+       "en": "halts the machine"
+      }
+     ]
+    ]
+   },
+   "resposta": {
+    "tipo": "texto",
+    "aceitas": [
+     "1110"
+    ],
+    "erros": [
+     {
+      "valor": "0001",
+      "fb": {
+       "pt": "0001 é o opcode (LDA). O operando é a metade da direita.",
+       "en": "0001 is the opcode (LDA). The operand is the right half."
+      }
+     },
+     {
+      "valor": "00011110",
+      "fb": {
+       "pt": "Essa é a instrução inteira. Só a metade da direita.",
+       "en": "That's the whole instruction. Just the right half."
+      }
+     }
+    ],
+    "formato": "bits"
+   },
+   "pistas": [
+    {
+     "pt": "O operando é a metade da direita.",
+     "en": "The operand is the right half."
+    },
+    {
+     "pt": "14 = 8 + 4 + 2.",
+     "en": "14 = 8 + 4 + 2."
+    },
+    {
+     "pt": "Exemplo resolvido: 0001 **1110**: operando 1110 = 14.",
+     "en": "Worked example: 0001 **1110**: operand 1110 = 14."
+    }
+   ],
+   "regra": {
+    "pt": "Instrução da Sílex-8: 4 bits de opcode (esquerda) + 4 bits de operando (direita).",
+    "en": "Sílex-8 instruction: 4 opcode bits (left) + 4 operand bits (right)."
+   }
+  },
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "A Faísca acha um cartão com o byte **4D** (hexadecimal). Que instrução é essa?",
+     "en": "Faísca finds a card with the byte **4D** (hexadecimal). Which instruction is it?"
+    }
+   ],
+   "dados": {
+    "legenda": {
+     "pt": "A tabela de opcodes da Sílex-8, pregada na parede",
+     "en": "The Sílex-8 opcode table, pinned to the wall"
+    },
+    "colunas": [
+     {
+      "pt": "Opcode",
+      "en": "Opcode"
+     },
+     {
+      "pt": "Nome",
+      "en": "Name"
+     },
+     {
+      "pt": "O que faz",
+      "en": "What it does"
+     }
+    ],
+    "linhas": [
+     [
+      "0001 (1)",
+      "LDA a",
+      {
+       "pt": "carrega no ACC o valor do endereço a",
+       "en": "loads the value at address a into ACC"
+      }
+     ],
+     [
+      "0010 (2)",
+      "ADD a",
+      {
+       "pt": "soma ao ACC o valor do endereço a",
+       "en": "adds the value at address a to ACC"
+      }
+     ],
+     [
+      "0011 (3)",
+      "SUB a",
+      {
+       "pt": "subtrai do ACC o valor do endereço a",
+       "en": "subtracts the value at address a from ACC"
+      }
+     ],
+     [
+      "0100 (4)",
+      "STA a",
+      {
+       "pt": "guarda o ACC no endereço a",
+       "en": "stores ACC at address a"
+      }
+     ],
+     [
+      "0101 (5)",
+      "LDI n",
+      {
+       "pt": "põe o número n (0 a 15) no ACC",
+       "en": "puts the number n (0 to 15) in ACC"
+      }
+     ],
+     [
+      "0110 (6)",
+      "JMP a",
+      {
+       "pt": "pula para o endereço a",
+       "en": "jumps to address a"
+      }
+     ],
+     [
+      "0111 (7)",
+      "JZ a",
+      {
+       "pt": "pula para a se o último resultado foi zero",
+       "en": "jumps to a if the last result was zero"
+      }
+     ],
+     [
+      "1110 (14)",
+      "OUT",
+      {
+       "pt": "escreve o ACC na fita de saída",
+       "en": "writes ACC to the output tape"
+      }
+     ],
+     [
+      "1111 (15)",
+      "HLT",
+      {
+       "pt": "para a máquina",
+       "en": "halts the machine"
+      }
+     ]
+    ]
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "STA 13: guardar o ACC no endereço 13",
+       "en": "STA 13: store ACC at address 13"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "4 = STA e D = 13.",
+       "en": "4 = STA and D = 13."
+      }
+     },
+     {
+      "texto": {
+       "pt": "LDA 13: carregar do endereço 13",
+       "en": "LDA 13: load from address 13"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "LDA é o opcode 1. Aqui o opcode é 4.",
+       "en": "LDA is opcode 1. Here the opcode is 4."
+      }
+     },
+     {
+      "texto": {
+       "pt": "STA 4: guardar no endereço 4",
+       "en": "STA 4: store at address 4"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O primeiro dígito é o opcode, não o endereço.",
+       "en": "The first digit is the opcode, not the address."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Cada dígito hexadecimal é uma metade do byte.",
+     "en": "Each hex digit is one half of the byte."
+    },
+    {
+     "pt": "4 é o opcode; D em decimal é…",
+     "en": "4 is the opcode; D in decimal is…"
+    },
+    {
+     "pt": "Exemplo resolvido: 4 → STA; D → 13. **STA 13**.",
+     "en": "Worked example: 4 → STA; D → 13. **STA 13**."
+    }
+   ],
+   "regra": {
+    "pt": "Em hexadecimal, o 1º dígito é o opcode e o 2º é o operando.",
+    "en": "In hexadecimal, the 1st digit is the opcode and the 2nd is the operand."
+   }
+  },
+  {
+   "quem": "quartzo",
+   "pergunta": [
+    {
+     "pt": "Hora de ver a Sílex-8 obedecer. A memória tem LDA 14, ADD 15, OUT e HLT, e os números 5 e 3 nos endereços 14 e 15. Aperte **Uma instrução** e acompanhe o ACC até a fita de saída mostrar o resultado.",
+     "en": "Time to watch the Sílex-8 obey. Memory holds LDA 14, ADD 15, OUT and HLT, and the numbers 5 and 3 at addresses 14 and 15. Press **One instruction** and follow ACC until the output tape shows the result."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "O que vai aparecer na fita de saída?",
+     "en": "What will appear on the output tape?"
+    },
+    "opcoes": [
+     {
+      "pt": "5",
+      "en": "5"
+     },
+     {
+      "pt": "8",
+      "en": "8"
+     },
+     {
+      "pt": "14 e 15",
+      "en": "14 and 15"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "LDA 14 põe 5 no ACC, ADD 15 soma 3, OUT escreve 8.",
+     "en": "LDA 14 puts 5 in ACC, ADD 15 adds 3, OUT writes 8."
+    }
+   },
+   "bancada": {
+    "tipo": "maquina",
+    "asm": "LDA 14\nADD 15\nOUT\nHLT\nORG 14\nDB 5\nDB 3",
+    "botoes": [
+     "instrucao"
+    ],
+    "metas": [
+     {
+      "texto": {
+       "pt": "Executar LDA 14 (o ACC recebe 5)",
+       "en": "Run LDA 14 (ACC gets 5)"
+      },
+      "cond": {
+       "acc": 5,
+       "pc": 1
+      }
+     },
+     {
+      "texto": {
+       "pt": "Executar ADD 15 (o ACC vira 8)",
+       "en": "Run ADD 15 (ACC becomes 8)"
+      },
+      "cond": {
+       "acc": 8,
+       "pc": 2
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ver 8 na fita de saída",
+       "en": "See 8 on the output tape"
+      },
+      "cond": {
+       "saida": [
+        8
+       ]
+      }
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "meta"
+   },
+   "pistas": [
+    {
+     "pt": "Uma instrução por clique. Olhe o ACC depois de cada uma.",
+     "en": "One instruction per click. Look at ACC after each one."
+    },
+    {
+     "pt": "ADD soma ao ACC o que está no endereço, não o número do endereço.",
+     "en": "ADD adds what's at the address, not the address number."
+    },
+    {
+     "pt": "Exemplo resolvido: ACC = 5, depois 5 + 3 = 8, e OUT escreve **8**.",
+     "en": "Worked example: ACC = 5, then 5 + 3 = 8, and OUT writes **8**."
+    }
+   ],
+   "concluir": {
+    "pt": "Quatro bytes, quatro ordens, e a Sílex-8 calculou sozinha. Você acabou de rodar o primeiro programa da oficina.",
+    "en": "Four bytes, four orders, and the Sílex-8 computed on its own. You just ran the workshop's first program."
+   },
+   "regra": {
+    "pt": "O operando de LDA e ADD é um endereço: a máquina usa o valor guardado lá.",
+    "en": "The operand of LDA and ADD is an address: the machine uses the value stored there."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "quartzo",
+  "pergunta": [
+   {
+    "pt": "O Quartzo troca um byte: agora o endereço 1 guarda **0011 1111**. Rode o programa. O que sai na fita?",
+    "en": "Quartzo swaps one byte: address 1 now holds **0011 1111**. Run the program. What comes out on the tape?"
+   }
+  ],
+  "dados": {
+   "legenda": {
+    "pt": "A tabela de opcodes da Sílex-8, pregada na parede",
+    "en": "The Sílex-8 opcode table, pinned to the wall"
+   },
+   "colunas": [
+    {
+     "pt": "Opcode",
+     "en": "Opcode"
+    },
+    {
+     "pt": "Nome",
+     "en": "Name"
+    },
+    {
+     "pt": "O que faz",
+     "en": "What it does"
+    }
+   ],
+   "linhas": [
+    [
+     "0001 (1)",
+     "LDA a",
+     {
+      "pt": "carrega no ACC o valor do endereço a",
+      "en": "loads the value at address a into ACC"
+     }
+    ],
+    [
+     "0010 (2)",
+     "ADD a",
+     {
+      "pt": "soma ao ACC o valor do endereço a",
+      "en": "adds the value at address a to ACC"
+     }
+    ],
+    [
+     "0011 (3)",
+     "SUB a",
+     {
+      "pt": "subtrai do ACC o valor do endereço a",
+      "en": "subtracts the value at address a from ACC"
+     }
+    ],
+    [
+     "0100 (4)",
+     "STA a",
+     {
+      "pt": "guarda o ACC no endereço a",
+      "en": "stores ACC at address a"
+     }
+    ],
+    [
+     "0101 (5)",
+     "LDI n",
+     {
+      "pt": "põe o número n (0 a 15) no ACC",
+      "en": "puts the number n (0 to 15) in ACC"
+     }
+    ],
+    [
+     "0110 (6)",
+     "JMP a",
+     {
+      "pt": "pula para o endereço a",
+      "en": "jumps to address a"
+     }
+    ],
+    [
+     "0111 (7)",
+     "JZ a",
+     {
+      "pt": "pula para a se o último resultado foi zero",
+      "en": "jumps to a if the last result was zero"
+     }
+    ],
+    [
+     "1110 (14)",
+     "OUT",
+     {
+      "pt": "escreve o ACC na fita de saída",
+      "en": "writes ACC to the output tape"
+     }
+    ],
+    [
+     "1111 (15)",
+     "HLT",
+     {
+      "pt": "para a máquina",
+      "en": "halts the machine"
+     }
+    ]
+   ]
+  },
+  "bancada": {
+   "tipo": "maquina",
+   "asm": "LDA 14\nSUB 15\nOUT\nHLT\nORG 14\nDB 5\nDB 3",
+   "botoes": [
+    "instrucao",
+    "rodar"
+   ],
+   "metas": [
+    {
+     "texto": {
+      "pt": "Rodar até a fita mostrar o resultado",
+      "en": "Run until the tape shows the result"
+     },
+     "cond": {
+      "saida": [
+       2
+      ]
+     }
+    }
+   ]
+  },
+  "resposta": {
+   "tipo": "numero",
+   "valor": 2,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 8,
+     "fb": {
+      "pt": "Esse era o programa antigo. 0011 é o opcode 3: SUB.",
+      "en": "That was the old program. 0011 is opcode 3: SUB."
+     }
+    }
+   ],
+   "pergunta": {
+    "pt": "Que número saiu?",
+    "en": "Which number came out?"
+   }
+  },
+  "esperarMeta": true,
+  "pistas": [
+   {
+    "pt": "0011 é o opcode 3. Procure na tabela.",
+    "en": "0011 is opcode 3. Look it up in the table."
+   },
+   {
+    "pt": "SUB 15: subtrai do ACC o valor do endereço 15.",
+    "en": "SUB 15: subtracts the value at address 15 from ACC."
+   },
+   {
+    "pt": "Exemplo resolvido: 5 − 3 = **2**.",
+    "en": "Worked example: 5 − 3 = **2**."
+   }
+  ],
+  "regra": {
+   "pt": "Mudar um opcode muda a operação; o resto do programa continua igual.",
+   "en": "Changing an opcode changes the operation; the rest of the program stays the same."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "bison",
+   "pergunta": {
+    "pt": "Qual instrução é o byte **1F**?",
+    "en": "Which instruction is the byte **1F**?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "LDA 15",
+       "en": "LDA 15"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "1 = LDA; F = 15.",
+       "en": "1 = LDA; F = 15."
+      }
+     },
+     {
+      "texto": {
+       "pt": "HLT",
+       "en": "HLT"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "HLT é o opcode F (15): seria F0.",
+       "en": "HLT is opcode F (15): that would be F0."
+      }
+     },
+     {
+      "texto": {
+       "pt": "ADD 1",
+       "en": "ADD 1"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "O primeiro dígito é o opcode: 1 = LDA.",
+       "en": "The first digit is the opcode: 1 = LDA."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Instrução da Sílex-8: 1 byte = opcode (4 bits da esquerda, o que fazer) + operando (4 bits da direita, geralmente um endereço). Mnemônico é o apelido: 0001 1110 = LDA 14. Em hexadecimal, cada dígito é uma metade.",
+  "en": "Sílex-8 instruction: 1 byte = opcode (4 leftmost bits, what to do) + operand (4 rightmost bits, usually an address). The mnemonic is the nickname: 0001 1110 = LDA 14. In hexadecimal, each digit is one half."
+ }
+}

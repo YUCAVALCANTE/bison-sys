@@ -1,0 +1,467 @@
+{
+ "id": "perguntar-o-tempo-todo",
+ "mundo": "10",
+ "quem": "quartzo",
+ "titulo": {
+  "pt": "Perguntar o tempo todo",
+  "en": "Asking all the time"
+ },
+ "seo": {
+  "slug": "polling-intervalo",
+  "titulo": {
+   "pt": "Intervalo de polling: o equilíbrio entre desperdício e atraso",
+   "en": "Polling interval: the balance between waste and delay"
+  },
+  "descricao": {
+   "pt": "Simule o polling com intervalos diferentes e veja a troca: perguntar sempre gasta o processador; perguntar pouco atrasa e pode perder eventos. Entenda quando o polling ainda é uma boa escolha.",
+   "en": "Simulate polling with different intervals and see the trade-off: asking constantly wastes the processor; asking rarely delays and can miss events. Understand when polling is still a good choice."
+  }
+ },
+ "abertura": {
+  "pt": "A Faísca tentou consertar o polling perguntando **a cada tique**. O teclado ficou instantâneo e a Sílex-8 parou de fazer qualquer outra coisa. Aí perguntou **a cada 8**: sobrou tempo, mas uma tecla ficou sem resposta.",
+  "en": "Faísca tried to fix polling by asking **every tick**. The keyboard became instant and the Sílex-8 stopped doing anything else. Then she asked **every 8**: there was time to spare, but one key went unanswered."
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "No polling, o **intervalo** é uma troca: intervalo curto dá resposta rápida mas gasta muitas perguntas; intervalo longo economiza perguntas mas atrasa, e se o aparelho só guarda uma tecla, ela pode até se **perder**.",
+    "en": "In polling, the **interval** is a trade-off: a short interval gives fast responses but spends many checks; a long interval saves checks but delays, and if the device only holds one key, it may even be **lost**."
+   },
+   {
+    "pt": "Polling ainda é bom quando o aparelho **quase sempre tem algo** (perguntar raramente volta vazio) ou quando o sistema é tão simples que não vale ter interrupções.",
+    "en": "Polling is still good when the device **almost always has something** (checks rarely come back empty) or when the system is so simple that interrupts aren't worth it."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Intervalo de polling",
+     "en": "Polling interval"
+    },
+    "def": {
+     "pt": "De quanto em quanto tempo o processador pergunta.",
+     "en": "How often the processor asks."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Troca (trade-off)",
+     "en": "Trade-off"
+    },
+    "def": {
+     "pt": "Ganhar numa coisa perdendo em outra.",
+     "en": "Gaining on one thing by losing on another."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "24 tiques, teclas em 3, 10, 11 e 19.",
+    "en": "24 ticks, keys at 3, 10, 11 and 19."
+   },
+   "passos": [
+    {
+     "pt": "A cada 1 tique: 24 perguntas, 20 à toa, espera 0.",
+     "en": "Every tick: 24 checks, 20 wasted, wait 0."
+    },
+    {
+     "pt": "A cada 4: 6 perguntas, 3 à toa, espera máxima 2.",
+     "en": "Every 4: 6 checks, 3 wasted, longest wait 2."
+    },
+    {
+     "pt": "A cada 8: 3 perguntas, espera de 6 tiques e uma tecla ainda esperando no fim.",
+     "en": "Every 8: 3 checks, a 6-tick wait and one key still waiting at the end."
+    }
+   ],
+   "conclusao": {
+    "pt": "Não existe intervalo perfeito: só o melhor para cada aparelho.",
+    "en": "There's no perfect interval: only the best one for each device."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Diminuir o intervalo de polling faz o quê?",
+    "en": "Shortening the polling interval does what?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Responde mais rápido e gasta mais perguntas",
+      "en": "Responds faster and spends more checks"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "É a troca.",
+      "en": "That's the trade-off."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Responde mais rápido sem custo nenhum",
+      "en": "Responds faster at no cost"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Cada pergunta ocupa o processador.",
+      "en": "Every check takes up the processor."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Responde mais devagar",
+      "en": "Responds more slowly"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Perguntando mais vezes, ele vê a tecla antes.",
+      "en": "Asking more often, it sees the key sooner."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "quartzo",
+   "pergunta": [
+    {
+     "pt": "Em 24 tiques, perguntando a cada **8**, quantas perguntas o processador faz? (a primeira é no tique 0)",
+     "en": "In 24 ticks, asking every **8**, how many checks does the processor make? (the first is at tick 0)"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 3,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 2,
+      "fb": {
+       "pt": "Conte o tique 0 também: 0, 8 e 16.",
+       "en": "Count tick 0 too: 0, 8 and 16."
+      }
+     },
+     {
+      "valor": 4,
+      "fb": {
+       "pt": "O tique 24 já está fora: vai de 0 a 23.",
+       "en": "Tick 24 is already outside: it goes 0 to 23."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Perguntas em 0, 8, 16…",
+     "en": "Checks at 0, 8, 16…"
+    },
+    {
+     "pt": "O próximo seria 24, mas a linha vai até o 23.",
+     "en": "The next would be 24, but the line ends at 23."
+    },
+    {
+     "pt": "Exemplo resolvido: 0, 8, 16 → **3** perguntas.",
+     "en": "Worked example: 0, 8, 16 → **3** checks."
+    }
+   ],
+   "regra": {
+    "pt": "Perguntas ≈ tempo total ÷ intervalo.",
+    "en": "Checks ≈ total time ÷ interval."
+   }
+  },
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "Rode os três intervalos e compare a tabela.",
+     "en": "Run the three intervals and compare the table."
+    }
+   ],
+   "bancada": {
+    "tipo": "entrada",
+    "total": 24,
+    "teclas": [
+     3,
+     10,
+     11,
+     19
+    ],
+    "rotuloModos": {
+     "pt": "Intervalo",
+     "en": "Interval"
+    },
+    "modos": [
+     {
+      "id": "p1",
+      "nome": {
+       "pt": "A cada 1 tique",
+       "en": "Every tick"
+      },
+      "tipo": "polling",
+      "intervalo": 1
+     },
+     {
+      "id": "p4",
+      "nome": {
+       "pt": "A cada 4 tiques",
+       "en": "Every 4 ticks"
+      },
+      "tipo": "polling",
+      "intervalo": 4
+     },
+     {
+      "id": "p8",
+      "nome": {
+       "pt": "A cada 8 tiques",
+       "en": "Every 8 ticks"
+      },
+      "tipo": "polling",
+      "intervalo": 8
+     }
+    ],
+    "metas": [
+     {
+      "texto": {
+       "pt": "Rodar a cada 1",
+       "en": "Run every 1"
+      },
+      "modo": "p1"
+     },
+     {
+      "texto": {
+       "pt": "Rodar a cada 4",
+       "en": "Run every 4"
+      },
+      "modo": "p4"
+     },
+     {
+      "texto": {
+       "pt": "Rodar a cada 8",
+       "en": "Run every 8"
+      },
+      "modo": "p8"
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "A cada 1 desperdiça perguntas; a cada 8 atrasa e deixa tecla sem resposta; a cada 4 fica no meio",
+       "en": "Every 1 wastes checks; every 8 delays and leaves a key unanswered; every 4 sits in between"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Nenhum é perfeito: é uma troca.",
+       "en": "None is perfect: it's a trade-off."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A cada 1 é o melhor em tudo",
+       "en": "Every 1 is best at everything"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Responde na hora, mas 20 das 24 perguntas foram à toa.",
+       "en": "It responds instantly, but 20 of the 24 checks were wasted."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A cada 8 é o melhor em tudo",
+       "en": "Every 8 is best at everything"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Pergunta pouco, mas a tecla do tique 19 nem foi atendida.",
+       "en": "It asks little, but the key at tick 19 wasn't even handled."
+      }
+     }
+    ],
+    "pergunta": {
+     "pt": "O que a tabela mostra?",
+     "en": "What does the table show?"
+    }
+   },
+   "esperarMeta": true,
+   "pistas": [
+    {
+     "pt": "Compare “Perguntas à toa” e “Maior espera”.",
+     "en": "Compare “Wasted checks” and “Longest wait”."
+    },
+    {
+     "pt": "Quando uma coluna melhora, a outra piora.",
+     "en": "When one column improves, the other gets worse."
+    },
+    {
+     "pt": "Exemplo resolvido: 1 → 20 à toa, espera 0; 4 → 3 à toa, espera 2; 8 → 1 à toa, espera 6.",
+     "en": "Worked example: 1 → 20 wasted, wait 0; 4 → 3 wasted, wait 2; 8 → 1 wasted, wait 6."
+    }
+   ],
+   "regra": {
+    "pt": "Intervalo curto: rápido e gastão. Intervalo longo: econômico e lento.",
+    "en": "Short interval: fast and wasteful. Long interval: economical and slow."
+   }
+  },
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "Em qual destes casos o polling é uma boa escolha?",
+     "en": "In which of these cases is polling a good choice?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Ler um sensor de temperatura que sempre tem um valor novo, 10 vezes por segundo",
+       "en": "Reading a temperature sensor that always has a new value, 10 times a second"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Toda pergunta volta com algo: nenhuma é à toa.",
+       "en": "Every check comes back with something: none is wasted."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Esperar o botão de emergência, que quase nunca é apertado",
+       "en": "Waiting for the emergency button, which is almost never pressed"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Quase toda pergunta voltaria vazia, e o atraso importa muito.",
+       "en": "Almost every check would come back empty, and delay matters a lot."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Esperar mensagens que chegam de vez em quando",
+       "en": "Waiting for messages that arrive now and then"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Esse é o caso clássico da interrupção.",
+       "en": "That's the classic interrupt case."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O desperdício do polling são as perguntas vazias.",
+     "en": "Polling's waste is the empty checks."
+    },
+    {
+     "pt": "Em qual caso a pergunta quase nunca volta vazia?",
+     "en": "In which case does the check almost never come back empty?"
+    },
+    {
+     "pt": "Exemplo resolvido: o sensor de temperatura sempre tem leitura nova: polling serve bem.",
+     "en": "Worked example: the temperature sensor always has a new reading: polling works well."
+    }
+   ],
+   "regra": {
+    "pt": "Polling serve quando quase toda pergunta tem resposta; eventos raros pedem interrupção.",
+    "en": "Polling fits when almost every check has an answer; rare events call for interrupts."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "quartzo",
+  "pergunta": [
+   {
+    "pt": "Um jogo verifica o controle a cada quadro, 60 vezes por segundo. O jogador aperta o botão logo depois de uma verificação. No pior caso, quanto tempo o jogo demora para perceber? (1 segundo = 1000 ms)",
+    "en": "A game checks the controller every frame, 60 times a second. The player presses the button right after a check. In the worst case, how long does the game take to notice? (1 second = 1000 ms)"
+   }
+  ],
+  "resposta": {
+   "tipo": "numero",
+   "valor": 17,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 60,
+     "fb": {
+      "pt": "60 é quantas vezes por segundo. Quanto tempo entre duas verificações?",
+      "en": "60 is how many times per second. How long between two checks?"
+     }
+    }
+   ],
+   "unidade": "ms"
+  },
+  "pistas": [
+   {
+    "pt": "O pior caso é esperar um intervalo inteiro.",
+    "en": "The worst case is waiting a whole interval."
+   },
+   {
+    "pt": "Intervalo = 1000 ms ÷ 60.",
+    "en": "Interval = 1000 ms ÷ 60."
+   },
+   {
+    "pt": "Exemplo resolvido: 1000 ÷ 60 ≈ 16,7, cerca de **17 ms**.",
+    "en": "Worked example: 1000 ÷ 60 ≈ 16.7, about **17 ms**."
+   }
+  ],
+  "regra": {
+   "pt": "No polling, a espera máxima é o intervalo entre perguntas.",
+   "en": "In polling, the longest wait is the interval between checks."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "quartzo",
+   "pergunta": {
+    "pt": "Polling com intervalo muito longo pode…",
+    "en": "Polling with a very long interval can…"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Atrasar a resposta e até perder eventos",
+       "en": "Delay the response and even miss events"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Foi o que aconteceu com a tecla do tique 19.",
+       "en": "That's what happened to the key at tick 19."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Gastar mais perguntas",
+       "en": "Spend more checks"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Intervalo longo gasta menos.",
+       "en": "A long interval spends fewer."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ficar igual à interrupção",
+       "en": "Become the same as an interrupt"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Continua sendo o processador que pergunta.",
+       "en": "It's still the processor asking."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Intervalo de polling é uma troca: curto = rápido e gastão; longo = econômico, atrasa e pode perder eventos. Espera máxima = intervalo. Polling serve quando quase toda pergunta tem resposta.",
+  "en": "The polling interval is a trade-off: short = fast and wasteful; long = economical, delays and can miss events. Longest wait = the interval. Polling fits when almost every check has an answer."
+ }
+}

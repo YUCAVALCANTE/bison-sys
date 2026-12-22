@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Programa armazenado (arquitetura de von Neumann): instruções e dados na mesma memória · Bison.sys</title>
+<meta name="description" content="Entenda a ideia de programa armazenado: instruções e dados ficam na mesma memória e são só bytes. Veja o que acontece quando a máquina executa um dado ou altera o próprio programa.">
+<link rel="canonical" href="https://yucavalcante.com/bison-sys/aulas/programa-armazenado-von-neumann/">
+<meta name="theme-color" content="#3B2416">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Programa armazenado (arquitetura de von Neumann): instruções e dados na mesma memória">
+<meta property="og:description" content="Entenda a ideia de programa armazenado: instruções e dados ficam na mesma memória e são só bytes. Veja o que acontece quando a máquina executa um dado ou altera o próprio programa.">
+<meta property="og:url" content="https://yucavalcante.com/bison-sys/aulas/programa-armazenado-von-neumann/">
+<meta property="og:image" content="https://yucavalcante.com/bison-sys/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Programa armazenado (arquitetura de von Neumann): instruções e dados na mesma memória",
+  "description": "Entenda a ideia de programa armazenado: instruções e dados ficam na mesma memória e são só bytes. Veja o que acontece quando a máquina executa um dado ou altera o próprio programa.",
+  "url": "https://yucavalcante.com/bison-sys/aulas/programa-armazenado-von-neumann/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Programa armazenado",
+   "Contador de programa (PC)"
+  ],
+  "image": "https://yucavalcante.com/bison-sys/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de arquitetura de computadores grátis · Bison.sys",
+   "url": "https://yucavalcante.com/bison-sys/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Bison.sys",
+    "item": "https://yucavalcante.com/bison-sys/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Programa armazenado (arquitetura de von Neumann)",
+    "item": "https://yucavalcante.com/bison-sys/aulas/programa-armazenado-von-neumann/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Bison<em>.sys</em></span></a>
+    <a class="b-jogar" href="../../#/missao/programa-e-dado">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Bison.sys</a> › <a href="../../ementa/#ementa">Mundo 06 · <span lang="en">Instructions</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 06 · O idioma da máquina</p>
+    <h1>Programa armazenado (arquitetura de von Neumann): instruções e dados na mesma memória</h1>
+    <p class="lead">Entenda a ideia de programa armazenado: instruções e dados ficam na mesma memória e são só bytes. Veja o que acontece quando a máquina executa um dado ou altera o próprio programa.</p>
+    <p><a class="cta" href="../../#/missao/programa-e-dado">Praticar esta aula jogando: “Programa é dado”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Na Sílex-8, como nos computadores de hoje, <strong>instruções e dados moram na mesma memória</strong>. Um byte não sabe o que é. Ele vira instrução quando o <strong>PC</strong> aponta para ele e vira dado quando uma instrução como LDA o lê.</p>
+      <p>Essa é a ideia do <strong>programa armazenado</strong> (arquitetura de von Neumann). Ela permite carregar programas novos sem trocar fios, mas também permite que um programa <strong>escreva em cima de si mesmo</strong> ou que a máquina tente executar um número.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Programa armazenado</dt><dd><p>O programa fica na memória, como os dados, e pode ser trocado sem mexer nos fios.</p><p class="ex"><span>No dia a dia:</span> Uma receita escrita no mesmo caderno das listas de compras.</p></dd></div>
+        <div class="termo"><dt>Contador de programa (PC)</dt><dd><p>O registrador que guarda o endereço da próxima instrução.</p><p class="ex"><span>Na Sílex-8:</span> Começa em 0 e anda de 1 em 1.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>O byte <strong>1E</strong> no endereço 3.</p>
+      <ol>
+        <li>Se o PC chega em 3, a máquina lê 1E como instrução: <strong>LDA 14</strong>.</li>
+        <li>Se outra instrução faz LDA 3, o ACC recebe o <strong>número 30</strong> (1E em hexadecimal).</li>
+      </ol>
+      <p class="conclusao">O mesmo byte, dois papéis. Quem decide é o <strong>jeito como ele é usado</strong>.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Programa armazenado (von Neumann): instruções e dados na mesma memória, todos bytes. Um byte vira instrução quando o PC aponta para ele. Sem HLT, a máquina executa o que encontrar. Escrever na memória pode mudar o próprio programa.</p>
+      <ul>
+        <li>A máquina executa o que estiver onde o PC aponta, seja instrução ou dado. Sempre termine com HLT.</li>
+        <li>Escrever na memória pode mudar o programa, porque o programa está na memória.</li>
+        <li>Programa armazenado: trocar de programa é escrever outros bytes na memória, sem mexer nos fios.</li>
+        <li>Saltar para um dado faz a máquina executá-lo como instrução.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de mexer na bancada você faz uma previsão e diz o quanto tem certeza. Depois acende lâmpadas, encaixa portas ou soma coluna por coluna, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/missao/programa-e-dado">Jogar “Programa é dado”</a> <a class="cta fantasma" href="../../">Abrir a oficina do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Stored program (von Neumann architecture): instructions and data in the same memory</summary>
+      <div>
+        <p>Understand the stored-program idea: instructions and data live in the same memory and are just bytes. See what happens when the machine runs data or changes its own program.</p>
+        <p>On the Sílex-8, as on today&#x27;s computers, <strong>instructions and data live in the same memory</strong>. A byte doesn&#x27;t know what it is. It becomes an instruction when the <strong>PC</strong> points at it and becomes data when an instruction like LDA reads it.</p>
+        <p>That&#x27;s the <strong>stored-program</strong> idea (von Neumann architecture). It lets you load new programs without rewiring, but it also lets a program <strong>write over itself</strong> or the machine try to run a number.</p>
+        <p class="regra">Stored program (von Neumann): instructions and data in the same memory, all bytes. A byte becomes an instruction when the PC points at it. Without HLT, the machine runs whatever it finds. Writing to memory can change the program itself.</p>
+        <p><a href="../../?lang=en#/missao/programa-e-dado">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Bison.sys</h2>
+      <ol>
+        <li><a href="../numeros-binarios/">Mundo 01 · Números binários</a></li>
+        <li><a href="../binario-decimal-hexadecimal/">Mundo 01 · Converter binário, decimal e hexadecimal</a></li>
+        <li><a href="../tabela-ascii/">Mundo 01 · Tabela ASCII</a></li>
+        <li><a href="../portas-logicas-and-or/">Mundo 02 · Portas lógicas E (AND) e OU (OR)</a></li>
+        <li><a href="../porta-not-nand-xor/">Mundo 02 · Portas lógicas NOT, NAND e XOR</a></li>
+        <li><a href="../circuitos-logicos/">Mundo 02 · Circuitos lógicos combinacionais</a></li>
+        <li><a href="../soma-binaria/">Mundo 03 · Soma binária com vai-um</a></li>
+        <li><a href="../meio-somador-somador-completo/">Mundo 03 · Meio-somador e somador completo</a></li>
+        <li><a href="../overflow-complemento-de-dois/">Mundo 03 · Overflow e complemento de dois</a></li>
+        <li><a href="../latch-sr/">Mundo 04 · Latch SR</a></li>
+        <li><a href="../flip-flop-d-clock/">Mundo 04 · Flip-flop D e clock</a></li>
+        <li><a href="../registrador/">Mundo 04 · Registrador</a></li>
+        <li><a href="../multiplexador/">Mundo 05 · Multiplexador (MUX)</a></li>
+        <li><a href="../subtracao-binaria/">Mundo 05 · Subtração binária com complemento de dois</a></li>
+        <li><a href="../flags-da-alu/">Mundo 05 · Flags da ALU</a></li>
+        <li><a href="../opcode-e-operando/">Mundo 06 · Opcode e operando</a></li>
+        <li><a href="../conjunto-de-instrucoes/">Mundo 06 · Conjunto de instruções (ISA)</a></li>
+        <li aria-current="page"><span>Mundo 06 · Programa armazenado (arquitetura de von Neumann)</span></li>
+        <li><a href="../ciclo-busca-decodifica-executa/">Mundo 07 · Ciclo de busca, decodificação e execução</a></li>
+        <li><a href="../contador-de-programa-e-saltos/">Mundo 07 · Contador de programa (PC) e saltos</a></li>
+        <li><a href="../primeiro-programa-em-linguagem-de-maquina/">Mundo 07 · Primeiro programa em linguagem de máquina</a></li>
+        <li><a href="../assembly-rotulos-e-lacos/">Mundo 08 · Assembly</a></li>
+        <li><a href="../multiplicacao-em-assembly/">Mundo 08 · Multiplicação em assembly com somas repetidas e contador</a></li>
+        <li><a href="../pilha-e-sub-rotinas/">Mundo 08 · Pilha (stack), PUSH, POP, CALL e RET</a></li>
+        <li><a href="../hierarquia-de-memoria/">Mundo 09 · Hierarquia de memória</a></li>
+        <li><a href="../localidade-espacial-e-blocos-de-cache/">Mundo 09 · Localidade espacial e blocos de cache</a></li>
+        <li><a href="../taxa-de-acerto-da-cache/">Mundo 09 · Taxa de acerto da cache e conjunto de trabalho</a></li>
+        <li><a href="../interrupcoes-e-polling/">Mundo 10 · Interrupção ou polling</a></li>
+        <li><a href="../polling-intervalo/">Mundo 10 · Intervalo de polling</a></li>
+        <li><a href="../barramento-e-entrada-saida-mapeada-em-memoria/">Mundo 10 · Barramento e entrada e saída mapeada em memória, explicados na prática</a></li>
+        <li><a href="../pipeline-do-processador/">Mundo 11 · Pipeline do processador</a></li>
+        <li><a href="../conflitos-de-dados-no-pipeline/">Mundo 11 · Conflitos de dados no pipeline</a></li>
+        <li><a href="../lei-de-amdahl-e-processadores-multinucleo/">Mundo 11 · Lei de Amdahl</a></li>
+        <li><a href="../como-o-computador-funciona-do-bit-ao-programa/">Mundo 12 · Como o computador funciona, do bit ao programa</a></li>
+        <li><a href="../projeto-final-arquitetura-de-computadores/">Mundo 12 · Projeto final de arquitetura de computadores</a></li>
+      </ol>
+      <p><a href="../../ementa/">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Bison.sys faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A Sílex-8 é um modelo simplificado, feito para ensinar.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

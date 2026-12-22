@@ -1,0 +1,478 @@
+{
+ "id": "o-teclado-que-chama",
+ "mundo": "10",
+ "quem": "faisca",
+ "titulo": {
+  "pt": "O teclado que chama",
+  "en": "The keyboard that calls"
+ },
+ "seo": {
+  "slug": "interrupcoes-e-polling",
+  "titulo": {
+   "pt": "Interrupção ou polling: como o processador atende o teclado",
+   "en": "Interrupt or polling: how the processor handles the keyboard"
+  },
+  "descricao": {
+   "pt": "Compare as duas formas de o processador saber que uma tecla foi apertada: perguntar o tempo todo (polling) ou ser avisado (interrupção). Simule e veja quantas perguntas vão para o lixo.",
+   "en": "Compare the two ways a processor learns a key was pressed: asking all the time (polling) or being notified (interrupt). Simulate it and see how many checks are wasted."
+  }
+ },
+ "abertura": {
+  "pt": "A Sílex-8 ganhou um teclado. A Faísca escreveu um programa que pergunta “alguém apertou?” sem parar. O Bison olha e suspira: “Você passa o dia abrindo a porta para ver se tem visita, ou espera a **campainha**?”",
+  "en": "The Sílex-8 got a keyboard. Faísca wrote a program that asks “did anyone press?” nonstop. Bison looks and sighs: “Do you spend the day opening the door to see if anyone's there, or do you wait for the **doorbell**?”"
+ },
+ "licao": {
+  "ideia": [
+   {
+    "pt": "No **polling**, o processador pergunta ao aparelho de tempos em tempos se há algo novo. A maioria das perguntas volta vazia, e uma tecla pode esperar até a próxima pergunta.",
+    "en": "With **polling**, the processor asks the device every so often whether there's anything new. Most checks come back empty, and a key may wait until the next check."
+   },
+   {
+    "pt": "Na **interrupção**, o aparelho avisa: um fio puxa o processador, que **guarda onde estava** (como um CALL), roda a **rotina de atendimento** e volta (como um RET). Sem perguntas à toa e sem espera.",
+    "en": "With an **interrupt**, the device signals: a wire tugs the processor, which **saves where it was** (like a CALL), runs the **handler** and returns (like a RET). No wasted checks and no waiting."
+   }
+  ],
+  "termos": [
+   {
+    "termo": {
+     "pt": "Polling",
+     "en": "Polling"
+    },
+    "def": {
+     "pt": "Perguntar ao aparelho, repetidamente, se há algo novo.",
+     "en": "Repeatedly asking the device whether there's anything new."
+    },
+    "dia": {
+     "pt": "Abrir a porta a cada minuto para ver se chegou visita.",
+     "en": "Opening the door every minute to see if a visitor came."
+    }
+   },
+   {
+    "termo": {
+     "pt": "Interrupção",
+     "en": "Interrupt"
+    },
+    "def": {
+     "pt": "Sinal do aparelho que faz o processador pausar o que fazia e atendê-lo.",
+     "en": "A device signal that makes the processor pause what it was doing and serve it."
+    },
+    "dia": {
+     "pt": "A campainha.",
+     "en": "The doorbell."
+    },
+    "maquina": {
+     "pt": "Funciona como um CALL disparado pelo aparelho.",
+     "en": "It works like a CALL fired by the device."
+    }
+   }
+  ],
+  "exemplo": {
+   "contexto": {
+    "pt": "24 tiques; teclas apertadas nos tiques 3, 10, 11 e 19.",
+    "en": "24 ticks; keys pressed at ticks 3, 10, 11 and 19."
+   },
+   "passos": [
+    {
+     "pt": "Polling a cada 4 tiques: 6 perguntas (0, 4, 8, 12, 16, 20), 3 delas vazias. A tecla do tique 10 espera até o 12.",
+     "en": "Polling every 4 ticks: 6 checks (0, 4, 8, 12, 16, 20), 3 of them empty. The key at tick 10 waits until 12."
+    },
+    {
+     "pt": "Interrupção: nenhuma pergunta; cada tecla é atendida no próprio tique.",
+     "en": "Interrupt: no checks; each key is handled on its own tick."
+    }
+   ],
+   "conclusao": {
+    "pt": "Menos trabalho à toa e resposta na hora.",
+    "en": "Less wasted work and an instant response."
+   }
+  },
+  "confira": {
+   "pergunta": {
+    "pt": "Na interrupção, quem toma a iniciativa?",
+    "en": "With an interrupt, who takes the initiative?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O aparelho, que avisa o processador",
+      "en": "The device, which signals the processor"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "A campainha toca.",
+      "en": "The doorbell rings."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O processador, que pergunta",
+      "en": "The processor, which asks"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso é polling.",
+      "en": "That's polling."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O programador, apertando um botão",
+      "en": "The programmer, pressing a button"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "É automático: um sinal elétrico.",
+      "en": "It's automatic: an electrical signal."
+     }
+    }
+   ]
+  }
+ },
+ "etapas": [
+  {
+   "quem": "faisca",
+   "pergunta": [
+    {
+     "pt": "Rode a linha do tempo com **polling a cada 4 tiques** e com **interrupção**.",
+     "en": "Run the timeline with **polling every 4 ticks** and with **interrupt**."
+    }
+   ],
+   "previsao": {
+    "pergunta": {
+     "pt": "Com polling, alguma tecla vai esperar?",
+     "en": "With polling, will any key wait?"
+    },
+    "opcoes": [
+     {
+      "pt": "Não, todas são atendidas na hora",
+      "en": "No, all are handled right away"
+     },
+     {
+      "pt": "Sim, até a próxima pergunta",
+      "en": "Yes, until the next check"
+     }
+    ],
+    "certa": 1,
+    "explica": {
+     "pt": "A pergunta só acontece de 4 em 4 tiques: quem aperta entre elas espera.",
+     "en": "Checks only happen every 4 ticks: whoever presses in between waits."
+    }
+   },
+   "bancada": {
+    "tipo": "entrada",
+    "total": 24,
+    "teclas": [
+     3,
+     10,
+     11,
+     19
+    ],
+    "rotuloModos": {
+     "pt": "Jeito de atender",
+     "en": "How to handle"
+    },
+    "modos": [
+     {
+      "id": "p4",
+      "nome": {
+       "pt": "Polling a cada 4 tiques",
+       "en": "Polling every 4 ticks"
+      },
+      "tipo": "polling",
+      "intervalo": 4
+     },
+     {
+      "id": "int",
+      "nome": {
+       "pt": "Interrupção",
+       "en": "Interrupt"
+      },
+      "tipo": "interrupcao"
+     }
+    ],
+    "metas": [
+     {
+      "texto": {
+       "pt": "Rodar com polling",
+       "en": "Run with polling"
+      },
+      "modo": "p4"
+     },
+     {
+      "texto": {
+       "pt": "Rodar com interrupção",
+       "en": "Run with interrupt"
+      },
+      "modo": "int"
+     }
+    ]
+   },
+   "resposta": {
+    "tipo": "numero",
+    "valor": 2,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 4,
+      "fb": {
+       "pt": "4 é o intervalo. Olhe a coluna “Maior espera”.",
+       "en": "4 is the interval. Look at the “Longest wait” column."
+      }
+     },
+     {
+      "valor": 0,
+      "fb": {
+       "pt": "Zero é com interrupção.",
+       "en": "Zero is with the interrupt."
+      }
+     }
+    ],
+    "pergunta": {
+     "pt": "Com polling, quantos tiques esperou a tecla que mais esperou?",
+     "en": "With polling, how many ticks did the longest-waiting key wait?"
+    }
+   },
+   "esperarMeta": true,
+   "pistas": [
+    {
+     "pt": "Olhe a tabela de comparação.",
+     "en": "Look at the comparison table."
+    },
+    {
+     "pt": "A tecla do tique 10 só foi vista no tique 12.",
+     "en": "The key at tick 10 was only seen at tick 12."
+    },
+    {
+     "pt": "Exemplo resolvido: maior espera = 12 − 10 = **2** tiques.",
+     "en": "Worked example: longest wait = 12 − 10 = **2** ticks."
+    }
+   ],
+   "regra": {
+    "pt": "Polling: perguntas à toa e espera até a próxima pergunta. Interrupção: atendimento na hora.",
+    "en": "Polling: wasted checks and waiting until the next check. Interrupt: immediate handling."
+   }
+  },
+  {
+   "quem": "bison",
+   "pergunta": [
+    {
+     "pt": "Quando chega uma interrupção no meio de um programa, o que o processador precisa fazer **antes** de atender o teclado?",
+     "en": "When an interrupt arrives in the middle of a program, what must the processor do **before** serving the keyboard?"
+    }
+   ],
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Guardar o PC (e o que mais for usar) para voltar depois ao ponto exato",
+       "en": "Save the PC (and whatever else it'll use) to come back to the exact spot later"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Igualzinho ao CALL do Mundo 08: o endereço de volta vai para a pilha.",
+       "en": "Just like World 08's CALL: the return address goes on the stack."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Apagar o programa que estava rodando",
+       "en": "Wipe the program that was running"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Ele precisa continuar depois do atendimento.",
+       "en": "It has to continue after the handler."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Esperar o programa terminar",
+       "en": "Wait for the program to finish"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Aí não seria uma interrupção: a tecla esperaria.",
+       "en": "Then it wouldn't be an interrupt: the key would wait."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Depois de atender, o programa continua de onde parou.",
+     "en": "After handling, the program continues where it left off."
+    },
+    {
+     "pt": "Que instrução do Mundo 08 guarda o endereço de volta?",
+     "en": "Which World 08 instruction saves the return address?"
+    },
+    {
+     "pt": "Exemplo resolvido: guardar o PC na pilha, como CALL; voltar no fim, como RET.",
+     "en": "Worked example: push the PC on the stack, like CALL; return at the end, like RET."
+    }
+   ],
+   "regra": {
+    "pt": "Interrupção = CALL disparado pelo aparelho: guarda o PC, atende, volta.",
+    "en": "Interrupt = a CALL fired by the device: save the PC, handle, return."
+   }
+  },
+  {
+   "quem": "quartzo",
+   "pergunta": [
+    {
+     "pt": "Com polling a cada 4 tiques durante 24 tiques, quantas perguntas o processador fez **à toa** (sem tecla esperando)?",
+     "en": "With polling every 4 ticks over 24 ticks, how many checks did the processor make **for nothing** (no key waiting)?"
+    }
+   ],
+   "resposta": {
+    "tipo": "numero",
+    "valor": 3,
+    "tol": 0,
+    "erros": [
+     {
+      "valor": 6,
+      "fb": {
+       "pt": "6 é o total de perguntas. Quantas voltaram vazias?",
+       "en": "6 is the total number of checks. How many came back empty?"
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Perguntas nos tiques 0, 4, 8, 12, 16 e 20.",
+     "en": "Checks at ticks 0, 4, 8, 12, 16 and 20."
+    },
+    {
+     "pt": "Teclas em 3, 10, 11 e 19: atendidas em 4, 12 e 20.",
+     "en": "Keys at 3, 10, 11 and 19: handled at 4, 12 and 20."
+    },
+    {
+     "pt": "Exemplo resolvido: 0, 8 e 16 voltaram vazias: **3** à toa.",
+     "en": "Worked example: 0, 8 and 16 came back empty: **3** wasted."
+    }
+   ],
+   "regra": {
+    "pt": "No polling, as perguntas vazias são trabalho jogado fora.",
+    "en": "In polling, empty checks are wasted work."
+   }
+  }
+ ],
+ "transferencia": {
+  "quem": "quartzo",
+  "pergunta": [
+   {
+    "pt": "Seu celular fica horas na mesa e acende na hora em que chega uma mensagem, gastando pouca bateria. Ele faz polling ou usa interrupção?",
+    "en": "Your phone sits on the table for hours and lights up the moment a message arrives, using little battery. Is it polling or using an interrupt?"
+   }
+  ],
+  "resposta": {
+   "tipo": "escolha",
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Interrupção: o rádio avisa o processador quando chega algo, e ele pode dormir enquanto isso",
+      "en": "Interrupt: the radio signals the processor when something arrives, and it can sleep meanwhile"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Perguntar o tempo todo gastaria bateria.",
+      "en": "Asking all the time would drain the battery."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Polling a cada segundo",
+      "en": "Polling every second"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Seria resposta lenta ou muita bateria gasta.",
+      "en": "That would mean slow responses or lots of battery used."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nenhum dos dois",
+      "en": "Neither"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Algum dos dois tem que acontecer para ele saber da mensagem.",
+      "en": "One of the two has to happen for it to know about the message."
+     }
+    }
+   ]
+  },
+  "pistas": [
+   {
+    "pt": "Pouca bateria = processador parado a maior parte do tempo.",
+    "en": "Little battery = processor idle most of the time."
+   },
+   {
+    "pt": "Quem acorda o processador quando chega mensagem?",
+    "en": "Who wakes the processor when a message arrives?"
+   },
+   {
+    "pt": "Exemplo resolvido: interrupção do rádio acorda o processador só quando precisa.",
+    "en": "Worked example: an interrupt from the radio wakes the processor only when needed."
+   }
+  ],
+  "regra": {
+   "pt": "Interrupção deixa o processador livre (ou dormindo) até haver o que fazer.",
+   "en": "Interrupts leave the processor free (or asleep) until there's something to do."
+  }
+ },
+ "revisao": [
+  {
+   "quem": "faisca",
+   "pergunta": {
+    "pt": "Qual é a desvantagem do polling?",
+    "en": "What's the downside of polling?"
+   },
+   "resposta": {
+    "tipo": "escolha",
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Muitas perguntas à toa e espera até a próxima pergunta",
+       "en": "Many wasted checks and waiting until the next check"
+      },
+      "ok": true,
+      "fb": {
+       "pt": "Trabalho jogado fora e atraso.",
+       "en": "Wasted work and delay."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ele perde o PC",
+       "en": "It loses the PC"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Polling nem interrompe o programa.",
+       "en": "Polling doesn't even interrupt the program."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Ele só funciona com teclado",
+       "en": "It only works with keyboards"
+      },
+      "ok": false,
+      "fb": {
+       "pt": "Serve para qualquer aparelho.",
+       "en": "It works for any device."
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "diario": {
+  "pt": "Polling: o processador pergunta de tempos em tempos (perguntas à toa, espera). Interrupção: o aparelho avisa; o processador guarda o PC (como CALL), atende e volta (como RET).",
+  "en": "Polling: the processor asks every so often (wasted checks, waiting). Interrupt: the device signals; the processor saves the PC (like CALL), handles it and returns (like RET)."
+ }
+}
