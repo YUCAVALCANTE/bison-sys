@@ -33,6 +33,7 @@ Cada missão tem uma lição curta (ideia, palavras, exemplo resolvido e uma per
 ## Como está organizado
 
 - `index.html`: o jogo (a raiz abre a oficina). Código em `js/jogo/`, estilos em `css/jogo.css`.
+- `js/jogo/cenario.js`: a oficina em pixel por trás das missões, com a peça da Sílex-8 de cada mundo na bancada.
 - `ementa/index.html`: a ementa, **gerada** por `ferramentas/gerar_pagina.py` a partir de `ferramentas/conteudo.py`.
 - `conteudo/`: as missões em JSON, **geradas** por `ferramentas/gerar_missoes.py` a partir de `ferramentas/missoes_*.py`.
 - `aulas/<slug>/`: uma aula estática por missão, para busca, **gerada** por `ferramentas/gerar_aulas.py`.

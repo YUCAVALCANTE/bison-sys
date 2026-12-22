@@ -10,6 +10,7 @@ import { idsGanhas, novasDesde, avisoNovas } from './conquistas.js';
 import { conferirNumero, conferirTexto, nivel, xp } from './logica.js';
 import { som } from './som.js';
 import { festa } from './festa.js';
+import { cenario } from './cenario.js';
 
 // ---------- caderno (palavras da missão) ----------
 export function cartaoTermo(tm, compacto = false) {
@@ -132,6 +133,7 @@ export function abrirMissao(C, id, raiz, { aoSair, aoProxima, numero, total: tot
 
   const barra = h('div', { class: 'missao-progresso', role: 'progressbar', 'aria-label': L('Progresso da missão', 'Mission progress'), 'aria-valuemin': '0', 'aria-valuemax': '100' }, h('span'));
   const palco = h('div', { class: 'missao-palco' });
+  const cena = cenario(def.mundo);
   const rotuloPe = h('span');
   const botaoPe = h('button', { class: 'btn primario grande', type: 'button' }, rotuloPe);
   const statusPe = h('div', { class: 'missao-pe-status', 'aria-live': 'polite' });
@@ -145,7 +147,7 @@ export function abrirMissao(C, id, raiz, { aoSair, aoProxima, numero, total: tot
       h('a', { class: 'missao-fechar', href: '#/', 'aria-label': L('Sair da missão (o progresso fica salvo)', 'Leave the mission (progress is saved)') }, '✕'),
       h('div', { class: 'missao-cab' }, h('p', { class: 'missao-onde' }, `${t('mundo', { n: def.mundo })} · ${L('Missão', 'Mission')} ${numero}/${totalMissoes}`), barra),
       h('button', { class: 'botao-icone caderno-btn', type: 'button', onclick: () => abrirCaderno(def) }, h('span', { 'aria-hidden': 'true' }, '▤ '), t('caderno'))),
-    h('div', { class: 'missao-corpo', id: 'missao-corpo', tabindex: '-1' }, palco),
+    h('div', { class: 'missao-corpo', id: 'missao-corpo', tabindex: '-1' }, palco, cena.el),
     h('footer', { class: 'missao-pe' }, h('div', { class: 'missao-pe-in' }, statusPe, botaoPe))));
 
   const seguir = () => { if (atual + 1 < telas.length) mostrar(atual + 1); };
@@ -157,6 +159,7 @@ export function abrirMissao(C, id, raiz, { aoSair, aoProxima, numero, total: tot
     const pct = Math.round((k / (telas.length - 1)) * 100);
     barra.firstChild.style.width = `${pct}%`;
     barra.setAttribute('aria-valuenow', String(pct));
+    cena.acender((k + 1) / telas.length);
     limpar(statusPe);
     if (tela.tipo === 'abertura') telaAbertura();
     else if (tela.tipo === 'ideia') telaIdeia();
