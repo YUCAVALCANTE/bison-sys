@@ -126,8 +126,8 @@ async function responder(p, r) {
   if (r.tipo === 'escolha') {
     const certa = r.opcoes.findIndex(o => o.ok);
     const errada = r.opcoes.findIndex(o => !o.ok);
-    if (errada >= 0) { await bloco.locator('.opcao').nth(errada).click(); ok(await p.locator('.retorno-nao').count() > 0, 'escolha errada explica o erro'); }
-    await bloco.locator('.opcao').nth(certa).click();
+    if (errada >= 0) { await bloco.locator(`.opcao[data-op="${errada}"]`).click(); ok(await p.locator('.retorno-nao').count() > 0, 'escolha errada explica o erro'); }
+    await bloco.locator(`.opcao[data-op="${certa}"]`).click();
   } else {
     await bloco.locator('input').fill('?!');
     await bloco.locator('button').click();
@@ -153,7 +153,7 @@ async function jogarMissao(p, id) {
   await seguir(p); // exemplo resolvido
   ok(await pe(p).isDisabled(), `${id}: "confira" só segue depois de responder`);
   const cf = def.licao.confira;
-  await p.locator('.missao-palco .opcao').nth(cf.opcoes.findIndex(o => o.ok)).click();
+  await p.locator(`.missao-palco .opcao[data-op="${cf.opcoes.findIndex(o => o.ok)}"]`).click();
   await seguir(p);
   const etapas = [...def.etapas, def.transferencia];
   for (let i = 0; i < etapas.length; i++) {
@@ -161,7 +161,7 @@ async function jogarMissao(p, id) {
     ok(await pe(p).isDisabled(), `${id}.${i}: o botão só libera depois de resolver`);
     if (et.previsao) {
       ok(await p.locator('.bancada-bloco').isHidden(), `${id}.${i}: bancada escondida antes da previsão`);
-      await p.locator('.previsao .opcao').nth(et.previsao.certa === 0 ? 1 : 0).click(); // previsão errada de propósito
+      await p.locator(`.previsao .opcao[data-op="${et.previsao.certa === 0 ? 1 : 0}"]`).click(); // previsão errada de propósito
       await p.locator('.previsao .certeza-3').click();
       await p.locator('.previsao .btn.primario').click();
     }
@@ -258,7 +258,7 @@ async function jogarMissao(p, id) {
     const q = FILA[k];
     const certa = q ? q.op.findIndex(o => o.ok) : 0;
     ok(textos.length === 4, `diagnóstico: pergunta ${k + 1} com 4 opções`);
-    await pd.locator('.missao-palco .opcao').nth(certa).click();
+    await pd.locator(`.missao-palco .opcao[data-op="${certa}"]`).click();
     await pd.locator('.missao-pe .btn').click();
   }
   await pd.waitForSelector('.resultado');

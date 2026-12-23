@@ -197,8 +197,8 @@
     },
     {
      "texto": {
-      "pt": "Porque a cache não guarda dados",
-      "en": "Because the cache doesn't store data"
+      "pt": "Porque a cache não guarda dados, só endereços",
+      "en": "Because the cache doesn't store data, only addresses"
      },
      "ok": false,
      "fb": {
@@ -674,8 +674,8 @@
      },
      {
       "texto": {
-       "pt": "Um erro que apaga a memória",
-       "en": "An error that wipes memory"
+       "pt": "Um erro que apaga a memória e obriga o programa a recomeçar",
+       "en": "An error that wipes memory and forces the program to start again"
       },
       "ok": false,
       "fb": {

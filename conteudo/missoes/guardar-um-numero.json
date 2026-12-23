@@ -379,8 +379,8 @@
      },
      {
       "texto": {
-       "pt": "quatro portas E",
-       "en": "four AND gates"
+       "pt": "quatro portas E, uma para cada bit, sem relógio",
+       "en": "four AND gates, one for each bit, without a clock"
       },
       "ok": false,
       "fb": {

@@ -342,8 +342,8 @@
      },
      {
       "texto": {
-       "pt": "V, porque estourou",
-       "en": "V, because it overflowed"
+       "pt": "V, porque estourou: com sinal, a soma saiu da faixa de −8 a 7",
+       "en": "V, because it overflowed: signed, the sum left the −8 to 7 range"
       },
       "ok": false,
       "fb": {
@@ -455,8 +455,8 @@
     },
     {
      "texto": {
-      "pt": "Nenhuma: a ALU não compara",
-      "en": "None: the ALU doesn't compare"
+      "pt": "Nenhuma: a ALU só soma e subtrai, então não compara",
+      "en": "None: the ALU only adds and subtracts, it doesn't compare"
      },
      "ok": false,
      "fb": {

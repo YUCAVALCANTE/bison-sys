@@ -115,8 +115,8 @@
     },
     {
      "texto": {
-      "pt": "O JMP laco",
-      "en": "The JMP loop"
+      "pt": "O JMP laco, que volta para o começo da contagem",
+      "en": "The JMP loop, which goes back to the start of the count"
      },
      "ok": false,
      "fb": {
@@ -257,8 +257,8 @@
      },
      {
       "texto": {
-       "pt": "6 seguido das letras “laco”",
-       "en": "6 followed by the letters “loop”"
+       "pt": "6 seguido das letras “laco”, uma por byte",
+       "en": "6 followed by the letters “loop”, one per byte"
       },
       "ok": false,
       "fb": {
@@ -523,8 +523,8 @@
      },
      {
       "texto": {
-       "pt": "Para a máquina ler nomes",
-       "en": "So the machine can read names"
+       "pt": "Para a máquina ler os nomes direto da memória, que é mais rápido do que ler números",
+       "en": "So the machine can read names straight from memory, which is faster than reading numbers"
       },
       "ok": false,
       "fb": {

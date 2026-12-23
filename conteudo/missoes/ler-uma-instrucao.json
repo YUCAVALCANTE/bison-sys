@@ -508,8 +508,8 @@
      },
      {
       "texto": {
-       "pt": "LDA 13: carregar do endereço 13",
-       "en": "LDA 13: load from address 13"
+       "pt": "LDA 13: carregar o ACC com o valor do endereço 13",
+       "en": "LDA 13: load ACC with the value from address 13"
       },
       "ok": false,
       "fb": {

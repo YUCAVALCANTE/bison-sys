@@ -827,8 +827,8 @@
      },
      {
       "texto": {
-       "pt": "LDI 3 guarda o ACC no endereço 3",
-       "en": "LDI 3 stores ACC at address 3"
+       "pt": "LDI 3 guarda o ACC no endereço 3; LDA 3 apaga o que está no endereço 3",
+       "en": "LDI 3 stores ACC at address 3; LDA 3 erases what's at address 3"
       },
       "ok": false,
       "fb": {

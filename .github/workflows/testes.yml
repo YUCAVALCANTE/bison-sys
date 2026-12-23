@@ -27,6 +27,8 @@ jobs:
         run: |
           python3 ferramentas/gerar_missoes.py --conferir
           python3 ferramentas/gerar_aulas.py --conferir
+      - name: Respostas sem padrão (posição e tamanho das alternativas)
+        run: node testes/respostas.mjs
       - name: Sintaxe do JavaScript
         run: for f in js/*.js js/jogo/*.js testes/*.js testes/*.mjs ferramentas/*.js; do node --check "$f"; done
       - name: Manifest e ruleset são JSON válido

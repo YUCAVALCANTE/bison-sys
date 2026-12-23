@@ -288,8 +288,8 @@
      },
      {
       "texto": {
-       "pt": "A máquina dá erro",
-       "en": "The machine errors"
+       "pt": "A máquina dá erro: ela percebe que a multiplicação é por zero e para antes de somar",
+       "en": "The machine errors: it notices the multiplication is by zero and stops before it adds"
       },
       "ok": false,
       "fb": {
@@ -392,8 +392,8 @@
      },
      {
       "texto": {
-       "pt": "Mostra o resultado",
-       "en": "Outputs the result"
+       "pt": "Mostra o resultado parcial na fita, para o usuário acompanhar",
+       "en": "Outputs the partial result on the tape, for the user to follow"
       },
       "ok": false,
       "fb": {

@@ -311,8 +311,8 @@
      },
      {
       "texto": {
-       "pt": "8 blocos leem endereços errados",
-       "en": "8 blocks read the wrong addresses"
+       "pt": "Com 8 blocos a cache passa a ler endereços errados, e o dado que volta não é o que foi pedido",
+       "en": "With 8 blocks the cache starts reading wrong addresses, and the data returned isn't what was asked"
       },
       "ok": false,
       "fb": {
@@ -431,8 +431,8 @@
     },
     {
      "texto": {
-      "pt": "Mais voltas no laço",
-      "en": "More passes of the loop"
+      "pt": "Mais voltas no laço: com o tempo, a cache aprenderia a guardar os 8 blocos",
+      "en": "More passes of the loop: in time, the cache would learn to keep all 8 blocks"
      },
      "ok": false,
      "fb": {
@@ -484,8 +484,8 @@
      },
      {
       "texto": {
-       "pt": "Todos os arquivos do disco",
-       "en": "Every file on the disk"
+       "pt": "Todos os arquivos do disco que o programa pode abrir",
+       "en": "Every file on the disk that the program could open"
       },
       "ok": false,
       "fb": {

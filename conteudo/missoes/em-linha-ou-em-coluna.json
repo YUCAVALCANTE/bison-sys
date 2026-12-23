@@ -279,8 +279,8 @@
      },
      {
       "texto": {
-       "pt": "Por colunas: lê menos endereços",
-       "en": "By columns: reads fewer addresses"
+       "pt": "Por colunas: lê menos endereços e deixa a cache livre para outros dados",
+       "en": "By columns: it reads fewer addresses and leaves the cache free for other data"
       },
       "ok": false,
       "fb": {
@@ -398,8 +398,8 @@
     },
     {
      "texto": {
-      "pt": "Somar as colunas de trás para a frente",
-      "en": "Sum the columns back to front"
+      "pt": "Somar as colunas de trás para a frente, começando sempre pela última linha",
+      "en": "Sum the columns back to front, always starting from the very last row"
      },
      "ok": false,
      "fb": {
@@ -462,8 +462,8 @@
      },
      {
       "texto": {
-       "pt": "Porque linhas são menores que colunas",
-       "en": "Because rows are smaller than columns"
+       "pt": "Porque as linhas são menores que as colunas, então há menos números para somar em cada volta",
+       "en": "Because rows are smaller than columns, so there are fewer numbers to add up in each lap"
       },
       "ok": false,
       "fb": {

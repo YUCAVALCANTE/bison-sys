@@ -112,8 +112,8 @@
     },
     {
      "texto": {
-      "pt": "Rodar e ver no que dá",
-      "en": "Running it and seeing what happens"
+      "pt": "Rodar qualquer coisa e ver no que dá",
+      "en": "Running anything and seeing what happens"
      },
      "ok": false,
      "fb": {
@@ -447,8 +447,8 @@
      },
      {
       "texto": {
-       "pt": "Porque a máquina corrige sozinha",
-       "en": "Because the machine fixes itself"
+       "pt": "Porque a máquina lê a previsão e corrige sozinha as linhas que estiverem erradas",
+       "en": "Because the machine reads the prediction and fixes any wrong lines all by itself"
       },
       "ok": false,
       "fb": {

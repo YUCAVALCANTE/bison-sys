@@ -233,8 +233,8 @@
      },
      {
       "texto": {
-       "pt": "Nada: 15 + 1 = 0 em binário",
-       "en": "Nothing: 15 + 1 = 0 in binary"
+       "pt": "Nada: 15 + 1 = 0 em binário, porque depois do 1111 a contagem recomeça em qualquer registrador",
+       "en": "Nothing: 15 + 1 = 0 in binary, because after 1111 the count starts over in any register of any size"
       },
       "ok": false,
       "fb": {
@@ -374,8 +374,8 @@
     },
     {
      "texto": {
-      "pt": "0, como no exemplo do 1111",
-      "en": "0, like the 1111 example"
+      "pt": "0, como no exemplo do 1111: o vai-um sobrou e o registrador voltou ao começo",
+      "en": "0, like the 1111 example: the carry was left over and the register went back to the start"
      },
      "ok": false,
      "fb": {

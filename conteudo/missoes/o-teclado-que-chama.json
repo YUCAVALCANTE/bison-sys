@@ -276,8 +276,8 @@
      },
      {
       "texto": {
-       "pt": "Apagar o programa que estava rodando",
-       "en": "Wipe the program that was running"
+       "pt": "Apagar o programa que estava rodando, para sobrar memória para a rotina do teclado",
+       "en": "Wipe the program that was running, to free up memory for the keyboard's routine"
       },
       "ok": false,
       "fb": {
@@ -447,8 +447,8 @@
      },
      {
       "texto": {
-       "pt": "Ele perde o PC",
-       "en": "It loses the PC"
+       "pt": "Ele perde o PC e precisa recomeçar o programa a cada tecla",
+       "en": "It loses the PC and must restart the program for every key"
       },
       "ok": false,
       "fb": {

@@ -516,8 +516,8 @@
     },
     {
      "texto": {
-      "pt": "Não tem jeito: computador só escreve sem acento",
-      "en": "There's no way: computers only write without accents"
+      "pt": "Não tem jeito: um byte só tem 8 lâmpadas, então computador só escreve sem acento",
+      "en": "There's no way: a byte has only 8 lamps, so computers can only write without any accents"
      },
      "ok": false,
      "fb": {
@@ -569,8 +569,8 @@
      },
      {
       "texto": {
-       "pt": "Sim, zero é zero",
-       "en": "Yes, zero is zero"
+       "pt": "Sim, zero é zero: nos dois casos todas as lâmpadas do byte ficam apagadas",
+       "en": "Yes, zero is zero: in both cases every lamp in the byte stays switched off"
       },
       "ok": false,
       "fb": {
