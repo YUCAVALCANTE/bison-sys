@@ -81,8 +81,10 @@ export function registrarAtividade() {
 export function registrarEtapa(id, indice, { pista = 0, demo = false, transf = false } = {}) {
   const m = missao(id);
   const novoReg = { pista, demo, em: Date.now() };
-  if (transf) m.transf = !m.transf || (m.transf.demo && !demo) ? novoReg : m.transf;
-  else { const a = m.etapas[indice]; m.etapas[indice] = !a || (a.demo && !demo) ? novoReg : a; }
+  // refazer com menos ajuda melhora o registro; refazer com mais ajuda não piora
+  const melhor = a => !a || (a.demo && !demo) || (!!a.demo === !!demo && pista < (a.pista || 0));
+  if (transf) m.transf = melhor(m.transf) ? novoReg : m.transf;
+  else { const a = m.etapas[indice]; m.etapas[indice] = melhor(a) ? novoReg : a; }
   registrarAtividade();
   salvar();
 }

@@ -537,6 +537,32 @@
    "editavel": true,
    "asm": "JMP 10\nORG 10\nDB 0      ; troque o 0 pelo número certo\nOUT\nHLT\nORG 15\nDB 7",
    "solucao": "JMP 10\nORG 10\nDB 31\nOUT\nHLT\nORG 15\nDB 7",
+   "casos": [
+    {
+     "dados": {
+      "15": 9
+     },
+     "conds": [
+      {
+       "saida": [
+        9
+       ]
+      }
+     ]
+    },
+    {
+     "dados": {
+      "15": 200
+     },
+     "conds": [
+      {
+       "saida": [
+        200
+       ]
+      }
+     ]
+    }
+   ],
    "metas": [
     {
      "texto": {

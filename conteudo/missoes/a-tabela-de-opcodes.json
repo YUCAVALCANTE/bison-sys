@@ -47,8 +47,8 @@
      "en": "A language's vocabulary."
     },
     "maquina": {
-     "pt": "A Sílex-8 tem 15 instruções.",
-     "en": "The Sílex-8 has 15 instructions."
+     "pt": "A Sílex-8 tem 15 instruções; esta tabela traz 9 delas, e as outras chegam nos próximos mundos.",
+     "en": "The Sílex-8 has 15 instructions; this table has 9 of them, and the others arrive in the next worlds."
     }
    },
    {
@@ -609,6 +609,34 @@
     "editavel": true,
     "asm": "LDA 14\n; falta somar o endereço 15\nOUT\nHLT\nORG 14\nDB 4\nDB 6",
     "solucao": "LDA 14\nADD 15\nOUT\nHLT\nORG 14\nDB 4\nDB 6",
+    "casos": [
+     {
+      "dados": {
+       "14": 9,
+       "15": 3
+      },
+      "conds": [
+       {
+        "saida": [
+         12
+        ]
+       }
+      ]
+     },
+     {
+      "dados": {
+       "14": 0,
+       "15": 5
+      },
+      "conds": [
+       {
+        "saida": [
+         5
+        ]
+       }
+      ]
+     }
+    ],
     "metas": [
      {
       "texto": {
@@ -757,6 +785,34 @@
    "editavel": true,
    "asm": "; guarde o 2 num endereço livre\n; depois carregue o 9 e subtraia\nHLT",
    "solucao": "LDI 2\nSTA 15\nLDI 9\nSUB 15\nOUT\nHLT",
+   "casos": [
+    {
+     "ldi": {
+      "9": 8,
+      "2": 3
+     },
+     "conds": [
+      {
+       "saida": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "ldi": {
+      "9": 15,
+      "2": 1
+     },
+     "conds": [
+      {
+       "saida": [
+        14
+       ]
+      }
+     ]
+    }
+   ],
    "metas": [
     {
      "texto": {

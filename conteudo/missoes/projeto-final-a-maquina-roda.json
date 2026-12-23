@@ -2,6 +2,36 @@
  "id": "projeto-final-a-maquina-roda",
  "mundo": "12",
  "quem": "quartzo",
+ "rubrica": [
+  {
+   "nome": {
+    "pt": "Compreensão",
+    "en": "Understanding"
+   },
+   "peso": 20
+  },
+  {
+   "nome": {
+    "pt": "Aplicação",
+    "en": "Application"
+   },
+   "peso": 30
+  },
+  {
+   "nome": {
+    "pt": "Justificativa",
+    "en": "Justification"
+   },
+   "peso": 20
+  },
+  {
+   "nome": {
+    "pt": "Transferência",
+    "en": "Transfer"
+   },
+   "peso": 30
+  }
+ ],
  "titulo": {
   "pt": "Projeto final: a máquina roda",
   "en": "Final project: the machine runs"
@@ -24,8 +54,8 @@
  "licao": {
   "ideia": [
    {
-    "pt": "O projeto tem quatro critérios, como na rubrica: **Compreensão** (20%), **Aplicação** (30%), **Justificativa** (20%) e **Transferência** (30%). Para concluir com domínio, chegue a **80%** e cumpra todos os critérios: cada etapa aceita pistas, mas o desafio final pede que você resolva sozinho.",
-    "en": "The project has four criteria, as in the rubric: **Understanding** (20%), **Application** (30%), **Justification** (20%) and **Transfer** (30%). To finish with mastery, reach **80%** and meet every criterion: each step allows hints, but the final challenge asks you to solve it alone."
+    "pt": "O projeto tem quatro critérios, como na rubrica: **Compreensão** (20%), **Aplicação** (30%), **Justificativa** (20%) e **Transferência** (30%). Cada pista desconta 10% da etapa, e abrir o exemplo resolvido faz a etapa valer metade. Para concluir com domínio, chegue a **80%** com os quatro critérios feitos sem o exemplo resolvido. A nota aparece no fim, e dá para refazer.",
+    "en": "The project has four criteria, as in the rubric: **Understanding** (20%), **Application** (30%), **Justification** (20%) and **Transfer** (30%). Each hint takes 10% off the step, and opening the worked example makes the step worth half. To finish with mastery, reach **80%** with all four criteria done without the worked example. Your score shows at the end, and you can try again."
    },
    {
     "pt": "O programa central soma **1 + 2 + … + n**. Plano: uma variável **soma** começa em 0; a cada volta, soma recebe n e n diminui 1; quando n chega a 0, mostra a soma. É a multiplicação do Mundo 08 com um detalhe: o número somado muda a cada volta.",
@@ -49,8 +79,8 @@
      "en": "Mastery"
     },
     "def": {
-     "pt": "Concluir com 80% ou mais e todos os critérios cumpridos.",
-     "en": "Finishing with 80% or more and every criterion met."
+     "pt": "Concluir com 80% ou mais, com todos os critérios feitos sem o exemplo resolvido.",
+     "en": "Finishing with 80% or more, with every criterion done without the worked example."
     }
    }
   ],
@@ -285,8 +315,8 @@
    "quem": "faisca",
    "pergunta": [
     {
-     "pt": "**Aplicação (30%).** Escreva o programa que mostra **1 + 2 + … + n**, com n = 4. Os dados já estão no fim.",
-     "en": "**Application (30%).** Write the program that outputs **1 + 2 + … + n**, with n = 4. The data is already at the end."
+     "pt": "**Aplicação (30%).** Escreva o programa que mostra **1 + 2 + … + n**, com n = 4. Os dados já estão no fim. Ele precisa funcionar também com outros valores de n: a bancada vai testar.",
+     "en": "**Application (30%).** Write the program that outputs **1 + 2 + … + n**, with n = 4. The data is already at the end. It must also work for other values of n: the bench will test it."
     }
    ],
    "dados": {
@@ -309,6 +339,14 @@
      }
     ],
     "linhas": [
+     [
+      "0000 (0)",
+      "NOP",
+      {
+       "pt": "não faz nada: só passa para a próxima",
+       "en": "does nothing: just moves on to the next one"
+      }
+     ],
      [
       "0001 (1)",
       "LDA a",
@@ -428,6 +466,34 @@
     "editavel": true,
     "asm": "; Projeto final: mostrar 1 + 2 + ... + n\n; Use um laço: some n em soma, diminua n, repita até n chegar a 0.\n\n        HLT\nn:      DB 4\num:     DB 1\nsoma:   DB 0",
     "solucao": "laco:   LDA soma\n        ADD n\n        STA soma\n        LDA n\n        SUB um\n        STA n\n        JZ fim\n        JMP laco\nfim:    LDA soma\n        OUT\n        HLT\nn:      DB 4\num:     DB 1\nsoma:   DB 0",
+    "casos": [
+     {
+      "dados": {
+       "n": 5
+      },
+      "conds": [
+       {
+        "saida": [
+         15
+        ],
+        "parada": true
+       }
+      ]
+     },
+     {
+      "dados": {
+       "n": 1
+      },
+      "conds": [
+       {
+        "saida": [
+         1
+        ],
+        "parada": true
+       }
+      ]
+     }
+    ],
     "metas": [
      {
       "texto": {
@@ -591,8 +657,8 @@
   "quem": "quartzo",
   "pergunta": [
    {
-    "pt": "**Transferência (30%).** Problema novo: mostre na fita os números **de 1 até n**, em ordem crescente (n = 4: 1, 2, 3, 4).",
-    "en": "**Transfer (30%).** New problem: output **1 up to n** on the tape, in increasing order (n = 4: 1, 2, 3, 4)."
+    "pt": "**Transferência (30%).** Problema novo: mostre na fita os números **de 1 até n**, em ordem crescente (n = 4: 1, 2, 3, 4). O programa precisa funcionar com qualquer n de 1 para cima.",
+    "en": "**Transfer (30%).** New problem: output **1 up to n** on the tape, in increasing order (n = 4: 1, 2, 3, 4). The program must work for any n from 1 up."
    }
   ],
   "dados": {
@@ -615,6 +681,14 @@
     }
    ],
    "linhas": [
+    [
+     "0000 (0)",
+     "NOP",
+     {
+      "pt": "não faz nada: só passa para a próxima",
+      "en": "does nothing: just moves on to the next one"
+     }
+    ],
     [
      "0001 (1)",
      "LDA a",
@@ -734,6 +808,39 @@
    "editavel": true,
    "asm": "; mostre 1, 2, ..., n\n\n        HLT\ni:      DB 0\nn:      DB 4\num:     DB 1",
    "solucao": "        LDI 1\nlaco:   OUT\n        STA i\n        SUB n\n        JZ fim\n        LDA i\n        ADD um\n        JMP laco\nfim:    HLT\ni:      DB 0\nn:      DB 4\num:     DB 1",
+   "casos": [
+    {
+     "dados": {
+      "n": 6
+     },
+     "conds": [
+      {
+       "saida": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "parada": true
+      }
+     ]
+    },
+    {
+     "dados": {
+      "n": 1
+     },
+     "conds": [
+      {
+       "saida": [
+        1
+       ],
+       "parada": true
+      }
+     ]
+    }
+   ],
    "metas": [
     {
      "texto": {

@@ -232,6 +232,34 @@
     "editavel": true,
     "asm": "; escreva aqui o programa\n\nHLT\nORG 15\nDB 6",
     "solucao": "LDA 15\nOUT\nADD 15\nOUT\nHLT\nORG 15\nDB 6",
+    "casos": [
+     {
+      "dados": {
+       "15": 9
+      },
+      "conds": [
+       {
+        "saida": [
+         9,
+         18
+        ]
+       }
+      ]
+     },
+     {
+      "dados": {
+       "15": 25
+      },
+      "conds": [
+       {
+        "saida": [
+         25,
+         50
+        ]
+       }
+      ]
+     }
+    ],
     "metas": [
      {
       "texto": {
@@ -376,6 +404,34 @@
     "editavel": true,
     "asm": "LDA 14\nSTA 15\nOUT\nHLT\nORG 14\nDB 5\nDB 4",
     "solucao": "LDA 14\nADD 15\nOUT\nHLT\nORG 14\nDB 5\nDB 4",
+    "casos": [
+     {
+      "dados": {
+       "14": 7,
+       "15": 8
+      },
+      "conds": [
+       {
+        "saida": [
+         15
+        ]
+       }
+      ]
+     },
+     {
+      "dados": {
+       "14": 0,
+       "15": 3
+      },
+      "conds": [
+       {
+        "saida": [
+         3
+        ]
+       }
+      ]
+     }
+    ],
     "metas": [
      {
       "texto": {
@@ -585,6 +641,36 @@
    "editavel": true,
    "asm": "; a + b - c\n\nHLT\nORG 13\nDB 7\nDB 5\nDB 4",
    "solucao": "LDA 13\nADD 14\nSUB 15\nOUT\nHLT\nORG 13\nDB 7\nDB 5\nDB 4",
+   "casos": [
+    {
+     "dados": {
+      "13": 9,
+      "14": 2,
+      "15": 1
+     },
+     "conds": [
+      {
+       "saida": [
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "dados": {
+      "13": 20,
+      "14": 30,
+      "15": 50
+     },
+     "conds": [
+      {
+       "saida": [
+        0
+       ]
+      }
+     ]
+    }
+   ],
    "metas": [
     {
      "texto": {

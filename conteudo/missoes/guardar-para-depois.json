@@ -615,6 +615,38 @@
    "pilha": true,
    "asm": "       LDI 3\n       CALL dobra\n       OUT\n       LDI 5\n       CALL dobra\n       OUT\n       HLT\ndobra: STA t      ; sub-rotina: ACC = ACC + ACC\n       ADD t\n       RET\nt:     DB 0",
    "solucao": "       LDI 4\n       CALL dobra\n       OUT\n       LDI 2\n       CALL dobra\n       OUT\n       HLT\ndobra: STA t      ; sub-rotina: ACC = ACC + ACC\n       ADD t\n       ADD t\n       RET\nt:     DB 0",
+   "casos": [
+    {
+     "ldi": {
+      "4": 3,
+      "2": 1
+     },
+     "conds": [
+      {
+       "saida": [
+        9,
+        3
+       ],
+       "parada": true
+      }
+     ]
+    },
+    {
+     "ldi": {
+      "4": 5,
+      "2": 10
+     },
+     "conds": [
+      {
+       "saida": [
+        15,
+        30
+       ],
+       "parada": true
+      }
+     ]
+    }
+   ],
    "metas": [
     {
      "texto": {

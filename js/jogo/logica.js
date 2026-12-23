@@ -142,6 +142,17 @@ export function nivel(reg, totalEtapas) {
   if (etapas.some(e => e.demo)) return 1;
   return reg.transf && !reg.transf.demo ? 3 : 2;
 }
+// Nota do projeto final (0 a 100): cada etapa vale o peso da rubrica; cada pista desconta 10% da etapa e abrir o exemplo
+// resolvido deixa a etapa valendo metade. Domínio: 80 ou mais e nenhum critério resolvido com o exemplo aberto.
+export function notaProjeto(reg, pesos) {
+  const partes = pesos.map((peso, i) => {
+    const e = i < pesos.length - 1 ? reg?.etapas?.[i] : reg?.transf;
+    const fator = !e ? 0 : e.demo ? 0.5 : 1 - 0.1 * Math.min(e.pista || 0, 2);
+    return { peso, pontos: Math.round(peso * fator * 10) / 10, cumprido: !!e && !e.demo };
+  });
+  const nota = Math.round(partes.reduce((n, x) => n + x.pontos, 0));
+  return { nota, partes, dominio: nota >= 80 && partes.every(x => x.cumprido) };
+}
 export function xp(reg) {
   if (!reg) return 0;
   return Object.keys(reg.etapas || {}).length * 10 + (reg.transf ? 20 : 0);
@@ -312,9 +323,33 @@ export function simularEntrada({ total, teclas, tipo, intervalo = 1 }) {
 }
 
 // =====================================================================
+// Casos de teste: depois da meta, o mesmo programa roda de novo com outros dados.
+// montado: { mem, rotulos, tipos }; caso: { dados: { rótulo ou endereço: valor }, ldi: { de: para }, conds: [cond, ...] em ordem }
+// Devolve { ok, falta (rótulo que sumiu do programa), m (a máquina no fim), parou }.
+// =====================================================================
+export function testarCaso({ mem, rotulos = {}, tipos = [] }, caso, limite = 400) {
+  const dados = mem.map((v, i) => (caso.ldi && tipos[i] === 'i' && v >> 4 === OPCODES.LDI && (v & 15) in caso.ldi ? (OPCODES.LDI << 4) | caso.ldi[v & 15] : v));
+  for (const [k, v] of Object.entries(caso.dados || {})) {
+    const ad = /^\d+$/.test(k) ? Number(k) : rotulos[k.toUpperCase()];
+    if (ad == null) return { ok: false, falta: k, m: null, parou: false };
+    dados[ad] = v;
+  }
+  const m = novaMaquina(dados);
+  let feitas = 0;
+  for (let i = 0; i <= limite * 3; i++) {
+    while (feitas < caso.conds.length && metaMaquina(caso.conds[feitas], m)) feitas++;
+    if (feitas >= caso.conds.length) return { ok: true, m, parou: m.parada };
+    if (m.parada) break;
+    fase(m);
+  }
+  return { ok: false, m, parou: m.parada };
+}
+
+// =====================================================================
 // Mundo 11 · pipeline de 4 estágios (Busca, Decodifica, Executa, Grava) e lei de Amdahl
 // Sem pipeline: uma instrução por vez (4 ciclos cada). Com pipeline: uma nova a cada ciclo; se a instrução
-// usa o resultado da anterior, espera a anterior gravar antes de decodificar (2 bolhas).
+// usa o resultado de outra, só decodifica depois que ela grava: dep (depende da de cima) ou depDe (índice de quem produz).
+// Vizinhas custam 2 bolhas; com uma instrução no meio, 1; com duas ou mais, nenhuma.
 // =====================================================================
 export const ESTAGIOS = ['B', 'D', 'E', 'G'];
 export function agendarPipeline(instrs, comPipeline) {
@@ -322,10 +357,13 @@ export function agendarPipeline(instrs, comPipeline) {
   instrs.forEach((it, i) => {
     if (!comPipeline) ini.push(i * 4);
     else if (i === 0) ini.push(0);
-    else ini.push(ini[i - 1] + (it.dep ? 3 : 1));
+    else {
+      const produtor = it.dep ? i - 1 : it.depDe;
+      ini.push(Math.max(ini[i - 1] + 1, produtor == null ? 0 : ini[produtor] + 3));
+    }
   });
   const total = instrs.length ? ini[ini.length - 1] + 4 : 0;
-  const bolhas = comPipeline ? instrs.reduce((n, it, i) => n + (i && it.dep ? 2 : 0), 0) : 0;
+  const bolhas = comPipeline ? ini.reduce((n, x, i) => n + (i ? x - ini[i - 1] - 1 : 0), 0) : 0;
   return { ini, total, bolhas };
 }
 export const amdahl = (serial, paralelo, nucleos) => {

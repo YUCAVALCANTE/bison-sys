@@ -5,7 +5,7 @@ from missoes_c import OPCODES
 OPCODES_COMPLETA = {
     "legenda": P("A Sílex-8 completa: todas as instruções", "The complete Sílex-8: every instruction"),
     "colunas": [P("Opcode", "Opcode"), P("Nome", "Name"), P("O que faz", "What it does")],
-    "linhas": OPCODES["linhas"][:7] + [
+    "linhas": [["0000 (0)", "NOP", P("não faz nada: só passa para a próxima", "does nothing: just moves on to the next one")]] + OPCODES["linhas"][:7] + [
         ["1000 (8)", "JN a", P("pula para a se o último resultado foi negativo (N = 1)", "jumps to a if the last result was negative (N = 1)")],
         ["1001 (9)", "PUSH", P("guarda o ACC na pilha", "pushes ACC onto the stack")],
         ["1010 (10)", "POP", P("tira o topo da pilha para o ACC", "pops the top of the stack into ACC")],
@@ -16,7 +16,9 @@ OPCODES_COMPLETA = {
 
 INDEPENDENTES = [{"texto": "R1 ← 1"}, {"texto": "R2 ← 2"}, {"texto": "R3 ← 3"}, {"texto": "R4 ← 4"}]
 COM_DEPENDENCIA = [{"texto": "R1 ← 5"}, {"texto": "R2 ← R1 + 1", "dep": True}, {"texto": "R3 ← 7"}, {"texto": "R4 ← R3 + 2", "dep": True}]
-REORDENADO = [{"texto": "R1 ← 5"}, {"texto": "R3 ← 7"}, {"texto": "R2 ← R1 + 1"}, {"texto": "R4 ← R3 + 2"}]
+# Para esconder as 2 bolhas, são precisas duas instruções independentes entre quem produz e quem usa.
+UMA_DEPENDENCIA = [{"texto": "R1 ← 5"}, {"texto": "R2 ← R1 + 1", "dep": True}, {"texto": "R3 ← 7"}, {"texto": "R4 ← 9"}]
+REORDENADO = [{"texto": "R1 ← 5"}, {"texto": "R3 ← 7"}, {"texto": "R4 ← 9"}, {"texto": "R2 ← R1 + 1", "depDe": 0}]
 
 MAIOR = """        LDA a
         SUB b       ; a - b: negativo se a < b
@@ -167,8 +169,8 @@ esperar = {
     "licao": {
         "ideia": [P("Quando uma instrução precisa do resultado da anterior, há um **conflito de dados** (hazard). Ela não pode seguir até o valor ser gravado. Os ciclos em que a linha fica esperando são **bolhas**: estágios vazios.",
                     "When an instruction needs the previous one's result, there's a **data hazard**. It can't move on until the value is written. The cycles in which the line waits are **bubbles**: empty stages."),
-                  P("Truque: se houver instruções **independentes** por perto, dá para **reordenar**, colocando uma delas entre as duas que dependem uma da outra. O resultado é o mesmo, e a linha não para. Compiladores fazem isso o tempo todo.",
-                    "Trick: if there are **independent** instructions nearby, you can **reorder**, placing one of them between the two that depend on each other. The result is the same, and the line doesn't stop. Compilers do this all the time.")],
+                  P("Truque: se houver instruções **independentes** por perto, dá para **reordenar**, colocando-as entre as duas que dependem uma da outra. Nesta linha, cada instrução no meio esconde uma bolha: com duas, a espera some. O resultado é o mesmo, e a linha não para. Compiladores fazem isso o tempo todo.",
+                    "Trick: if there are **independent** instructions nearby, you can **reorder**, placing them between the two that depend on each other. On this line, each instruction in between hides one bubble: with two, the wait is gone. The result is the same, and the line doesn't stop. Compilers do this all the time.")],
         "termos": [
             termo("Conflito de dados (hazard)", "Data hazard", "Uma instrução precisa de um valor que a anterior ainda não gravou.", "An instruction needs a value the previous one hasn't written yet.", "", "", "", ""),
             termo("Bolha", "Bubble", "Ciclo em que um estágio fica vazio porque a instrução está esperando.", "A cycle in which a stage sits empty because the instruction is waiting.",
@@ -200,18 +202,18 @@ esperar = {
                     P("Exemplo resolvido: 2 + 2 = **4** bolhas; 11 ciclos em vez de 7.", "Worked example: 2 + 2 = **4** bubbles; 11 cycles instead of 7.")],
          "regra": P("Cada dependência com a instrução anterior custa bolhas no pipeline.", "Each dependency on the previous instruction costs bubbles in the pipeline.")},
         {"quem": "bison",
-         "pergunta": [P("O Bison reordenou: as duas instruções independentes foram para cima. Rode a versão reordenada.", "Bison reordered: the two independent instructions moved up. Run the reordered version.")],
-         "previsao": previsao(P("Quantos ciclos a versão reordenada vai levar?", "How many cycles will the reordered version take?"), [P("11, igual", "11, the same"), P("7, sem bolhas", "7, no bubbles"), P("16", "16")], 1,
-                              P("Entre R1 ← 5 e R2 ← R1 + 1 agora há outra instrução: quando R2 decodifica, R1 já está a caminho de ser gravado.", "Between R1 ← 5 and R2 ← R1 + 1 there's now another instruction: by the time R2 decodes, R1 is on its way to being written.")),
-         "bancada": {"tipo": "pipeline", "instrs": COM_DEPENDENCIA, "rotuloModos": P("Ordem", "Order"),
+         "pergunta": [P("Outro programa: só **R2 ← R1 + 1** depende de alguém. O Bison reordenou e pôs as duas instruções independentes, R3 e R4, no meio. Rode a ordem original e a reordenada.", "Another program: only **R2 ← R1 + 1** depends on something. Bison reordered it and put the two independent instructions, R3 and R4, in the middle. Run the original order and the reordered one.")],
+         "previsao": previsao(P("Quantos ciclos a versão reordenada vai levar?", "How many cycles will the reordered version take?"), [P("9, igual", "9, the same"), P("7, sem bolhas", "7, no bubbles"), P("16", "16")], 1,
+                              P("Entre R1 ← 5 e R2 ← R1 + 1 agora há duas instruções: R1 grava no ciclo 4, e R2 só decodifica no ciclo 5. Ninguém espera.", "Between R1 ← 5 and R2 ← R1 + 1 there are now two instructions: R1 writes back at cycle 4, and R2 only decodes at cycle 5. Nobody waits.")),
+         "bancada": {"tipo": "pipeline", "instrs": UMA_DEPENDENCIA, "rotuloModos": P("Ordem", "Order"),
                      "modos": [{"id": "orig", "nome": P("Ordem original", "Original order"), "pipeline": True},
                                {"id": "reord", "nome": P("Reordenada", "Reordered"), "pipeline": True, "instrs": REORDENADO}],
                      "metas": [{"texto": P("Rodar a ordem original", "Run the original order"), "modo": "orig"}, {"texto": P("Rodar a reordenada", "Run the reordered one"), "modo": "reord"}]},
-         "resposta": numero(7, pergunta=P("Quantos ciclos levou a versão reordenada?", "How many cycles did the reordered version take?"), erros=[(11, P("Essa é a ordem original.", "That's the original order."))]),
+         "resposta": numero(7, pergunta=P("Quantos ciclos levou a versão reordenada?", "How many cycles did the reordered version take?"), erros=[(9, P("Essa é a ordem original, com 2 bolhas.", "That's the original order, with 2 bubbles.")), (8, P("Seria com uma instrução só no meio: sobraria 1 bolha.", "That would be with just one instruction in between: 1 bubble would remain."))]),
          "esperarMeta": True,
          "pistas": [P("Olhe a tabela de comparação.", "Look at the comparison table."), P("Sem bolhas, 4 instruções levam 4 + 3 ciclos.", "With no bubbles, 4 instructions take 4 + 3 cycles."),
                     P("Exemplo resolvido: **7** ciclos, mesmo resultado nos registradores.", "Worked example: **7** cycles, same result in the registers.")],
-         "regra": P("Intercalar instruções independentes esconde a espera.", "Interleaving independent instructions hides the wait.")},
+         "regra": P("Intercalar instruções independentes esconde a espera: aqui, uma por bolha.", "Interleaving independent instructions hides the wait: here, one per bubble.")},
         {"quem": "quartzo",
          "pergunta": [P("A Faísca quer reordenar mais: pôr **R2 ← R1 + 1** antes de **R1 ← 5**. Pode?", "Faísca wants to reorder further: put **R2 ← R1 + 1** before **R1 ← 5**. Is that allowed?")],
          "resposta": escolha(op("Não: R2 usaria o R1 antigo, e o resultado mudaria", "No: R2 would use the old R1, and the result would change", True, "Reordenar só vale quando o resultado continua o mesmo.", "Reordering is only allowed when the result stays the same."),
@@ -379,7 +381,7 @@ fio_programa = {
          "resposta": META,
          "pistas": [P("3 − 8 em 8 bits dá 251 (que, com sinal, é −5): N = 1.", "3 − 8 in 8 bits gives 251 (which, signed, is −5): N = 1."), P("JN só pula se N = 1.", "JN only jumps if N = 1."),
                     P("Exemplo resolvido: ACC = 251, N = 1, JN pula para 6, LDA b, OUT 8.", "Worked example: ACC = 251, N = 1, JN jumps to 6, LDA b, OUT 8.")],
-         "regra": P("Comparar = subtrair + saltar pela bandeira (JZ para igual, JN para menor).", "Comparing = subtracting + jumping on a flag (JZ for equal, JN for less).")},
+         "regra": P("Comparar = subtrair + saltar pela bandeira (JZ para igual, JN para menor). O JN só acerta enquanto a diferença cabe com sinal em 8 bits (−128 a 127): com estouro, o N engana, como em “As bandeiras”.", "Comparing = subtracting + jumping on a flag (JZ for equal, JN for less). JN is only right while the difference fits in signed 8 bits (−128 to 127): with overflow, N misleads, as in “The flags”.")},
         {"quem": "quartzo",
          "pergunta": [P("Quando a Sílex-8 executa **ADD 15**, que mundos estão trabalhando ao mesmo tempo?", "When the Sílex-8 runs **ADD 15**, which worlds are at work at the same time?")],
          "resposta": escolha(op("Todos os de baixo: bits e portas formam o somador da ALU, flip-flops guardam no ACC, a CPU faz busca, decodificação e execução", "All the ones below: bits and gates make the ALU's adder, flip-flops store into ACC, the CPU fetches, decodes and executes", True, "Cada camada se apoia na de baixo.", "Each layer rests on the one below."),
@@ -395,7 +397,8 @@ fio_programa = {
         "dados": OPCODES_COMPLETA,
         "bancada": {"tipo": "maquina", "editavel": True, "asm": MAIOR,
                     "solucao": MAIOR.replace("        LDA a\n        OUT", "        LDA b\n        OUT", 1).replace("bmaior: LDA b", "bmaior: LDA a"),
-                    "metas": [{"texto": P("Fazer a fita mostrar 3", "Make the tape show 3"), "cond": {"saida": [3]}}]},
+                    "casos": [{"dados": {"a": 9, "b": 4}, "conds": [{"saida": [4]}]}, {"dados": {"a": 5, "b": 5}, "conds": [{"saida": [5]}]}, {"dados": {"a": 0, "b": 1}, "conds": [{"saida": [0]}]}],
+                     "metas": [{"texto": P("Fazer a fita mostrar 3", "Make the tape show 3"), "cond": {"saida": [3]}}]},
         "resposta": META,
         "pistas": [P("A comparação continua a mesma: se a − b é negativo, a é o menor.", "The comparison stays the same: if a − b is negative, a is the smaller one."), P("Troque o que cada ramo carrega antes do OUT.", "Swap what each branch loads before OUT."),
                    P("Exemplo resolvido: no ramo de cima LDA b; em bmaior, LDA a.", "Worked example: in the top branch LDA b; at bmaior, LDA a.")],
@@ -411,6 +414,9 @@ fio_programa = {
 
 projeto = {
     "id": "projeto-final-a-maquina-roda", "mundo": "12", "quem": "quartzo",
+    # pesos na ordem das etapas; a última é a transferência (nota em notaProjeto, js/jogo/logica.js)
+    "rubrica": [{"nome": P("Compreensão", "Understanding"), "peso": 20}, {"nome": P("Aplicação", "Application"), "peso": 30},
+                {"nome": P("Justificativa", "Justification"), "peso": 20}, {"nome": P("Transferência", "Transfer"), "peso": 30}],
     "titulo": P("Projeto final: a máquina roda", "Final project: the machine runs"),
     "seo": {"slug": "projeto-final-arquitetura-de-computadores", "titulo": P("Projeto final de arquitetura de computadores: programe a Sílex-8 do zero", "Computer architecture final project: program the Sílex-8 from scratch"),
             "descricao": P("Projeto final com rubrica: explique o programa armazenado, escreva um laço em assembly que soma de 1 a n, separe limites reais de mitos e resolva um problema novo sozinho.",
@@ -418,13 +424,13 @@ projeto = {
     "abertura": P("Último dia na oficina. O Quartzo prende uma folha na parede: a **rubrica**. “Hoje ninguém te dá o programa. Você explica, escreve, julga e resolve um problema que nunca viu. Se a Sílex-8 rodar, você é **técnico de oficina**.”",
                   "Last day in the workshop. Quartzo pins a sheet to the wall: the **rubric**. “Today nobody hands you the program. You explain, write, judge and solve a problem you've never seen. If the Sílex-8 runs, you're a **workshop technician**.”"),
     "licao": {
-        "ideia": [P("O projeto tem quatro critérios, como na rubrica: **Compreensão** (20%), **Aplicação** (30%), **Justificativa** (20%) e **Transferência** (30%). Para concluir com domínio, chegue a **80%** e cumpra todos os critérios: cada etapa aceita pistas, mas o desafio final pede que você resolva sozinho.",
-                    "The project has four criteria, as in the rubric: **Understanding** (20%), **Application** (30%), **Justification** (20%) and **Transfer** (30%). To finish with mastery, reach **80%** and meet every criterion: each step allows hints, but the final challenge asks you to solve it alone."),
+        "ideia": [P("O projeto tem quatro critérios, como na rubrica: **Compreensão** (20%), **Aplicação** (30%), **Justificativa** (20%) e **Transferência** (30%). Cada pista desconta 10% da etapa, e abrir o exemplo resolvido faz a etapa valer metade. Para concluir com domínio, chegue a **80%** com os quatro critérios feitos sem o exemplo resolvido. A nota aparece no fim, e dá para refazer.",
+                    "The project has four criteria, as in the rubric: **Understanding** (20%), **Application** (30%), **Justification** (20%) and **Transfer** (30%). Each hint takes 10% off the step, and opening the worked example makes the step worth half. To finish with mastery, reach **80%** with all four criteria done without the worked example. Your score shows at the end, and you can try again."),
                   P("O programa central soma **1 + 2 + … + n**. Plano: uma variável **soma** começa em 0; a cada volta, soma recebe n e n diminui 1; quando n chega a 0, mostra a soma. É a multiplicação do Mundo 08 com um detalhe: o número somado muda a cada volta.",
                     "The core program adds **1 + 2 + … + n**. Plan: a **sum** variable starts at 0; each lap, sum gets n and n drops by 1; when n reaches 0, output the sum. It's World 08's multiplication with one twist: the number added changes every lap.")],
         "termos": [
             termo("Rubrica", "Rubric", "Tabela que diz o que será avaliado e quanto vale cada parte.", "A table saying what will be assessed and what each part is worth.", "", "", "", ""),
-            termo("Domínio", "Mastery", "Concluir com 80% ou mais e todos os critérios cumpridos.", "Finishing with 80% or more and every criterion met.", "", "", "", ""),
+            termo("Domínio", "Mastery", "Concluir com 80% ou mais, com todos os critérios feitos sem o exemplo resolvido.", "Finishing with 80% or more, with every criterion done without the worked example.", "", "", "", ""),
         ],
         "exemplo": {
             "contexto": P("A rubrica, critério por critério.", "The rubric, criterion by criterion."),
@@ -453,9 +459,10 @@ projeto = {
          "concluir": P("Critério de Compreensão cumprido.", "Understanding criterion met."),
          "regra": P("Computador de uso geral = programa armazenado + ciclo de busca, decodificação e execução.", "General-purpose computer = stored program + fetch, decode, execute cycle.")},
         {"quem": "faisca",
-         "pergunta": [P("**Aplicação (30%).** Escreva o programa que mostra **1 + 2 + … + n**, com n = 4. Os dados já estão no fim.", "**Application (30%).** Write the program that outputs **1 + 2 + … + n**, with n = 4. The data is already at the end.")],
+         "pergunta": [P("**Aplicação (30%).** Escreva o programa que mostra **1 + 2 + … + n**, com n = 4. Os dados já estão no fim. Ele precisa funcionar também com outros valores de n: a bancada vai testar.", "**Application (30%).** Write the program that outputs **1 + 2 + … + n**, with n = 4. The data is already at the end. It must also work for other values of n: the bench will test it.")],
          "dados": OPCODES_COMPLETA,
          "bancada": {"tipo": "maquina", "editavel": True, "asm": ESQUELETO_SOMA, "solucao": SOMA_1_A_N,
+                     "casos": [{"dados": {"n": 5}, "conds": [{"saida": [15], "parada": True}]}, {"dados": {"n": 1}, "conds": [{"saida": [1], "parada": True}]}],
                      "metas": [{"texto": P("Fazer a fita mostrar 10 e parar", "Make the tape show 10 and halt"), "cond": {"saida": [10], "parada": True}}]},
          "resposta": META,
          "pistas": [P("Parta da multiplicação do Mundo 08: lá, somava-se sempre a; aqui, soma-se n.", "Start from World 08's multiplication: there, a was always added; here, n is added."),
@@ -480,10 +487,11 @@ projeto = {
     ],
     "transferencia": {
         "quem": "quartzo",
-        "pergunta": [P("**Transferência (30%).** Problema novo: mostre na fita os números **de 1 até n**, em ordem crescente (n = 4: 1, 2, 3, 4).", "**Transfer (30%).** New problem: output **1 up to n** on the tape, in increasing order (n = 4: 1, 2, 3, 4).")],
+        "pergunta": [P("**Transferência (30%).** Problema novo: mostre na fita os números **de 1 até n**, em ordem crescente (n = 4: 1, 2, 3, 4). O programa precisa funcionar com qualquer n de 1 para cima.", "**Transfer (30%).** New problem: output **1 up to n** on the tape, in increasing order (n = 4: 1, 2, 3, 4). The program must work for any n from 1 up.")],
         "dados": OPCODES_COMPLETA,
         "bancada": {"tipo": "maquina", "editavel": True, "asm": "; mostre 1, 2, ..., n\n\n        HLT\ni:      DB 0\nn:      DB 4\num:     DB 1", "solucao": CONTA_ATE_N,
-                    "metas": [{"texto": P("Fazer a fita mostrar 1, 2, 3, 4 e parar", "Make the tape show 1, 2, 3, 4 and halt"), "cond": {"saida": [1, 2, 3, 4], "parada": True}}]},
+                    "casos": [{"dados": {"n": 6}, "conds": [{"saida": [1, 2, 3, 4, 5, 6], "parada": True}]}, {"dados": {"n": 1}, "conds": [{"saida": [1], "parada": True}]}],
+                     "metas": [{"texto": P("Fazer a fita mostrar 1, 2, 3, 4 e parar", "Make the tape show 1, 2, 3, 4 and halt"), "cond": {"saida": [1, 2, 3, 4], "parada": True}}]},
         "resposta": META,
         "pistas": [P("Agora o contador sobe. Como saber quando parar? Compare com n subtraindo.", "Now the counter goes up. How do you know when to stop? Compare with n by subtracting."),
                    P("Mostre i, guarde i, calcule i − n: se deu zero, acabou; senão, i + 1 e volte.", "Output i, store i, compute i − n: if zero, done; otherwise, i + 1 and go back."),

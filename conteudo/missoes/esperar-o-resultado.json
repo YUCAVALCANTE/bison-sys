@@ -28,8 +28,8 @@
     "en": "When an instruction needs the previous one's result, there's a **data hazard**. It can't move on until the value is written. The cycles in which the line waits are **bubbles**: empty stages."
    },
    {
-    "pt": "Truque: se houver instruções **independentes** por perto, dá para **reordenar**, colocando uma delas entre as duas que dependem uma da outra. O resultado é o mesmo, e a linha não para. Compiladores fazem isso o tempo todo.",
-    "en": "Trick: if there are **independent** instructions nearby, you can **reorder**, placing one of them between the two that depend on each other. The result is the same, and the line doesn't stop. Compilers do this all the time."
+    "pt": "Truque: se houver instruções **independentes** por perto, dá para **reordenar**, colocando-as entre as duas que dependem uma da outra. Nesta linha, cada instrução no meio esconde uma bolha: com duas, a espera some. O resultado é o mesmo, e a linha não para. Compiladores fazem isso o tempo todo.",
+    "en": "Trick: if there are **independent** instructions nearby, you can **reorder**, placing them between the two that depend on each other. On this line, each instruction in between hides one bubble: with two, the wait is gone. The result is the same, and the line doesn't stop. Compilers do this all the time."
    }
   ],
   "termos": [
@@ -238,8 +238,8 @@
    "quem": "bison",
    "pergunta": [
     {
-     "pt": "O Bison reordenou: as duas instruções independentes foram para cima. Rode a versão reordenada.",
-     "en": "Bison reordered: the two independent instructions moved up. Run the reordered version."
+     "pt": "Outro programa: só **R2 ← R1 + 1** depende de alguém. O Bison reordenou e pôs as duas instruções independentes, R3 e R4, no meio. Rode a ordem original e a reordenada.",
+     "en": "Another program: only **R2 ← R1 + 1** depends on something. Bison reordered it and put the two independent instructions, R3 and R4, in the middle. Run the original order and the reordered one."
     }
    ],
    "previsao": {
@@ -249,8 +249,8 @@
     },
     "opcoes": [
      {
-      "pt": "11, igual",
-      "en": "11, the same"
+      "pt": "9, igual",
+      "en": "9, the same"
      },
      {
       "pt": "7, sem bolhas",
@@ -263,8 +263,8 @@
     ],
     "certa": 1,
     "explica": {
-     "pt": "Entre R1 ← 5 e R2 ← R1 + 1 agora há outra instrução: quando R2 decodifica, R1 já está a caminho de ser gravado.",
-     "en": "Between R1 ← 5 and R2 ← R1 + 1 there's now another instruction: by the time R2 decodes, R1 is on its way to being written."
+     "pt": "Entre R1 ← 5 e R2 ← R1 + 1 agora há duas instruções: R1 grava no ciclo 4, e R2 só decodifica no ciclo 5. Ninguém espera.",
+     "en": "Between R1 ← 5 and R2 ← R1 + 1 there are now two instructions: R1 writes back at cycle 4, and R2 only decodes at cycle 5. Nobody waits."
     }
    },
    "bancada": {
@@ -281,8 +281,7 @@
       "texto": "R3 ← 7"
      },
      {
-      "texto": "R4 ← R3 + 2",
-      "dep": true
+      "texto": "R4 ← 9"
      }
     ],
     "rotuloModos": {
@@ -313,10 +312,11 @@
         "texto": "R3 ← 7"
        },
        {
-        "texto": "R2 ← R1 + 1"
+        "texto": "R4 ← 9"
        },
        {
-        "texto": "R4 ← R3 + 2"
+        "texto": "R2 ← R1 + 1",
+        "depDe": 0
        }
       ]
      }
@@ -344,10 +344,17 @@
     "tol": 0,
     "erros": [
      {
-      "valor": 11,
+      "valor": 9,
       "fb": {
-       "pt": "Essa é a ordem original.",
-       "en": "That's the original order."
+       "pt": "Essa é a ordem original, com 2 bolhas.",
+       "en": "That's the original order, with 2 bubbles."
+      }
+     },
+     {
+      "valor": 8,
+      "fb": {
+       "pt": "Seria com uma instrução só no meio: sobraria 1 bolha.",
+       "en": "That would be with just one instruction in between: 1 bubble would remain."
       }
      }
     ],
@@ -372,8 +379,8 @@
     }
    ],
    "regra": {
-    "pt": "Intercalar instruções independentes esconde a espera.",
-    "en": "Interleaving independent instructions hides the wait."
+    "pt": "Intercalar instruções independentes esconde a espera: aqui, uma por bolha.",
+    "en": "Interleaving independent instructions hides the wait: here, one per bubble."
    }
   },
   {

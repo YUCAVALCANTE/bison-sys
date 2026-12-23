@@ -7,7 +7,7 @@ import * as E from './estado.js';
 import { criarBancada } from './bancadas.js';
 import { ev } from './metricas.js';
 import { idsGanhas, novasDesde, avisoNovas } from './conquistas.js';
-import { conferirNumero, conferirTexto, nivel, xp } from './logica.js';
+import { conferirNumero, conferirTexto, nivel, notaProjeto, xp } from './logica.js';
 import { som } from './som.js';
 import { festa } from './festa.js';
 import { cenario } from './cenario.js';
@@ -308,6 +308,17 @@ export function abrirMissao(C, id, raiz, { aoSair, aoProxima, numero, total: tot
     pe({ rotulo: L('Resolva para seguir', 'Solve it to continue'), ativo: false });
   }
 
+  // Projeto final: a nota pela rubrica, critério por critério
+  function boletim(r) {
+    const { nota, partes, dominio } = notaProjeto(r, def.rubrica.map(c => c.peso));
+    return h('section', { class: 'cartao boletim' },
+      h('h2', {}, L(`Nota do projeto: ${nota}%`, `Project score: ${nota}%`)),
+      h('ul', {}, def.rubrica.map((c, i) => h('li', {}, h('b', {}, tx(c.nome)), `: ${String(partes[i].pontos).replace('.', L(',', '.'))} ${L('de', 'of')} ${c.peso}`,
+        partes[i].cumprido ? '' : L(' (feito com o exemplo resolvido aberto)', ' (done with the worked example open)')))),
+      h('p', {}, dominio ? L('Domínio: 80% ou mais e os quatro critérios cumpridos.', 'Mastery: 80% or more and all four criteria met.')
+        : L('Para concluir com domínio, chegue a 80% com os quatro critérios feitos sem o exemplo resolvido. Use “Jogar de novo”: vale o seu melhor resultado em cada etapa.',
+          'To finish with mastery, reach 80% with all four criteria done without the worked example. Use “Play again”: your best result in each step counts.')));
+  }
   function telaResultado() {
     E.concluirMissao(id);
     ev('licao_fim', { licao: id, acertou: true });
@@ -323,6 +334,7 @@ export function abrirMissao(C, id, raiz, { aoSair, aoProxima, numero, total: tot
       titulo(t('nivelTitulo', { n: t(`nivel${nv}`) })),
       h('p', {}, t(`nivelExp${nv}`)),
       h('p', { class: 'xp' }, '★ ', t('xp', { n: xp(r) })),
+      def.rubrica ? boletim(r) : null,
       prevs.length ? h('p', {}, t('previsoesAcertos', { a: prevs.filter(p => p.certa).length, b: prevs.length })) : null,
       def.diario ? h('div', { class: 'regra grande' }, h('p', { class: 'regra-tit' }, `${t('diario')} · ${tx(def.titulo)}`), rico(def.diario)) : null,
       avisoNovas(novas),

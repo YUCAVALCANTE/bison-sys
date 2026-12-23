@@ -100,7 +100,7 @@
     <section aria-labelledby="t-ideia">
       <h2 id="t-ideia">A ideia</h2>
       <p>Quando uma instrução precisa do resultado da anterior, há um <strong>conflito de dados</strong> (hazard). Ela não pode seguir até o valor ser gravado. Os ciclos em que a linha fica esperando são <strong>bolhas</strong>: estágios vazios.</p>
-      <p>Truque: se houver instruções <strong>independentes</strong> por perto, dá para <strong>reordenar</strong>, colocando uma delas entre as duas que dependem uma da outra. O resultado é o mesmo, e a linha não para. Compiladores fazem isso o tempo todo.</p>
+      <p>Truque: se houver instruções <strong>independentes</strong> por perto, dá para <strong>reordenar</strong>, colocando-as entre as duas que dependem uma da outra. Nesta linha, cada instrução no meio esconde uma bolha: com duas, a espera some. O resultado é o mesmo, e a linha não para. Compiladores fazem isso o tempo todo.</p>
     </section>
 
     <section aria-labelledby="t-termos">
@@ -127,7 +127,7 @@
       <p class="regra">Conflito de dados: uma instrução precisa do resultado da anterior e espera (bolhas). Reordenar instruções independentes esconde a espera sem mudar o resultado. Quem usa um valor vem sempre depois de quem o produz.</p>
       <ul>
         <li>Cada dependência com a instrução anterior custa bolhas no pipeline.</li>
-        <li>Intercalar instruções independentes esconde a espera.</li>
+        <li>Intercalar instruções independentes esconde a espera: aqui, uma por bolha.</li>
         <li>Só se reordena o que é independente: quem usa um valor vem depois de quem o produz.</li>
         <li>Ciclos = k + (n − 1) + bolhas. Uma corrente de dependências come o ganho do pipeline.</li>
       </ul>
@@ -144,7 +144,7 @@
       <div>
         <p>See what happens when an instruction needs the result of the previous one: the pipeline waits and creates bubbles. Learn to reorder independent instructions so no cycles are lost.</p>
         <p>When an instruction needs the previous one&#x27;s result, there&#x27;s a <strong>data hazard</strong>. It can&#x27;t move on until the value is written. The cycles in which the line waits are <strong>bubbles</strong>: empty stages.</p>
-        <p>Trick: if there are <strong>independent</strong> instructions nearby, you can <strong>reorder</strong>, placing one of them between the two that depend on each other. The result is the same, and the line doesn&#x27;t stop. Compilers do this all the time.</p>
+        <p>Trick: if there are <strong>independent</strong> instructions nearby, you can <strong>reorder</strong>, placing them between the two that depend on each other. On this line, each instruction in between hides one bubble: with two, the wait is gone. The result is the same, and the line doesn&#x27;t stop. Compilers do this all the time.</p>
         <p class="regra">Data hazard: an instruction needs the previous one&#x27;s result and waits (bubbles). Reordering independent instructions hides the wait without changing the result. Whoever uses a value always comes after whoever produces it.</p>
         <p><a href="../../?lang=en#/missao/esperar-o-resultado">Practise it in the game</a></p>
       </div>
