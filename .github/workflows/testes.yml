@@ -6,6 +6,7 @@ name: Testes
 # reduzir movimento), no computador e no celular, no mesmo molde do Silk.web.
 on:
   push:
+    branches: [main]  # nas outras branches, os testes rodam no pull request
   pull_request:
 
 permissions:
