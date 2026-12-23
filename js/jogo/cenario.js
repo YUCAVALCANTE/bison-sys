@@ -1,6 +1,6 @@
 // Bison.sys: a oficina por trás das missões. Uma tela de 480×270 pixels desenhada por código e ampliada sem suavizar:
 // parede de azulejo, lâmpadas, prateleira de peças, osciloscópio e, na bancada, a peça da Sílex-8 que o mundo ensina.
-import { h, s } from './ui.js';
+import { h } from './ui.js';
 
 const W = 480, H = 270, TAMPO = 226;
 const COR = { preto: '#0C1214', creme: '#F6EBDC', led: '#F2B544', luz: '#FFE3A0', fosforo: '#7CD992', placa: '#1E7A52', placa2: '#2B9A68', cobre: '#E08A45', ouro: '#E8C25A', chip: '#1B1F2A', metal: '#8FA6B4', metal2: '#5C7382', verm: '#E5533D', azul: '#3E8EDE', lilas: '#A97BE0', madeira: '#8A5A34', madeira2: '#6E4426' };
@@ -87,7 +87,7 @@ export function pintar(canvas, mundo, luz) {
 export function cenario(mundo) {
   const tela = h('canvas', { width: W, height: H });
   const el = h('div', { class: 'missao-cenario', 'aria-hidden': 'true' }, tela,
-    s('svg', { class: 'cenario-bison', viewBox: '0 0 34 22', 'shape-rendering': 'crispEdges' }, s('use', { href: 'img/pixel.svg#bison' })));
+    h('img', { class: 'cenario-bison', src: 'img/bisao.png', alt: '', width: 124, height: 92 }));
   let ultima = null;
   return { el, acender(luz) { const k = luz.toFixed(2); if (k !== ultima) { ultima = k; pintar(tela, mundo, luz); } } };
 }
@@ -133,9 +133,10 @@ function gabinete(x, y, cols, mundos) {
 }
 
 export const ENTRADA = { largo: { W: 640, H: 222 }, estreito: { W: 208, H: 262 } };
-const bisao = new Image(); bisao.src = 'img/bisao.png';
+let bisao = null; // criada no primeiro desenho: os testes importam este módulo fora do navegador
 export function pintarEntrada(canvas, mundos, estreito, largura = 0) {
   const { W: BASE, H: AL } = ENTRADA[estreito ? 'estreito' : 'largo'], LG = Math.max(BASE, Math.ceil(largura)), piso = estreito ? 200 : 164;
+  if (!bisao) { bisao = new Image(); bisao.src = 'img/bisao.png'; }
   canvas.width = LG; canvas.height = AL; g = canvas.getContext('2d'); semear(41);
   const luz = mundos.reduce((a, b) => a + b, 0) / 12;
   // parede de azulejo com um friso de madeira
