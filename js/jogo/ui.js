@@ -55,6 +55,8 @@ export function svgUso(simbolo, viewBox, classe) {
 // O GDD não define a espécie da aprendiz e do mentor; como no Finch.stat, eles aparecem como emblemas.
 const SPRITE = { bison: 'cabeca', faisca: 'faisca', quartzo: 'quartzo' };
 export function retrato(quem, classe = '') {
+  // o Bison é o mesmo da cena de entrada: a cabeça recortada de img/bisao.png
+  if (quem === 'bison') return s('svg', { viewBox: '78 8 44 44', 'aria-hidden': 'true', class: `retrato retrato-bison ${classe}` }, s('image', { href: 'img/bisao.png', width: 124, height: 92 }));
   return s('svg', { viewBox: '0 0 16 16', 'aria-hidden': 'true', class: `retrato retrato-${quem} ${classe}`, 'shape-rendering': 'crispEdges' }, s('use', { href: `img/pixel.svg#${SPRITE[quem] || 'cabeca'}` }));
 }
 const QUEM = { bison: 'quemBison', faisca: 'quemFaisca', quartzo: 'quemQuartzo' };

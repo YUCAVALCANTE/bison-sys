@@ -116,7 +116,9 @@ strong { color: #fff; }
 .voltar-cf:hover { color: var(--creme); border-color: var(--led); }
 .marca { display: inline-flex; align-items: center; gap: 8px; color: var(--creme); text-decoration: none; font: 700 1.3rem var(--pixel); }
 .marca b { color: var(--led); font-weight: 700; }
-.marca-icone { width: 32px; height: 32px; }
+.marca-icone { width: 44px; height: 44px; }
+.retrato-bison { background: #2B6B6A; }
+.retrato image { image-rendering: pixelated; }
 .placar { display: flex; gap: 8px; margin-left: auto; }
 .placar-item { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 4px 10px; background: var(--sup); border: 2px solid var(--madeira); font: 700 1rem var(--mono); }
 .controles { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -138,40 +140,13 @@ body.em-missao .topo { display: none; }
 
 /* ---------- oficina (início) ---------- */
 .heroi { position: relative; border-bottom: var(--borda) solid var(--couro); background: var(--noite); }
-.heroi { background: #123336; }
-.cena { width: 100%; max-width: 900px; margin: 0 auto; height: auto; aspect-ratio: 320 / 150; max-height: 420px; }
-.cena .pedra { fill: #1C4A4C; }
-.cena .chao { fill: #3A2516; }
-.cena .tabua { fill: #2A1A0E; }
-.cena .janela { fill: #1B2A3D; }
-.cena .caixilho { fill: #5A3A22; }
-.cena .lua { fill: #F6EBDC; }
-.cena .fio-teto { fill: #111; }
-.cena .lampada-teto { fill: var(--led); animation: tremeluz 6s steps(1) infinite; }
-.cena .luz-teto { fill: rgba(242, 181, 68, .18); }
-.cena .maq { fill: #4A3020; stroke: #170F09; stroke-width: 2; }
-.cena .maq-topo { fill: #6E4A2C; }
-.cena .modulo { fill: #1E140C; stroke: #6E4A2C; stroke-width: 1; }
-.cena .modulo.meio { stroke: var(--led); }
-.cena .modulo.on { fill: #22331F; stroke: var(--fosforo); }
-.cena .modulo-glifo { color: #6E4A2C; }
-.cena .modulo.on + .modulo-glifo { color: var(--fosforo); }
-.cena .modulo.meio + .modulo-glifo { color: var(--led); }
-.cena .lona { fill: #4D3B2A; }
-.cena .lona-dobra { fill: #3A2C1F; }
-.cena .led { fill: #3A2A1C; }
-.cena .led.on { fill: var(--fosforo); animation: pisca-led 2.8s steps(1) infinite; }
-.cena .bancada-tampo { fill: #6E4A2C; }
-.cena .bancada-pe { fill: #4A3020; }
-.cena .ferramenta { fill: #2B1D13; stroke: #170F09; stroke-width: 1; }
-.cena .cabo { fill: #111; }
-.cena .cabo-pulso { fill: var(--led); animation: pulso-fio 2.2s linear infinite; }
-.cena .bison-vivo { animation: respira 2.6s steps(2) infinite; transform-origin: 40px 98px; }
+.heroi { background: #1C4A4C; overflow: hidden; }
+.cena { position: relative; left: 50%; transform: translateX(-50%); display: block; max-width: none; image-rendering: pixelated; }
 @keyframes pisca-led { 0%, 80% { opacity: 1; } 85% { opacity: .35; } }
 @keyframes tremeluz { 0%, 96% { opacity: 1; } 97% { opacity: .6; } }
 @keyframes pulso-fio { from { transform: translateX(0); } to { transform: translateX(30px); } }
-.heroi-fala { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: flex-end; pointer-events: none; }
-.balao-pixel { max-width: 440px; padding: 12px 16px; pointer-events: auto; background: var(--creme); color: #2A1A0E; border-color: var(--couro); }
+.heroi-fala { position: absolute; left: max(14px, calc(50% - 312 * var(--px, 2px))); bottom: 16px; width: min(calc(180 * var(--px, 2px)), 440px); padding: 0; }
+.balao-pixel { position: relative; padding: 12px 16px; background: var(--creme); color: #2A1A0E; border-color: var(--couro); }
 .balao-pixel p { margin: 0; }
 .balao-pixel .fala-quem { color: #8A3F12; font-weight: 700; margin-bottom: 4px; }
 .inicio-corpo { padding-top: 22px; padding-bottom: 40px; }
@@ -602,11 +577,12 @@ hr { border: 0; border-top: 2px dashed var(--madeira); margin: 14px 0; }
   .vt { display: none; }
   .topo-linha { gap: 8px; }
   .marca { font-size: 1.1rem; }
-  .marca-icone { width: 26px; height: 26px; }
+  .marca-icone { width: 33px; height: 33px; }
   .placar { margin-left: auto; }
   .controles { width: 100%; justify-content: flex-end; }
   .painel-inicio, .revisao-cartao, .porta-grade, .circuito-grade, .mem-grade { grid-template-columns: 1fr; }
-  .heroi-fala { position: static; padding: 0 12px 12px; margin-top: -8px; }
+  .heroi { background: #5E3A22; }
+  .heroi-fala { position: relative; left: 0; bottom: 0; width: auto; padding: 0 12px 14px; margin-top: -6px; }
   .balao-pixel { max-width: none; }
   .missao-pe .btn { min-width: 0; flex: 1; }
   .missao-pe-status { flex: 0 1 auto; }
@@ -665,7 +641,7 @@ html.alto-contraste .parede { background: #0E0905; }
 .painel-inicio { grid-template-columns: 1.5fr 1fr; align-items: stretch; }
 
 /* cartucho */
-.cartucho { display: grid; gap: 18px; align-content: center; padding: 0; border: 0; background: none; box-shadow: none; color: var(--creme); text-decoration: none; }
+.cartucho { display: grid; gap: 18px; grid-template-rows: 1fr auto; align-content: stretch; padding: 0; border: 0; background: none; box-shadow: none; color: var(--creme); text-decoration: none; }
 .cartucho:hover { color: var(--creme); }
 .cartucho-corpo {
   position: relative; display: grid; padding: 0 18px 0; background: linear-gradient(180deg, #4C3626, #3A281B);
@@ -688,7 +664,11 @@ html.alto-contraste .parede { background: #0E0905; }
 .cartucho .jornada-tit { color: #24170B; }
 .cartucho .jornada-sub { color: #4A3420; }
 .cartucho-contatos { height: 22px; margin: 12px 8px 0; background: repeating-linear-gradient(90deg, #D9A066 0 10px, #9A6A1E 10px 12px, transparent 12px 18px); box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .25); }
-.cartucho .jornada-btn { justify-self: start; margin: 0; }
+.cartucho .jornada-btn { justify-self: stretch; justify-content: center; margin: 0; padding-block: 18px; font-size: 1.25rem; }
+.cartucho .btn.primario::before { content: none; }
+.cartucho-corpo { grid-template-rows: auto 1fr auto; }
+.cartucho-etiqueta { align-content: center; align-items: center; }
+@media (min-width: 761px) { .cartucho-glifo { width: 108px; height: 108px; } .cartucho-glifo svg { width: 84px; height: 84px; } .cartucho-etiqueta { gap: 24px; padding: 20px 26px; } .cartucho .jornada-tit { font-size: 2.3rem; } }
 
 /* medidor: mostrador analógico, visor de fósforo e pilha */
 .nivel-cartao { display: grid; gap: 10px; align-content: start; padding: 20px 22px; }
@@ -1007,15 +987,16 @@ html.alto-contraste .parede { background: #0E0905; }
    aparafusada na frente dele, com fundo próprio, para o texto nunca ficar em cima do desenho. */
 .missao-cenario { --px: 2px; position: relative; flex: none; height: calc(124 * var(--px)); margin: auto 0 calc(68px + env(safe-area-inset-bottom)); overflow: hidden; background: #1C4A4C; }
 .missao-cenario canvas { position: absolute; left: 50%; bottom: 0; width: calc(480 * var(--px)); height: calc(270 * var(--px)); margin-left: calc(-240 * var(--px)); max-width: none; image-rendering: pixelated; }
-.cenario-bison { position: absolute; bottom: calc(49 * var(--px)); left: calc(50% - 118 * var(--px)); width: calc(34 * var(--px)); height: calc(22 * var(--px)); animation: respira 2.6s steps(2) infinite; transform-origin: 50% 100%; }
-@media (max-width: 999px) { .cenario-bison { left: 8px; bottom: calc(40 * var(--px)); width: calc(51 * var(--px)); height: calc(33 * var(--px)); } }
+@media (max-width: 999px) { .missao-cenario canvas { transform: translateX(38px); } }
+.cenario-bison { position: absolute; bottom: calc(38 * var(--px)); left: 6px; width: 124px; height: 92px; max-width: none; image-rendering: pixelated; animation: respira 2.6s steps(2) infinite; transform-origin: 50% 100%; }
 @media (min-width: 1000px) {
   .missao-cenario { --px: 4px; position: fixed; inset: 0; z-index: -1; height: auto; margin: 0; }
   .missao-cenario canvas { bottom: -6px; }
-  .cenario-bison { bottom: calc(49 * var(--px) - 6px); left: max(8px, calc(50% - 158 * var(--px))); }
+  .cenario-bison { bottom: calc(47 * var(--px) - 6px); left: max(24px, calc(50% - 158 * var(--px))); }
   .missao-corpo { padding: 26px 0 110px; }
   .missao-palco { padding: 30px 34px 32px; border: var(--borda) solid #0C1214; background: linear-gradient(#A88B68, #A88B68) left 9px top 9px / 6px 6px no-repeat, linear-gradient(#A88B68, #A88B68) right 9px top 9px / 6px 6px no-repeat, linear-gradient(#A88B68, #A88B68) left 9px bottom 9px / 6px 6px no-repeat, linear-gradient(#A88B68, #A88B68) right 9px bottom 9px / 6px 6px no-repeat, #170F09; box-shadow: inset 0 0 0 3px #5A3A22, 0 8px 0 #0C121480; }
 }
+@media (min-width: 1460px) { .cenario-bison { width: 248px; height: 184px; left: max(10px, calc(50% - 730px)); } }
 @media (min-width: 1921px), (min-width: 1000px) and (min-height: 1140px) { .missao-cenario { --px: 6px; } }
 html.alto-contraste .missao-cenario { opacity: .45; }
 

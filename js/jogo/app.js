@@ -1,6 +1,7 @@
 // Bison.sys: entrada do jogo (a raiz do site abre aqui; a ementa fica em /ementa/).
 // Telas pelo endereço: #/ (oficina: cena do Bison, placar e trilha), #/missao/<id>, #/diagnostico,
 // #/diario, #/revisao, #/certificado.
+import { pintarEntrada } from './cenario.js';
 import { t, tx, L, setLang, getLang } from './i18n.js';
 import { h, s, anunciar, limpar, retrato, rico } from './ui.js';
 import * as E from './estado.js';
@@ -149,59 +150,44 @@ function statusMissao(id) {
   return { classe: 'nova', texto: t('nova') };
 }
 
-// ---------- cena da oficina (pixel art viva) ----------
-// A Sílex-8 no fundo, com os 12 módulos (um por mundo) que acendem conforme a pessoa conclui;
-// um módulo sem missões ficaria coberto por lona. O Bison respira e pisca; LEDs e o fio pulsam.
+// ---------- cena da oficina ----------
+// A Sílex-8 em pé na oficina, com os 12 módulos (um por mundo) que acendem conforme a pessoa conclui, e o bisão
+// diante dela. A pintura fica em cenario.js; aqui se escolhe o enquadramento e o tamanho inteiro do pixel.
 function cenaOficina() {
   const st = E.estado();
-  const svg = s('svg', { viewBox: '0 0 320 150', class: 'cena', 'aria-hidden': 'true', 'shape-rendering': 'crispEdges', preserveAspectRatio: 'xMidYMid meet' });
-  for (let y = 0; y < 104; y += 8) for (let x = (y / 8) % 2 ? -8 : 0; x < 320; x += 16) svg.append(s('rect', { x: x + 0.5, y: y + 0.5, width: 15, height: 7, class: 'pedra' }));
-  svg.append(s('rect', { x: 0, y: 104, width: 320, height: 46, class: 'chao' }));
-  for (let x = 0; x < 320; x += 24) svg.append(s('rect', { x, y: 104, width: 1, height: 46, class: 'tabua' }));
-  // janela com lua
-  svg.append(s('rect', { x: 24, y: 14, width: 34, height: 28, class: 'janela' }), s('rect', { x: 40, y: 14, width: 2, height: 28, class: 'caixilho' }), s('rect', { x: 24, y: 27, width: 34, height: 2, class: 'caixilho' }), s('rect', { x: 46, y: 18, width: 6, height: 6, class: 'lua' }));
-  // lâmpada pendurada
-  svg.append(s('rect', { x: 160, y: 0, width: 1, height: 14, class: 'fio-teto' }), s('rect', { x: 157, y: 14, width: 7, height: 6, class: 'lampada-teto' }), s('rect', { x: 150, y: 20, width: 21, height: 3, class: 'luz-teto' }));
-  // a máquina
-  const g = s('g', { transform: 'translate(120 30)' });
-  g.append(s('rect', { x: 0, y: 0, width: 180, height: 74, class: 'maq' }), s('rect', { x: 3, y: 3, width: 174, height: 6, class: 'maq-topo' }));
-  for (let k = 0; k < 12; k++) {
-    const x = 6 + (k % 6) * 29, y = 13 + Math.floor(k / 6) * 30;
-    const m = C.mundos[k];
-    const ids = m?.missoes || [];
-    const feitos = ids.filter(id => st.missoes[id]?.concluida).length;
-    const pronto = ids.length && feitos === ids.length;
-    if (!ids.length) { g.append(s('rect', { x, y, width: 26, height: 26, class: 'lona' }), s('rect', { x: x + 2, y: y + 6, width: 22, height: 1, class: 'lona-dobra' }), s('rect', { x: x + 4, y: y + 16, width: 18, height: 1, class: 'lona-dobra' })); continue; }
-    g.append(s('rect', { x, y, width: 26, height: 26, class: `modulo ${pronto ? 'on' : feitos ? 'meio' : ''}` }));
-    g.append(s('use', { href: `img/glifos.svg#g${m.numero}`, x: x + 7, y: y + 3, width: 12, height: 12, class: 'modulo-glifo' }));
-    ids.forEach((id, j) => g.append(s('rect', { x: x + 4 + j * 7, y: y + 19, width: 4, height: 3, class: `led ${st.missoes[id]?.concluida ? 'on' : ''}`, style: `animation-delay:${(k * 3 + j) * 0.37}s` })));
-  }
-  svg.append(g);
-  // bancada e Bison
-  svg.append(s('rect', { x: 8, y: 96, width: 104, height: 6, class: 'bancada-tampo' }), s('rect', { x: 14, y: 102, width: 5, height: 30, class: 'bancada-pe' }), s('rect', { x: 100, y: 102, width: 5, height: 30, class: 'bancada-pe' }));
-  svg.append(s('rect', { x: 70, y: 86, width: 14, height: 10, class: 'ferramenta' }), s('rect', { x: 73, y: 89, width: 3, height: 3, class: 'led on' }), s('rect', { x: 78, y: 89, width: 3, height: 3, class: 'led' }));
-  // fio da bancada até a máquina, com pulso
-  svg.append(s('rect', { x: 84, y: 92, width: 36, height: 2, class: 'cabo' }), s('rect', { x: 84, y: 92, width: 6, height: 2, class: 'cabo-pulso' }));
-  svg.append(s('g', { class: 'bison-vivo' }, s('use', { href: 'img/pixel.svg#bison', x: 12, y: 60, width: 56, height: 38.5 })));
-  return svg;
+  const mundos = C.mundos.map(m => m.missoes.length ? m.missoes.filter(id => st.missoes[id]?.concluida).length / m.missoes.length : 0);
+  const tela = h('canvas', { class: 'cena', 'aria-hidden': 'true' });
+  let antes = '';
+  const pintar = () => {
+    const v = document.documentElement.clientWidth, estreito = v < 760, px = estreito ? Math.min(3, v / 208) : v >= 1720 ? 3 : v >= 1280 ? 2 : v / 640;
+    const chave = `${estreito}|${v}`; if (chave === antes) return; antes = chave;
+    pintarEntrada(tela, mundos, estreito, v / px);
+    tela.style.width = `${tela.width * px}px`; tela.style.height = `${tela.height * px}px`;
+    tela.parentElement?.style.setProperty('--px', `${px}px`);
+  };
+  pintar();
+  // a pintura acompanha a largura da janela e se despede junto com a tela
+  const aoMudar = () => { if (tela.isConnected) pintar(); else removeEventListener('resize', aoMudar); };
+  addEventListener('resize', aoMudar);
+  requestAnimationFrame(() => { antes = ''; if (tela.isConnected) pintar(); });
+  return tela;
 }
 
 // ---------- medidor da oficina: o nível é um mostrador analógico em pixel, a sequência é uma pilha carregando ----------
-const XP_MAX = NIVEIS[NIVEIS.length - 1].xp;
 function medidor(total, nv, seq) {
   const C0 = { x: 50, y: 50 }, R = 38;
   const dial = s('svg', { viewBox: '0 0 100 58', class: 'mostrador', 'aria-hidden': 'true', 'shape-rendering': 'crispEdges' });
   dial.append(s('rect', { x: 4, y: 4, width: 92, height: 50, class: 'mostrador-fundo' }));
-  const frac = Math.min(1, total / XP_MAX);
+  const N = NIVEIS.length - 1, frac = Math.min(1, (nv.k + (nv.prox ? nv.pct / 100 : 0)) / N);
   for (let i = 0; i <= 30; i++) {
-    const a = Math.PI * (1 - i / 30), maior = NIVEIS.some(n => Math.round((n.xp / XP_MAX) * 30) === i);
+    const a = Math.PI * (1 - i / 30), maior = NIVEIS.some((_, k) => Math.round(k / N * 30) === i);
     const tam = maior ? 4 : 2, r = maior ? R - 1 : R;
     dial.append(s('rect', { x: Math.round(C0.x + Math.cos(a) * r - tam / 2), y: Math.round(C0.y - Math.sin(a) * r - tam / 2), width: tam, height: tam,
       class: `marca-m ${i / 30 <= frac ? 'on' : ''} ${maior ? 'maior' : ''}` }));
   }
   NIVEIS.forEach((n, k) => {
-    const a = Math.PI * (1 - n.xp / XP_MAX);
-    const t = s('text', { x: Math.round(C0.x + Math.cos(a) * (R - 9)), y: Math.round(C0.y - Math.sin(a) * (R - 9)) + 2, class: `marca-n ${k <= nv.k ? 'on' : ''}`, 'text-anchor': 'middle' });
+    const a = Math.PI * (1 - k / N);
+    const t = s('text', { x: Math.round(C0.x + Math.cos(a) * (R - 9)), y: Math.round(C0.y - Math.sin(a) * (R - 9)) + 2 + (k === 0 || k === N ? -5 : k === 1 || k === N - 1 ? -6 : 0), class: `marca-n ${k <= nv.k ? 'on' : ''}`, 'text-anchor': 'middle' });
     t.textContent = k + 1;
     dial.append(t);
   });
