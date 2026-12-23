@@ -107,7 +107,8 @@ export function alu(def, ctx) {
 // maquina: a Sílex-8
 // def: { asm | programa (16 bytes), dados: [endereços de dado] (só com programa), editavel: bool, solucao (texto, só para conferir),
 //        botoes: ['fase','instrucao','rodar'], pilha: bool (mostra SP), painel: endereço (8 lâmpadas), teclado: endereço,
-//        teclas: { endereço: valor }, metas: [{ texto, cond: { acc, pc, fase, saida, mem, parada, ciclos, sp } }] }
+//        teclas: { endereço: valor }, metas: [{ texto, cond: { acc, pc, fase, saida, mem, parada, ciclos, sp } }],
+//        casos: [{ dados: { rótulo ou endereço: valor }, ldi: { de: para }, conds }]: a última meta só vale se o programa também passar neles }
 // =====================================================================
 const NOME_FASE = { busca: () => L('Busca', 'Fetch'), decodifica: () => L('Decodifica', 'Decode'), executa: () => L('Executa', 'Execute') };
 const MSG_MONTAR = {
@@ -124,23 +125,46 @@ const MSG_MONTAR = {
 export function maquina(def, ctx) {
   const id = `mq${++serial}`;
   const botoes = def.botoes || ['fase', 'instrucao', 'rodar'];
-  let base = Array(M.TAM_MEM).fill(0), tipos = Array(M.TAM_MEM).fill(''), montado = !def.editavel;
+  let base = Array(M.TAM_MEM).fill(0), tipos = Array(M.TAM_MEM).fill(''), rotulos = {}, falha, montado = !def.editavel;
   function carregar(texto) {
     if (texto != null) {
       const r = M.montar(texto);
       if (r.erros.length) return r.erros;
-      base = r.mem; tipos = r.tipos;
+      base = r.mem; tipos = r.tipos; rotulos = r.rotulos;
     } else {
       base = Array.from({ length: M.TAM_MEM }, (_, i) => def.programa?.[i] ?? 0);
       tipos = base.map((_, i) => ((def.dados || []).includes(i) ? 'd' : 'i'));
     }
     Object.entries(def.teclas || {}).forEach(([k, v]) => { base[k] = v; tipos[k] = 'd'; });
+    falha = undefined;
     return [];
   }
   carregar(def.asm != null ? def.asm : null);
   let m = M.novaMaquina(base), antes = M.copiarMaquina(m), rodando = null;
   const metas = def.metas || [];
-  const fila = filaMetas(metas, ctx, (mt, maq) => M.metaMaquina(mt.cond, maq), mt => mt.texto);
+  // falha: undefined (ainda não testou este programa), null (passou em todos os casos) ou { caso, r } (o primeiro que não passou)
+  function passouNosCasos() {
+    if (!def.casos) return true;
+    if (falha === undefined) {
+      falha = null;
+      for (const caso of def.casos) { const r = M.testarCaso({ mem: base, rotulos, tipos }, caso); if (!r.ok) { falha = { caso, r }; break; } }
+    }
+    return !falha;
+  }
+  const nomeCaso = c => [...Object.entries(c.dados || {}).map(([k, v]) => (/^\d+$/.test(k) ? L(`endereço ${k} = ${v}`, `address ${k} = ${v}`) : `${k} = ${v}`)),
+    ...Object.entries(c.ldi || {}).map(([a, b]) => L(`LDI ${b} no lugar de LDI ${a}`, `LDI ${b} instead of LDI ${a}`))].join(', ');
+  function textoFalha({ caso, r }) {
+    if (r.falta) return L(`O programa precisa usar o rótulo “${r.falta}”: é nele que a bancada troca o valor para testar outros casos.`, `The program must use the label “${r.falta}”: that's where the bench swaps the value to test other cases.`);
+    const fim = caso.conds[caso.conds.length - 1];
+    const vazia = L('nada', 'nothing');
+    const quer = fim.saida ? L(`a fita deveria mostrar ${fim.saida.join(', ') || vazia}`, `the tape should show ${fim.saida.join(', ') || vazia}`)
+      : L(`o painel deveria passar por ${caso.conds.map(c => Object.values(c.mem)[0]).join(', ')}`, `the panel should go through ${caso.conds.map(c => Object.values(c.mem)[0]).join(', ')}`);
+    const deu = fim.saida ? r.m.saida.slice(0, 8).join(', ') || vazia : String(r.m.mem[Object.keys(fim.mem)[0]]);
+    const parou = r.parou ? '' : L(' E a máquina não parou.', ' And the machine didn\'t halt.');
+    return L(`Com estes números a meta bate, mas o programa precisa valer para outros. Com ${nomeCaso(caso)}, ${quer}, e ${fim.saida ? 'mostrou' : 'terminou em'} ${deu}.${parou}`,
+      `The goal matches with these numbers, but the program must work for others. With ${nomeCaso(caso)}, ${quer}, but it ${fim.saida ? 'showed' : 'ended at'} ${deu}.${parou}`);
+  }
+  const fila = filaMetas(metas, ctx, (mt, maq) => M.metaMaquina(mt.cond, maq) && (mt !== metas[metas.length - 1] || passouNosCasos()), mt => mt.texto);
 
   const regs = h('dl', { class: 'maq-regs' });
   const fases = h('ol', { class: 'maq-fases', 'aria-label': L('Fases do ciclo', 'Cycle phases') });
@@ -149,7 +173,7 @@ export function maquina(def, ctx) {
   const msg = h('div', { class: 'retorno-area maq-msg', 'aria-live': 'polite' });
   const painelLamps = def.painel != null ? h('div', { class: 'maq-painel', role: 'img' }) : null;
   const teclado = def.teclado != null ? h('input', { id: `${id}-tec`, class: 'maq-teclado', type: 'number', min: 0, max: 15, inputmode: 'numeric', value: String(base[def.teclado]),
-    onchange: e => { const v = Math.max(0, Math.min(15, Number(e.target.value) || 0)); e.target.value = String(v); base[def.teclado] = v; m.mem[def.teclado] = v; som.clique(); desenhar(); } }) : null;
+    onchange: e => { const v = Math.max(0, Math.min(15, Number(e.target.value) || 0)); e.target.value = String(v); base[def.teclado] = v; falha = undefined; m.mem[def.teclado] = v; som.clique(); desenhar(); } }) : null;
 
   function reg(nome, valor, extra, mudou) {
     return h('div', { class: `maq-reg${mudou ? ' mudou' : ''}` }, h('dt', {}, nome), h('dd', {}, h('b', {}, valor), extra ? h('span', { class: 'maq-reg-extra' }, extra) : null));
@@ -185,11 +209,18 @@ export function maquina(def, ctx) {
     fila.conferir(m);
     if (m.parada && !fila.feita) {
       som.erro();
+      if (falha) {
+        limpar(msg).append(h('p', {}, textoFalha(falha)));
+        anunciar(textoFalha(falha));
+        ctx.aoErro?.('maquina:caso');
+        return;
+      }
       const porque = m.erro === 'pilha' ? L(' A pilha encheu a memória.', ' The stack filled up the memory.') : m.erro === 'pilhaVazia' ? L(' Tentou tirar da pilha vazia.', ' It tried to pop an empty stack.') : '';
       limpar(msg).append(h('p', {}, L(`A máquina parou (HLT) e a meta ainda não foi cumprida. Fita: ${m.saida.join(', ') || 'vazia'}; ACC = ${m.acc}.${porque} Reinicie e acompanhe passo a passo.`,
         `The machine halted (HLT) and the goal isn't met yet. Tape: ${m.saida.join(', ') || 'empty'}; ACC = ${m.acc}.${porque} Reset and follow it step by step.`)));
       ctx.aoErro?.('maquina:parou');
-    } else if (m.parada) limpar(msg).append(h('p', { class: 'ok' }, L('A máquina chegou ao HLT e parou.', 'The machine reached HLT and halted.')));
+    } else if (m.parada) limpar(msg).append(h('p', { class: 'ok' }, L('A máquina chegou ao HLT e parou.', 'The machine reached HLT and halted.'),
+      def.casos && fila.feita ? L(` O programa também passou com ${def.casos.map(nomeCaso).join('; ')}.`, ` The program also passed with ${def.casos.map(nomeCaso).join('; ')}.`) : null));
   }
   function passo(fn) {
     if (!montado || m.parada || rodando) return;
@@ -271,6 +302,8 @@ export function maquina(def, ctx) {
       h('label', { for: `${id}-asm`, class: 'maq-rot' }, L('Programa em assembly', 'Assembly program')),
       h('p', { id: `${id}-dica`, class: 'maq-dica' }, L('Uma instrução por linha. "rotulo:" marca um endereço, "DB n" guarda um número, "ORG n" pula para o endereço n, ";" começa um comentário.',
         'One instruction per line. "label:" marks an address, "DB n" stores a number, "ORG n" jumps to address n, ";" starts a comment.')),
+      def.casos ? h('p', { class: 'maq-dica maq-casos' }, L('Quando a meta bater, a bancada roda o seu programa de novo com outros números. Ele precisa acertar em todos.',
+        'When the goal matches, the bench runs your program again with other numbers. It has to get them all right.')) : null,
       area, h('div', { class: 'acoes esq' }, bMontar), erros);
   }
   if (def.editavel) {
@@ -438,7 +471,7 @@ export function pipeline(def, ctx) {
       const corpo = r.instrs.map((it, i) => h('tr', {}, h('th', { scope: 'row' }, h('code', {}, tx(it.texto))),
         Array.from({ length: r.total }, (_, c) => {
           const e = c - r.ini[i];
-          const espera = md.pipeline && it.dep && i > 0 && c > r.ini[i - 1] && c < r.ini[i];
+          const espera = md.pipeline && i > 0 && c > r.ini[i - 1] && c < r.ini[i];
           const txt = e >= 0 && e < 4 ? M.ESTAGIOS[e] : '';
           const visto = c < ate;
           const cls = txt ? `est est-${txt}` : espera ? 'bolha' : '';

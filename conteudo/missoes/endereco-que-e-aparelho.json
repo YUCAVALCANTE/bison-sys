@@ -325,6 +325,32 @@
     },
     "asm": "; leia o teclado, some 1 e escreva no painel\n\nHLT\num: DB 1",
     "solucao": "LDA 14\nADD um\nSTA 15\nHLT\num: DB 1",
+    "casos": [
+     {
+      "dados": {
+       "14": 9
+      },
+      "conds": [
+       {
+        "mem": {
+         "15": 10
+        }
+       }
+      ]
+     },
+     {
+      "dados": {
+       "14": 0
+      },
+      "conds": [
+       {
+        "mem": {
+         "15": 1
+        }
+       }
+      ]
+     }
+    ],
     "metas": [
      {
       "texto": {
@@ -535,6 +561,64 @@
    "painel": 15,
    "asm": "      LDA n\nlaco: OUT        ; mostra o número\n      SUB um\n      JZ fim     ; chegou a zero? sai do laço\n      JMP laco   ; senão, volta\nfim:  HLT\nn:    DB 3\num:   DB 1",
    "solucao": "      LDA n\nlaco: STA 15\n      SUB um\n      JZ fim\n      JMP laco\nfim:  STA 15\n      HLT\nn:    DB 3\num:   DB 1",
+   "casos": [
+    {
+     "dados": {
+      "n": 5
+     },
+     "conds": [
+      {
+       "mem": {
+        "15": 5
+       }
+      },
+      {
+       "mem": {
+        "15": 4
+       }
+      },
+      {
+       "mem": {
+        "15": 3
+       }
+      },
+      {
+       "mem": {
+        "15": 2
+       }
+      },
+      {
+       "mem": {
+        "15": 1
+       }
+      },
+      {
+       "mem": {
+        "15": 0
+       },
+       "parada": true
+      }
+     ]
+    },
+    {
+     "dados": {
+      "n": 1
+     },
+     "conds": [
+      {
+       "mem": {
+        "15": 1
+       }
+      },
+      {
+       "mem": {
+        "15": 0
+       },
+       "parada": true
+      }
+     ]
+    }
+   ],
    "metas": [
     {
      "texto": {

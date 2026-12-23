@@ -71,7 +71,7 @@ def montar(texto):
         if a > 15:
             erros.append(f"linha {linha}: operando > 15")
         mem[k] = (op << 4) | (a & 15)
-    return mem, erros
+    return mem, erros, rotulos, {k for _, m, _, k in itens if m != "DB"}
 
 
 def nova(mem):
@@ -158,6 +158,57 @@ def meta(c, m):
     return True
 
 
+def passa(mem, conds, limite=400):
+    """Roda a máquina fase a fase; devolve (cumpriu as condições em ordem, máquina no fim)."""
+    m, feitas = nova(mem), 0
+    for _ in range(limite * 3 + 1):
+        while feitas < len(conds) and meta(conds[feitas], m):
+            feitas += 1
+        if feitas >= len(conds):
+            return True, m
+        if m["parada"]:
+            break
+        fase(m)
+    return False, m
+
+
+def testar_caso(mem, rotulos, instrs, caso):
+    """Mesma regra de testarCaso() em js/jogo/logica.js."""
+    ldi = {int(k): v for k, v in (caso.get("ldi") or {}).items()}
+    mem = [(5 << 4) | ldi[v & 15] if i in instrs and v >> 4 == 5 and (v & 15) in ldi else v for i, v in enumerate(mem)]
+    for k, v in (caso.get("dados") or {}).items():
+        ad = int(k) if k.isdigit() else rotulos.get(k.upper())
+        if ad is None:
+            return False
+        mem[ad] = v
+    return passa(mem, caso["conds"])[0]
+
+
+def conferir_casos(b, onde):
+    """Todo programa editável é testado com mais de uma entrada. A solução passa em todas, e um programa que só imprime
+    a resposta pronta (LDI x / OUT ... ou LDI x / STA painel ...) não passa."""
+    casos = b.get("casos") or []
+    if len(casos) < 2:
+        return [f"{onde}: programa editável precisa de pelo menos 2 casos de teste"]
+    def roda(texto, caso):
+        mem, _, rot, ins = montar(texto)
+        for k, v in (b.get("teclas") or {}).items():
+            mem[int(k)] = v
+        return testar_caso(mem, rot, ins, caso)
+    erros = [f"{onde}: a solução não passa no caso {c.get('dados') or c.get('ldi')}" for c in casos if not roda(b["solucao"], c)]
+    metas = [mt["cond"] for mt in b["metas"]]
+    if metas[-1].get("saida"):
+        pronta = [linha for v in metas[-1]["saida"] for linha in (f"LDI {v}", "OUT")]
+    else:
+        pronta = [linha for c in metas for k, v in c["mem"].items() for linha in (f"LDI {v}", f"STA {k}")]
+    # só as linhas de dados com rótulo do programa inicial ficam, para o teste não reprovar por falta de rótulo
+    rot = [l for l in b["asm"].split("\n") if re.match(r"^\w+:\s+DB", l.strip())]
+    pronta = "\n".join(pronta + ["HLT"] + rot)
+    if not montar(pronta)[1] and all(roda(pronta, c) for c in casos):
+        erros.append(f"{onde}: a resposta pronta passa em todos os casos")
+    return erros
+
+
 def conferir_maquina(b, onde):
     """Roda a máquina fase a fase e confere que todas as metas são cumpridas em ordem."""
     erros = []
@@ -165,12 +216,14 @@ def conferir_maquina(b, onde):
         texto = b.get("solucao")
         if not texto:
             return [f"{onde}: máquina editável sem 'solucao'"]
-        mem, e = montar(texto)
+        mem, e, _, _ = montar(texto)
         erros += [f"{onde}: solução: {x}" for x in e]
-        _, e0 = montar(b.get("asm", ""))
+        if not e:
+            erros += conferir_casos(b, onde)
+        _, e0, _, _ = montar(b.get("asm", ""))
         erros += [f"{onde}: programa inicial: {x}" for x in e0]
     elif b.get("asm") is not None:
-        mem, e = montar(b["asm"])
+        mem, e, _, _ = montar(b["asm"])
         erros += [f"{onde}: {x}" for x in e]
     else:
         mem = b.get("programa", [])

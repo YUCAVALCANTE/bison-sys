@@ -103,6 +103,14 @@
     ],
     "linhas": [
      [
+      "0000 (0)",
+      "NOP",
+      {
+       "pt": "não faz nada: só passa para a próxima",
+       "en": "does nothing: just moves on to the next one"
+      }
+     ],
+     [
       "0001 (1)",
       "LDA a",
       {
@@ -424,6 +432,14 @@
     ],
     "linhas": [
      [
+      "0000 (0)",
+      "NOP",
+      {
+       "pt": "não faz nada: só passa para a próxima",
+       "en": "does nothing: just moves on to the next one"
+      }
+     ],
+     [
       "0001 (1)",
       "LDA a",
       {
@@ -592,8 +608,8 @@
     }
    ],
    "regra": {
-    "pt": "Comparar = subtrair + saltar pela bandeira (JZ para igual, JN para menor).",
-    "en": "Comparing = subtracting + jumping on a flag (JZ for equal, JN for less)."
+    "pt": "Comparar = subtrair + saltar pela bandeira (JZ para igual, JN para menor). O JN só acerta enquanto a diferença cabe com sinal em 8 bits (−128 a 127): com estouro, o N engana, como em “As bandeiras”.",
+    "en": "Comparing = subtracting + jumping on a flag (JZ for equal, JN for less). JN is only right while the difference fits in signed 8 bits (−128 to 127): with overflow, N misleads, as in “The flags”."
    }
   },
   {
@@ -690,6 +706,14 @@
     }
    ],
    "linhas": [
+    [
+     "0000 (0)",
+     "NOP",
+     {
+      "pt": "não faz nada: só passa para a próxima",
+      "en": "does nothing: just moves on to the next one"
+     }
+    ],
     [
      "0001 (1)",
      "LDA a",
@@ -809,6 +833,47 @@
    "editavel": true,
    "asm": "        LDA a\n        SUB b       ; a - b: negativo se a < b\n        JN bmaior\n        LDA a\n        OUT\n        HLT\nbmaior: LDA b\n        OUT\n        HLT\na:      DB 3\nb:      DB 8",
    "solucao": "        LDA a\n        SUB b       ; a - b: negativo se a < b\n        JN bmaior\n        LDA b\n        OUT\n        HLT\nbmaior: LDA a\n        OUT\n        HLT\na:      DB 3\nb:      DB 8",
+   "casos": [
+    {
+     "dados": {
+      "a": 9,
+      "b": 4
+     },
+     "conds": [
+      {
+       "saida": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "dados": {
+      "a": 5,
+      "b": 5
+     },
+     "conds": [
+      {
+       "saida": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "dados": {
+      "a": 0,
+      "b": 1
+     },
+     "conds": [
+      {
+       "saida": [
+        0
+       ]
+      }
+     ]
+    }
+   ],
    "metas": [
     {
      "texto": {

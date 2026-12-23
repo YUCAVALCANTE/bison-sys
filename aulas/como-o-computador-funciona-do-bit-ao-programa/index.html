@@ -126,7 +126,7 @@
       <p class="regra">Camadas: bits → portas → somador e flip-flops → ALU → instruções → CPU → assembly, com cache, E/S e paralelismo em volta. Comparar = SUB + JZ (iguais) ou JN (menor).</p>
       <ul>
         <li>Um computador é feito de peças que guardam, calculam, escolhem e ligam.</li>
-        <li>Comparar = subtrair + saltar pela bandeira (JZ para igual, JN para menor).</li>
+        <li>Comparar = subtrair + saltar pela bandeira (JZ para igual, JN para menor). O JN só acerta enquanto a diferença cabe com sinal em 8 bits (−128 a 127): com estouro, o N engana, como em “As bandeiras”.</li>
         <li>Uma instrução usa todas as camadas, do bit ao ciclo da CPU.</li>
         <li>A decisão (o salto) e a ação (o que carregar) são partes separadas do programa.</li>
       </ul>

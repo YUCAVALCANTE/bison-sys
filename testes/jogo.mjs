@@ -22,6 +22,39 @@ const DEF = Object.fromEntries(IDS.map(id => [id, ler(`conteudo/missoes/${id}.js
 let falhas = 0, oks = 0;
 const ok = (cond, msg) => { if (cond) oks++; else { falhas++; console.log('  FALHOU:', msg); } };
 
+// ---------- sem navegador: programas testados com mais de uma entrada, pipeline e nota do projeto ----------
+{
+  const roda = (texto, b, caso) => {
+    const r = M.montar(texto);
+    Object.entries(b.teclas || {}).forEach(([k, v]) => { r.mem[k] = v; });
+    return M.testarCaso(r, caso);
+  };
+  const editaveis = IDS.flatMap(id => [...DEF[id].etapas, DEF[id].transferencia].map(e => [id, e.bancada])).filter(([, b]) => b?.editavel);
+  ok(editaveis.length >= 17, `programas editáveis no conteúdo: ${editaveis.length}`);
+  for (const [id, b] of editaveis) {
+    ok(b.casos?.length >= 2, `${id}: pelo menos 2 casos de teste`);
+    ok(b.casos.every(c => roda(b.solucao, b, c).ok), `${id}: a solução passa em todos os casos`);
+  }
+  const proj = DEF['projeto-final-a-maquina-roda'];
+  const soma = proj.etapas[1].bancada, conta = proj.transferencia.bancada;
+  const dados = 'n: DB 4\num: DB 1';
+  ok(!soma.casos.every(c => roda(`LDI 10\nOUT\nHLT\n${dados}`, soma, c).ok), 'projeto: LDI 10 / OUT não passa como soma de 1 a n');
+  ok(!conta.casos.every(c => roda(`LDI 1\nOUT\nLDI 2\nOUT\nLDI 3\nOUT\nLDI 4\nOUT\nHLT\n${dados}`, conta, c).ok), 'projeto: quatro pares LDI/OUT não passam no desafio');
+  ok(M.testarCaso(M.montar('LDI 10\nOUT\nHLT'), soma.casos[0]).falta === 'n', 'caso de teste avisa o rótulo que falta');
+  const pipe = is => { const r = M.agendarPipeline(is, true); return `${r.total}/${r.bolhas}`; };
+  const i = (dep = {}) => ({ texto: 'x', ...dep });
+  ok(pipe([i(), i({ dep: true }), i(), i({ dep: true })]) === '11/4', 'pipeline: duas dependências vizinhas, 11 ciclos e 4 bolhas');
+  ok(pipe([i(), i(), i({ depDe: 0 }), i()]) === '8/1', 'pipeline: uma instrução no meio ainda deixa 1 bolha');
+  ok(pipe([i(), i(), i(), i({ depDe: 0 })]) === '7/0', 'pipeline: duas no meio, sem bolha');
+  const pesos = proj.rubrica.map(c => c.peso);
+  const reg = (d, t) => ({ etapas: { 0: { pista: 0 }, 1: d, 2: { pista: 0 } }, transf: t });
+  ok(pesos.reduce((a, b) => a + b) === 100, 'rubrica soma 100');
+  ok(M.notaProjeto(reg({ pista: 0 }, { pista: 0 }), pesos).nota === 100, 'nota do projeto sem ajuda: 100');
+  const comExemplo = M.notaProjeto(reg({ pista: 0 }, { pista: 3, demo: true }), pesos);
+  ok(comExemplo.nota === 85 && !comExemplo.dominio, 'abrir o exemplo no desafio tira o domínio');
+  ok(M.notaProjeto(reg({ pista: 1 }, { pista: 2 }), pesos).nota === 91, 'cada pista desconta 10% da etapa');
+}
+
 // liga ou desliga um interruptor (role=switch) até ficar no valor pedido
 async function definir(chave, v) {
   if ((await chave.getAttribute('aria-checked')) !== String(!!v)) await chave.click();
@@ -96,6 +129,18 @@ async function cumprirBancada(p, b) {
       await corpo.locator('.maq-asm').fill('XYZ 3\nLDA 99');
       await corpo.locator('.maq-montar').click();
       ok(await corpo.locator('.maq-erros li').count() === 2, 'montador aponta as linhas com erro');
+      // a resposta pronta, sem fazer a conta, bate com a meta mas não passa nos outros casos
+      const ult = b.metas[b.metas.length - 1].cond;
+      if (ult.saida) {
+        const rotulados = b.asm.split('\n').filter(l => /^\w+:\s+DB/.test(l.trim()));
+        const pronta = [...ult.saida.flatMap(v => [`LDI ${v}`, 'OUT']), 'HLT', ...rotulados];
+        if (!M.montar(pronta.join('\n')).erros.length) {
+          await corpo.locator('.maq-asm').fill(pronta.join('\n'));
+          await corpo.locator('.maq-montar').click();
+          await corpo.locator('.maq-rodar').click();
+          ok(/precisa valer para outros|precisa usar o rótulo/.test(await corpo.locator('.maq-msg').innerText()), 'resposta pronta não passa: a bancada testa com outros números');
+        }
+      }
       await corpo.locator('.maq-asm').fill(b.solucao);
       await corpo.locator('.maq-montar').click();
     }
@@ -177,6 +222,7 @@ async function jogarMissao(p, id) {
     await seguir(p);
   }
   await p.waitForSelector('.resultado .missao-titulo');
+  if (def.rubrica) ok(/100%/.test(await p.locator('.boletim h2').innerText()) && await p.locator('.boletim li').count() === def.rubrica.length, `${id}: nota do projeto pela rubrica`);
   ok(/Nível|Level/.test(await p.locator('.resultado .missao-titulo').innerText()), `${id}: tela de resultado`);
   return true;
 }

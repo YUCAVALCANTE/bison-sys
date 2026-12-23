@@ -217,6 +217,34 @@
     "editavel": true,
     "asm": "laco: LDA res     ; res = res + a\n      ADD a\n      STA res\n      LDA cont    ; cont = cont - 1\n      SUB um\n      STA cont\n      JZ fim      ; acabou a contagem?\n      JMP laco\nfim:  LDA res\n      OUT\n      HLT\na:    DB 4\ncont: DB 3\num:   DB 1\nres:  DB 0",
     "solucao": "laco: LDA res     ; res = res + a\n      ADD a\n      STA res\n      LDA cont    ; cont = cont - 1\n      SUB um\n      STA cont\n      JZ fim      ; acabou a contagem?\n      JMP laco\nfim:  LDA res\n      OUT\n      HLT\na:    DB 5\ncont: DB 3\num:   DB 1\nres:  DB 0",
+    "casos": [
+     {
+      "dados": {
+       "a": 7,
+       "cont": 2
+      },
+      "conds": [
+       {
+        "saida": [
+         14
+        ]
+       }
+      ]
+     },
+     {
+      "dados": {
+       "a": 9,
+       "cont": 1
+      },
+      "conds": [
+       {
+        "saida": [
+         9
+        ]
+       }
+      ]
+     }
+    ],
     "metas": [
      {
       "texto": {
@@ -271,19 +299,19 @@
       },
       "ok": true,
       "fb": {
-       "pt": "O teste vem depois da soma. Programas reais testam antes, para o caso zero.",
-       "en": "The test comes after the addition. Real programs test first, for the zero case."
+       "pt": "O teste vem depois da soma. No fim sai 0 por sorte (a × 256 sempre dá a volta e vira 0 em 8 bits), depois de 256 voltas à toa. Programas reais testam antes, para o caso zero.",
+       "en": "The test comes after the addition. In the end 0 comes out by luck (a × 256 always wraps around to 0 in 8 bits), after 256 pointless laps. Real programs test first, for the zero case."
       }
      },
      {
       "texto": {
-       "pt": "Mostra 0, certinho",
-       "en": "Outputs 0, correctly"
+       "pt": "Mostra 0 logo na primeira volta",
+       "en": "Outputs 0 on the very first lap"
       },
       "ok": false,
       "fb": {
-       "pt": "O laço não testa antes de somar.",
-       "en": "The loop doesn't test before adding."
+       "pt": "O laço não testa antes de somar: na primeira volta, res já vira a e nada vai para a fita.",
+       "en": "The loop doesn't test before adding: on the first lap res already becomes a, and nothing goes to the tape."
       }
      },
      {
@@ -332,6 +360,50 @@
    "editavel": true,
    "asm": "laco: LDA res     ; res = res + a\n      ADD a\n      STA res\n      LDA cont    ; cont = cont - 1\n      SUB um\n      JZ fim      ; acabou a contagem?\n      JMP laco\nfim:  LDA res\n      OUT\n      HLT\na:    DB 4\ncont: DB 3\num:   DB 1\nres:  DB 0",
    "solucao": "laco: LDA res     ; res = res + a\n      ADD a\n      STA res\n      LDA cont    ; cont = cont - 1\n      SUB um\n      STA cont\n      JZ fim      ; acabou a contagem?\n      JMP laco\nfim:  LDA res\n      OUT\n      HLT\na:    DB 4\ncont: DB 3\num:   DB 1\nres:  DB 0",
+   "casos": [
+    {
+     "dados": {
+      "a": 7,
+      "cont": 2
+     },
+     "conds": [
+      {
+       "saida": [
+        14
+       ],
+       "parada": true
+      }
+     ]
+    },
+    {
+     "dados": {
+      "a": 2,
+      "cont": 6
+     },
+     "conds": [
+      {
+       "saida": [
+        12
+       ],
+       "parada": true
+      }
+     ]
+    },
+    {
+     "dados": {
+      "a": 9,
+      "cont": 1
+     },
+     "conds": [
+      {
+       "saida": [
+        9
+       ],
+       "parada": true
+      }
+     ]
+    }
+   ],
    "metas": [
     {
      "texto": {

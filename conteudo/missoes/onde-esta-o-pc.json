@@ -356,6 +356,31 @@
     "editavel": true,
     "asm": "LDA 14   ; Z acende se for 0\nJZ 4     ; se for zero, pula para o HLT\nLDI 7\nOUT\nHLT\nORG 14\nDB 0",
     "solucao": "LDA 14\nJZ 4\nLDI 7\nOUT\nHLT\nORG 14\nDB 3",
+    "casos": [
+     {
+      "dados": {
+       "14": 5
+      },
+      "conds": [
+       {
+        "saida": [
+         7
+        ]
+       }
+      ]
+     },
+     {
+      "dados": {
+       "14": 0
+      },
+      "conds": [
+       {
+        "saida": [],
+        "parada": true
+       }
+      ]
+     }
+    ],
     "metas": [
      {
       "texto": {

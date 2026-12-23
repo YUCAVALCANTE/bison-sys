@@ -405,6 +405,35 @@
     "editavel": true,
     "asm": "      LDA n\nlaco: OUT        ; mostra o número\n      SUB um\n      JZ fim     ; chegou a zero? sai do laço\n      JMP laco   ; senão, volta\nfim:  HLT\nn:    DB 3\num:   DB 1",
     "solucao": "      LDA n\nlaco: OUT        ; mostra o número\n      SUB um\n      JZ fim     ; chegou a zero? sai do laço\n      JMP laco   ; senão, volta\nfim:  HLT\nn:    DB 5\num:   DB 1",
+    "casos": [
+     {
+      "dados": {
+       "n": 2
+      },
+      "conds": [
+       {
+        "saida": [
+         2,
+         1
+        ],
+        "parada": true
+       }
+      ]
+     },
+     {
+      "dados": {
+       "n": 1
+      },
+      "conds": [
+       {
+        "saida": [
+         1
+        ],
+        "parada": true
+       }
+      ]
+     }
+    ],
     "metas": [
      {
       "texto": {
@@ -460,6 +489,36 @@
    "editavel": true,
    "asm": "      LDA n\nlaco: OUT        ; mostra o número\n      SUB um\n      JZ fim     ; chegou a zero? sai do laço\n      JMP laco   ; senão, volta\nfim:  HLT\nn:    DB 3\num:   DB 1",
    "solucao": "      LDA n\nlaco: OUT        ; mostra o número\n      SUB um\n      JZ fim     ; chegou a zero? sai do laço\n      JMP laco   ; senão, volta\nfim:  HLT\nn:    DB 8\num:   DB 2",
+   "casos": [
+    {
+     "dados": {
+      "n": 6
+     },
+     "conds": [
+      {
+       "saida": [
+        6,
+        4,
+        2
+       ],
+       "parada": true
+      }
+     ]
+    },
+    {
+     "dados": {
+      "n": 2
+     },
+     "conds": [
+      {
+       "saida": [
+        2
+       ],
+       "parada": true
+      }
+     ]
+    }
+   ],
    "metas": [
     {
      "texto": {
