@@ -400,8 +400,8 @@
      },
      {
       "texto": {
-       "pt": "Sim: a ordem nunca importa",
-       "en": "Yes: order never matters"
+       "pt": "Sim: a ordem nunca importa, porque o pipeline junta os resultados no fim",
+       "en": "Yes: order never matters, because the pipeline merges the results at the end"
       },
       "ok": false,
       "fb": {
@@ -520,8 +520,8 @@
      },
      {
       "texto": {
-       "pt": "Uma instrução extra",
-       "en": "An extra instruction"
+       "pt": "Uma instrução extra que o programador escreve para o pipeline descansar",
+       "en": "An extra instruction the programmer writes so the pipeline can rest"
       },
       "ok": false,
       "fb": {

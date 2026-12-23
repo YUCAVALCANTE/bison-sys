@@ -239,8 +239,8 @@
      },
      {
       "texto": {
-       "pt": "Sim: ela testou e ficou quieto",
-       "en": "Yes: she tested it and it stayed quiet"
+       "pt": "Sim: ela testou uma vez e ficou quieto, então o circuito está pronto para ser instalado",
+       "en": "Yes: she tested it once and it stayed quiet, so the circuit is ready to be installed"
       },
       "ok": false,
       "fb": {

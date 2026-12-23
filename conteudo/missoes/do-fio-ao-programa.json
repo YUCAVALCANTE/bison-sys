@@ -240,8 +240,8 @@
     },
     {
      "texto": {
-      "pt": "De cache",
-      "en": "Cache"
+      "pt": "De cache, que é a memória mais próxima da ALU",
+      "en": "Cache, which is the memory closest to the ALU"
      },
      "ok": false,
      "fb": {

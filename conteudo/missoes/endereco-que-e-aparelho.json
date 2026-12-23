@@ -178,8 +178,8 @@
      },
      {
       "texto": {
-       "pt": "Nenhuma: STA guarda na memória",
-       "en": "None: STA stores in memory"
+       "pt": "Nenhuma: STA guarda na memória, não no painel",
+       "en": "None: STA stores in memory, not on the panel"
       },
       "ok": false,
       "fb": {
@@ -628,8 +628,8 @@
      },
      {
       "texto": {
-       "pt": "Com uma instrução LIGAR",
-       "en": "With a TURN-ON instruction"
+       "pt": "Com uma instrução LIGAR, própria para painéis",
+       "en": "With a TURN-ON instruction, made for panels"
       },
       "ok": false,
       "fb": {

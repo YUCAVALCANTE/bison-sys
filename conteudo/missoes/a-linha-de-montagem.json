@@ -107,8 +107,8 @@
     },
     {
      "texto": {
-      "pt": "1 ciclo",
-      "en": "1 cycle"
+      "pt": "1 ciclo, como na vazão",
+      "en": "1 cycle, like throughput"
      },
      "ok": false,
      "fb": {
@@ -320,8 +320,8 @@
      },
      {
       "texto": {
-       "pt": "Fica igual: o número de estágios não importa",
-       "en": "It stays the same: the number of stages doesn't matter"
+       "pt": "Fica igual: o número de estágios não importa, porque cada instrução continua fazendo o mesmo trabalho",
+       "en": "It stays the same: the number of stages doesn't matter, because each instruction does the same work"
       },
       "ok": false,
       "fb": {
@@ -434,8 +434,8 @@
      },
      {
       "texto": {
-       "pt": "O tempo de cada instrução",
-       "en": "Each instruction's time"
+       "pt": "Quanto tempo cada instrução leva, do começo ao fim",
+       "en": "How long each instruction takes, from start to finish"
       },
       "ok": false,
       "fb": {

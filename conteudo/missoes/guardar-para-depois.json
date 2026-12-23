@@ -505,8 +505,8 @@
      },
      {
       "texto": {
-       "pt": "Ela volta sozinha para depois do CALL",
-       "en": "It returns by itself to after the CALL"
+       "pt": "Ela volta sozinha para depois do CALL, porque a pilha guarda o endereço de retorno",
+       "en": "It returns by itself to after the CALL, because the stack holds the return address"
       },
       "ok": false,
       "fb": {

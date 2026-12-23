@@ -11,6 +11,7 @@ import { conferirNumero, conferirTexto, nivel, xp } from './logica.js';
 import { som } from './som.js';
 import { festa } from './festa.js';
 import { cenario } from './cenario.js';
+import { ordemNaTela } from './ordem.js';
 
 // ---------- caderno (palavras da missão) ----------
 export function cartaoTermo(tm, compacto = false) {
@@ -63,13 +64,14 @@ function blocoPrevisao(prev, salvo, aoRegistrar) {
   let escolhida = salvo?.op ?? null, conf = salvo?.conf ?? null;
   const msg = h('p', { class: 'small', 'aria-live': 'polite' }, salvo ? t('previsaoGuardada') : '');
   const ops = h('div', { class: 'opcoes prev-opcoes', role: 'radiogroup', 'aria-label': tx(prev.pergunta) });
+  const ordem = ordemNaTela(prev.opcoes);
   const botoesOp = prev.opcoes.map((o, i) => {
-    const b = h('button', { class: 'opcao', type: 'button', role: 'radio', 'aria-checked': String(escolhida === i), disabled: salvo ? true : null,
+    const b = h('button', { class: 'opcao', type: 'button', role: 'radio', 'data-op': i, 'aria-checked': String(escolhida === i), disabled: salvo ? true : null,
       onclick: () => { escolhida = i; som.clique(); botoesOp.forEach((x, k) => x.setAttribute('aria-checked', String(k === i))); } },
-    h('span', { class: 'opcao-letra', 'aria-hidden': 'true' }, 'ABCDE'[i]), rico(o.texto || o, 'span'));
-    ops.append(b);
+    h('span', { class: 'opcao-letra', 'aria-hidden': 'true' }, 'ABCDE'[ordem.indexOf(i)]), rico(o.texto || o, 'span'));
     return b;
   });
+  ops.append(...ordem.map(i => botoesOp[i]));
   const nomes = [t('certeza1'), t('certeza2'), t('certeza3')];
   const confs = h('div', { class: 'certezas', role: 'radiogroup', 'aria-label': t('certeza') });
   const botoesConf = nomes.map((nm, k) => {

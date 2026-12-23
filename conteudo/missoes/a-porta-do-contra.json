@@ -204,8 +204,8 @@
     },
     "opcoes": [
      {
-      "pt": "Sim, OU basta",
-      "en": "Yes, OR is enough"
+      "pt": "Sim, OU basta: acende com qualquer um",
+      "en": "Yes, OR is enough: any switch lights it"
      },
      {
       "pt": "Não, falha numa linha",

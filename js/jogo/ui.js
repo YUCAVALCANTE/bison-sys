@@ -1,5 +1,6 @@
 // Bison.sys: peças de tela.
 import { t, tx, L } from './i18n.js';
+import { ordemNaTela } from './ordem.js';
 
 // Estilos pelo CSSOM: a CSP (style-src 'self') bloqueia o atributo style escrito como texto.
 function estilo(el, txt) {
@@ -84,8 +85,9 @@ export function retorno(tipo, titulo, ...texto) {
 // Escolha acessível: um grupo de botões; cada um mostra o retorno da alternativa.
 export function escolha(opcoes, aoEscolher, rotulo) {
   const grupo = h('div', { class: 'opcoes', role: 'group', 'aria-label': rotulo || null });
-  opcoes.forEach((o, i) => {
-    const b = h('button', { class: 'opcao', type: 'button', onclick: () => aoEscolher(o, i, b) }, h('span', { class: 'opcao-letra', 'aria-hidden': 'true' }, 'ABCDE'[i]), rico(o.texto, 'span'));
+  ordemNaTela(opcoes).forEach((i, pos) => {
+    const o = opcoes[i];
+    const b = h('button', { class: 'opcao', type: 'button', 'data-op': i, onclick: () => aoEscolher(o, i, b) }, h('span', { class: 'opcao-letra', 'aria-hidden': 'true' }, 'ABCDE'[pos]), rico(o.texto, 'span'));
     grupo.append(b);
   });
   return grupo;

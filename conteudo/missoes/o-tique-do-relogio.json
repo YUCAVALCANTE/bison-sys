@@ -285,8 +285,8 @@
      },
      {
       "texto": {
-       "pt": "Para gastar menos energia",
-       "en": "To use less energy"
+       "pt": "Para gastar menos energia, já que os registradores ficam desligados entre um tique e outro",
+       "en": "To use less energy, since the registers are switched off between one tick and the next"
       },
       "ok": false,
       "fb": {

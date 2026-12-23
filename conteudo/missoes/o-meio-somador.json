@@ -437,8 +437,8 @@
      },
      {
       "texto": {
-       "pt": "Porque os bits do meio são maiores",
-       "en": "Because the middle bits are bigger"
+       "pt": "Porque os bits do meio são maiores e precisam de portas mais fortes",
+       "en": "Because the middle bits are bigger and so they need stronger gates to be added"
       },
       "ok": false,
       "fb": {

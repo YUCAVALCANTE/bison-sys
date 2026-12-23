@@ -242,8 +242,8 @@
      },
      {
       "texto": {
-       "pt": "Uma pilha escondida que guarda a luz",
-       "en": "A hidden battery that stores the light"
+       "pt": "Uma pilha escondida dentro da porta, que guarda um pouco de luz para depois que o botão é solto",
+       "en": "A hidden battery inside the gate, which stores a little light for after the button is released"
       },
       "ok": false,
       "fb": {
@@ -403,8 +403,8 @@
     },
     {
      "texto": {
-      "pt": "A lâmpada do botão",
-      "en": "The button's lamp"
+      "pt": "A lâmpada do botão, que acende quando alguém aperta",
+      "en": "The button's lamp, which lights up when someone presses it"
      },
      "ok": false,
      "fb": {
@@ -456,8 +456,8 @@
      },
      {
       "texto": {
-       "pt": "A memória usa portas diferentes",
-       "en": "Memory uses different gates"
+       "pt": "A memória usa portas diferentes, que não existem na combinacional",
+       "en": "Memory uses different gates, which combinational circuits lack"
       },
       "ok": false,
       "fb": {
