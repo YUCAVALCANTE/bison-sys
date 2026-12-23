@@ -91,3 +91,94 @@ export function cenario(mundo) {
   let ultima = null;
   return { el, acender(luz) { const k = luz.toFixed(2); if (k !== ultima) { ultima = k; pintar(tela, mundo, luz); } } };
 }
+
+// ---------- a entrada: a oficina inteira, com a Sílex-8 desmontada na parede e o bisão diante dela ----------
+// `mundos` diz quanto de cada um dos 12 módulos já foi religado (0 a 1): a peça acende e o corredor clareia junto.
+const VAOS = [
+  (x, y, on) => [0, 1, 2].forEach(i => { disco(x + 7 + i * 9, y + 10, 3, on && i !== 1 ? COR.led : '#4A5F66'); r(x + 6 + i * 9, y + 14, 3, 3, COR.metal2); }),
+  (x, y, on) => { trilha([[x + 2, y + 7], [x + 8, y + 7]], on ? COR.led : COR.metal2); trilha([[x + 2, y + 14], [x + 8, y + 14]], on ? COR.led : COR.metal2); for (let j = 0; j < 13; j++) r(x + 8, y + 4 + j, 7 + Math.round(Math.sqrt(Math.max(0, 40 - (j - 6) ** 2))), 1, on ? COR.azul : '#3D5968'); disco(x + 27, y + 10, 2, on ? COR.led : '#4A5F66'); },
+  (x, y, on) => { letra(x + 5, y + 5, '+', on ? COR.creme : '#5C7382', 2); [0, 1, 2, 3].forEach(i => r(x + 14 + i * 4, y + 6, 3, 3, on && i % 2 ? COR.led : '#4A5F66')); r(x + 14, y + 11, 15, 1, COR.metal); [0, 1, 2, 3].forEach(i => r(x + 14 + i * 4, y + 13, 3, 3, on ? COR.fosforo : '#4A5F66')); },
+  (x, y, on) => [0, 1, 2].forEach(i => { chip(x + 3 + i * 10, y + 7, 8, 9, on ? '#2A2440' : '#22282E'); led(x + 5 + i * 10, y + 10, COR.fosforo, on); }),
+  (x, y, on) => { for (let j = 0; j < 13; j++) r(x + 4 + Math.round(j * .6), y + 4 + j, 25 - Math.round(j * 1.2), 1, on ? COR.verm : '#5A4640'); r(x + 14, y + 4, 5, 3, '#141C20'); },
+  (x, y, on) => { for (let i = 0; i < 6; i++) r(x + 3 + i * 5, y + 5 + (i % 2), 5, 11, on ? '#E9D9B6' : '#7A7263'); for (let i = 0; i < 12; i++) if (i % 5 !== 2) r(x + 5 + (i % 6) * 5, y + 8 + Math.floor(i / 6) * 4, 2, 2, '#141C20'); },
+  (x, y, on) => { for (let i = 0; i < 5; i++) { r(x + 9 + i * 3, y + 2, 2, 17, COR.ouro); r(x + 5, y + 5 + i * 3, 23, 1, COR.ouro); } caixa(x + 8, y + 5, 17, 12, '#1B1F2A'); r(x + 13, y + 9, 7, 4, on ? COR.led : '#4A5F66'); },
+  (x, y, on) => { caixa(x + 3, y + 3, 27, 16, on ? '#0E2A16' : '#141C20'); [[0, 9], [3, 13], [3, 7], [0, 11]].forEach(([a, w], i) => r(x + 6 + a, y + 6 + i * 3, w, 1, on ? COR.fosforo : '#33434A')); },
+  (x, y, on) => { [0, 1, 2].forEach(i => caixa(x + 3 + i * 10, y + 14 - i * 5, 8, 5 + i * 5, on ? [COR.verm, COR.led, COR.azul][i] : ['#5A4640', '#5E543C', '#3D5968'][i])); },
+  (x, y, on) => { [6, 10, 14].forEach((j, i) => r(x + 2, y + j, 29, 2, on ? [COR.cobre, COR.ouro, COR.creme][i] : '#4A5F66')); [8, 16, 24].forEach((i, k) => r(x + i, y + 3 + k * 2, 3, 10, COR.metal2)); },
+  (x, y, on) => { r(x + 2, y + 15, 29, 2, COR.metal2); [0, 1, 2, 3].forEach(i => { r(x + 3 + i * 7, y + 9, 6, 6, on ? PECAS[i] : '#4A5F66'); r(x + 5 + i * 7, y + 4, 2, 4, COR.metal2); }); },
+  (x, y, on) => { for (let i = 0; i < 12; i++) r(x + 4 + (i % 6) * 4.4, y + 5 + Math.floor(i / 6) * 6, 3, 3, on ? PECAS[(i * 5) % 6] : '#4A5F66'); },
+];
+
+// O gabinete: metal pintado, com cantos chanfrados, respiros, rodapé e um vão por mundo. `cols` muda no celular.
+function gabinete(x, y, cols, mundos) {
+  const lin = 12 / cols, w = cols * 39 + 13, TOPO = 46, a = lin * 29 + TOPO + 13, corpo = '#B9583A', claro = '#DD7B52', esc = '#7C3524';
+  for (let i = 0; i < 6; i++) r(x + 6 + i, y + a + 6 + i, w - 4 - i, 1, '#00000030');
+  r(x + 2, y, w - 4, a, COR.preto); r(x, y + 2, w, a - 2, COR.preto); r(x + 1, y + 2, w - 2, a - 4, corpo); r(x + 2, y + 1, w - 4, 2, claro); r(x + 1, y + 3, 1, a - 6, claro); r(x + w - 3, y + 3, 2, a - 6, esc); r(x + 1, y + a - 8, w - 2, 7, esc);
+  // no alto: dois carretéis de fita, o letreiro e o mostrador, como nas máquinas dos anos 60
+  r(x + 6, y + 6, w - 12, 35, '#2A1A16'); r(x + 7, y + 7, w - 14, 33, '#EBD9B8'); r(x + 7, y + 7, w - 14, 1, '#FFF3D8'); r(x + 7, y + 38, w - 14, 2, '#C4AC86');
+  const giro = Math.round(mundos.reduce((p, q) => p + q, 0) * 2) % 3;
+  [x + 24, x + 58].forEach((cx, i) => { disco(cx, y + 23, 14, COR.preto); disco(cx, y + 23, 13, COR.metal); disco(cx, y + 23, 11, i ? '#6B4A34' : '#4E3324'); disco(cx, y + 23, 5, COR.metal); disco(cx, y + 23, 2, COR.preto); [[0, -9], [8, 5], [-8, 5]].forEach(([p, q]) => { const t = giro * .7, a1 = p * Math.cos(t) - q * Math.sin(t), b1 = p * Math.sin(t) + q * Math.cos(t); disco(Math.round(cx + a1), Math.round(y + 23 + b1), 2, '#EBD9B8'); }); });
+  r(x + 24, y + 38, 35, 1, '#4E3324');
+  const px = x + 80, larg = w - 92; caixa(px, y + 11, larg, 12, COR.preto); for (let i = 0; i < Math.floor((larg - 6) / 6); i++) r(px + 4 + i * 6, y + 15, 3, 4, (mundos[i % 12] || 0) >= 1 ? COR.fosforo : '#33434A');
+  for (let i = 0; i < Math.floor(larg / 9); i++) { r(px + i * 9, y + 28, 6, 7, COR.preto); r(px + 1 + i * 9, y + 29, 4, 3, [corpo, COR.creme, COR.azul][i % 3]); }
+  for (let k = 0; k < 12; k++) {
+    const vx = x + 6 + (k % cols) * 39, vy = y + TOPO + Math.floor(k / cols) * 29, f = mundos[k] || 0, on = f >= 1, meio = f > 0;
+    r(vx, vy, 37, 26, '#4A2018'); r(vx + 1, vy + 1, 35, 24, on ? '#2C4A3A' : meio ? '#3E4530' : '#1D2B30'); r(vx + 1, vy + 1, 35, 2, '#0C1214');
+    VAOS[k](vx + 2, vy + 1, on || meio);
+    r(vx + 3, vy + 22, 31, 1, '#0C1214'); r(vx + 3, vy + 22, Math.round(31 * f), 1, on ? COR.fosforo : COR.led);
+    if (on) { r(vx, vy, 37, 1, COR.luz); r(vx, vy, 1, 26, COR.luz); }
+  }
+  [x + 6, x + w - 14].forEach(p => { r(p, y + a, 8, 5, COR.preto); r(p + 1, y + a, 6, 4, COR.metal2); });
+  return { w, a };
+}
+
+export const ENTRADA = { largo: { W: 640, H: 222 }, estreito: { W: 208, H: 262 } };
+const bisao = new Image(); bisao.src = 'img/bisao.png';
+export function pintarEntrada(canvas, mundos, estreito, largura = 0) {
+  const { W: BASE, H: AL } = ENTRADA[estreito ? 'estreito' : 'largo'], LG = Math.max(BASE, Math.ceil(largura)), piso = estreito ? 200 : 164;
+  canvas.width = LG; canvas.height = AL; g = canvas.getContext('2d'); semear(41);
+  const luz = mundos.reduce((a, b) => a + b, 0) / 12;
+  // parede de azulejo com um friso de madeira
+  for (let y = 0; y < piso; y += 12) for (let x = (y / 12) % 2 ? -12 : 0; x < LG; x += 24) { r(x, y, 24, 12, '#123336'); r(x + 1, y + 1, 23, 11, ['#1C4A4C', '#1E4F50', '#1A4547'][Math.floor(sorte() * 3)]); r(x + 1, y + 1, 23, 1, '#2A6263'); }
+  r(0, piso - 9, LG, 9, COR.madeira2); r(0, piso - 9, LG, 1, '#A87448'); r(0, piso - 2, LG, 2, '#3A2212');
+  // chão de tábuas largas em perspectiva, com o clarão da luminária
+  r(0, piso, LG, AL - piso, '#5E3A22');
+  for (let y = piso, k = 0; y < AL; k++) { const e = 7 + k * 4; r(0, y, LG, 1, '#3A2212'); r(0, y + 1, LG, 1, '#7A4E2E'); for (let x = -((k * 53) % 90); x < LG; x += 90 + k * 14) r(x, y, 1, e, '#3A2212'); for (let i = 0; i < LG / 14; i++) r(sorte() * LG, y + 2 + sorte() * (e - 2), 5 + sorte() * 14, 1, '#4E2E1A'); y += e; }
+  g.translate(Math.floor((LG - BASE) / 2), 0);
+  const mx = estreito ? 70 : 334, my = estreito ? 28 : 46, foco = estreito ? 70 : 262;
+  if (!estreito) {
+    // janela alta: a noite e a cidade lá fora
+    caixa(28, 26, 92, 84, COR.madeira); r(33, 31, 82, 74, '#16264A'); r(33, 66, 82, 39, '#22386A'); disco(98, 48, 9, COR.creme); disco(95, 46, 2, '#DCC8AD'); disco(101, 51, 1, '#DCC8AD');
+    [[42, 40], [56, 52], [68, 38], [80, 60], [50, 66], [75, 47], [108, 70]].forEach(([a, b]) => r(a, b, 1, 1, '#fff'));
+    for (let i = 0; i < 9; i++) { const a = 12 + (i * 17) % 23; r(33 + i * 9.2, 105 - a, 9, a, '#101A36'); for (let j = 0; j < 3; j++) if ((i + j) % 2) r(35 + i * 9.2 + j * 2, 109 - a + j * 4, 1, 2, COR.led); }
+    r(73, 31, 2, 74, COR.madeira); r(33, 68, 82, 2, COR.madeira); r(24, 110, 100, 5, '#A87448'); r(24, 114, 100, 1, '#3A2212');
+    caixa(34, 98, 12, 12, '#B9583A'); [[36, 90], [40, 86], [44, 91], [39, 93]].forEach(([a, b]) => r(a, b, 2, 98 - b, '#4F9A5E')); [[33, 90], [41, 84], [45, 89]].forEach(([a, b]) => r(a, b, 5, 3, '#6CC07A'));
+  }
+  if (estreito) { // no celular, uma janela pequena ao lado da máquina
+    caixa(9, 50, 50, 62, COR.madeira); r(13, 54, 42, 54, '#16264A'); r(13, 84, 42, 24, '#22386A'); disco(43, 66, 7, COR.creme); disco(41, 64, 1, '#DCC8AD'); [[20, 60], [28, 72], [18, 78], [50, 80]].forEach(([a, b]) => r(a, b, 1, 1, '#fff'));
+    for (let i = 0; i < 6; i++) { const a = 9 + (i * 17) % 15; r(13 + i * 7, 108 - a, 7, a, '#101A36'); r(15 + i * 7, 111 - a, 1, 2, i % 2 ? COR.led : '#101A36'); }
+    r(33, 54, 2, 54, COR.madeira); r(13, 82, 42, 2, COR.madeira); r(6, 112, 56, 4, '#A87448'); r(6, 115, 56, 1, '#3A2212');
+  }
+  // prateleira de peças e ferramentas
+  const prat = (x, y, w) => { let k = x + 5; while (k < x + w - 16) { const c = PECAS[Math.floor(sorte() * 6)], t = sorte(); if (t < .5) { r(k, y - 15, 11, 15, '#BFE6E855'); r(k + 1, y - 9, 9, 8, c); r(k + 2, y - 13, 1, 10, '#ffffff66'); r(k, y - 17, 11, 2, COR.metal); k += 14; } else if (t < .75) { r(k, y - 13, 2, 13, COR.creme); r(k + 10, y - 13, 2, 13, COR.creme); r(k + 2, y - 11, 8, 9, c); for (let i = 0; i < 4; i++) r(k + 2, y - 10 + i * 2, 8, 1, '#0003'); k += 15; } else { caixa(k, y - 11, 16, 11, c); r(k + 4, y - 8, 7, 3, COR.creme); k += 19; } } r(x, y, w, 3, '#A87448'); r(x, y + 3, w, 2, COR.madeira2); [x + 6, x + w - 10].forEach(p => r(p, y + 5, 4, 6, COR.madeira2)); };
+  if (!estreito) { prat(138, 62, 92); prat(138, 96, 74); prat(588, 62, 260); prat(588, 98, 260); if (LG > 700) prat(-260, 74, 250); }
+  // varal de lâmpadas: uma por mundo, acende quando o módulo volta
+  const passo = BASE / 12; let ant = null;
+  for (let i = 0; i < 12; i++) { const x = Math.round(passo * (i + .5)), y = 14 + [0, 5, 2, 7, 1, 4][i % 6]; if (ant !== null) for (let a = ant; a < x; a++) { const u = (a - ant) / passo; r(a, 4 + Math.round(18 * u * (1 - u)), 1, 1, COR.preto); } ant = x; r(x, 4, 1, y - 8, COR.preto); const on = (mundos[i] || 0) >= 1; if (on) { disco(x, y, 11, '#FFE3A01C'); disco(x, y, 7, '#FFE3A02C'); } const k = estreito ? 2 : 3; r(x - 1, y - k - 3, 3, 3, COR.metal2); disco(x, y, k + 1, COR.preto); disco(x, y, k, on ? COR.led : '#38565A'); r(x - 1, y - 2, 1, 1, on ? '#fff' : '#7E9EA0'); }
+  const m = gabinete(mx, my, estreito ? 3 : 6, mundos);
+  // cabo solto do gabinete até a caixa de ferramentas, no chão
+  if (!estreito) {
+    const cab = [[mx + 6, my + m.a - 8], [mx - 26, piso + 4], [mx - 6, piso + 44], [mx + 44, piso + 34]];
+    for (let t = 0; t <= 1; t += .003) { const u = 1 - t, p = i => u ** 3 * cab[0][i] + 3 * u * u * t * cab[1][i] + 3 * u * t * t * cab[2][i] + t ** 3 * cab[3][i]; r(p(0), p(1) + 2, 2, 1, '#00000040'); r(p(0), p(1), 2, 2, '#141C20'); r(p(0), p(1), 1, 1, '#5C7382'); }
+    caixa(mx + 1, my + m.a - 13, 11, 10, '#2A1A16'); r(mx + 4, my + m.a - 10, 5, 4, COR.metal);
+    caixa(mx + 42, piso + 30, 12, 9, COR.led); r(mx + 54, piso + 32, 4, 1, COR.metal); r(mx + 54, piso + 36, 4, 1, COR.metal);
+    // osciloscópio sobre um banquinho, do outro lado da máquina
+    const ox = 594, oy = piso - 24; for (let j = 0; j < 4; j++) r(ox - 2 + j, oy + 50 + j, 48 - j * 2, 1, '#00000055'); [4, 35].forEach(p => { r(ox + p - 1, oy + 30, 6, 23, '#1B0F08'); r(ox + p, oy + 30, 4, 22, '#A87448'); r(ox + p + 3, oy + 30, 1, 22, COR.madeira2); }); r(ox, oy + 27, 44, 4, '#A87448'); caixa(ox + 1, oy - 7, 42, 34, '#C9BFA8'); caixa(ox + 4, oy - 4, 26, 22, '#0B2314'); for (let i = 0; i < 24; i++) r(ox + 5 + i, oy + 7 + Math.round(6 * Math.sin(i / 3)), 1, 2, COR.fosforo); [0, 8, 16].forEach((d, i) => disco(ox + 36, oy + d - 1, 2, PECAS[i]));
+  }
+  // luminária e o cone de luz sobre o bisão
+  const ly = estreito ? 40 : 34; if (!estreito) { r(foco, 0, 2, ly, COR.preto); for (let j = 0; j < 12; j++) r(foco - 7 - j * 1.6, ly + j, 16 + j * 3.2, 1, j < 2 ? '#F6D27A' : COR.led); r(foco - 24, ly + 12, 50, 2, '#fff6d8'); for (let j = 0; j < AL - ly - 14; j += 2) r(foco - 24 - j * .55, ly + 14 + j, 50 + j * 1.1, 2, '#FFE3A012'); }
+  // sombra e bisão, por cima de tudo
+  const bx = estreito ? 2 : 190, by = estreito ? AL - 100 : AL - 104; for (let j = 0; j < 9; j++) { const q = Math.round(56 * Math.sqrt(1 - ((j - 4) / 5) ** 2)); r(bx + 60 - q, by + 83 + j, q * 2, 1, '#00000045'); }
+  if (bisao.complete) g.drawImage(bisao, bx, by); else bisao.addEventListener('load', () => pintarEntrada(canvas, mundos, estreito), { once: true });
+  return luz;
+}
