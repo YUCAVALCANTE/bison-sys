@@ -339,7 +339,7 @@ export function abrirMissao(C, id, raiz, { aoSair, aoProxima, numero, total: tot
       def.diario ? h('div', { class: 'regra grande' }, h('p', { class: 'regra-tit' }, `${t('diario')} · ${tx(def.titulo)}`), rico(def.diario)) : null,
       avisoNovas(novas),
       h('div', { class: 'acoes esq' },
-        h('button', { class: 'btn alt', type: 'button', onclick: () => { E.missao(id).passo = 0; E.salvar(); telas.splice(0, telas.length, ...etapas.map((_, i) => ({ tipo: 'etapa', i })), { tipo: 'resultado' }); mostrar(0); } }, t('jogarDeNovo')),
+        h('button', { class: 'btn alt', type: 'button', onclick: () => { E.salvarPasso(id, 0); telas.splice(0, telas.length, ...etapas.map((_, i) => ({ tipo: 'etapa', i })), { tipo: 'resultado' }); mostrar(0); } }, t('jogarDeNovo')),
         h('a', { class: 'btn alt', href: '#/diario' }, L('Abrir o diário da oficina', 'Open the workshop journal')))));
     // o Bison comemora (sprite em pixel)
     const sv = palco.querySelector('.resultado-bison');
