@@ -1010,3 +1010,7 @@ html.alto-contraste .missao-cenario { opacity: .45; }
 /* os glifos dos mundos acesos com a cor de cada ato, em vez de tudo em marrom */
 .modulo-placa .mundo-glifo { background: #10302A; border-color: #2B9A68; box-shadow: inset 0 0 0 3px #17694A; }
 @media print { .missao-cenario { display: none; } }
+
+/* janela de entrar: ícone do tamanho do texto */
+.marca-prov { width: 22px; height: 22px; flex: none; }
+.provedores .btn { display: flex; align-items: center; justify-content: center; gap: .7rem; width: 100%; }
