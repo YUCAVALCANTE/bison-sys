@@ -346,6 +346,7 @@ function circuito(def, ctx) {
     }));
   }
   function escolher(sl, nome) {
+    if (testando) return; // o circuito não muda no meio do teste
     escolhas[sl.id] = nome;
     const sel = seletores[sl.id];
     if (sel) sel.value = nome || '';
@@ -366,7 +367,8 @@ function circuito(def, ctx) {
   const testar = h('button', { class: 'btn primario', type: 'button', onclick: async () => {
     if (testando) return;
     if (def.slots.some(sl => !sl.fixa && !escolhas[sl.id])) { som.erro(); limpar(ret).append(h('p', {}, L('Escolha uma porta para cada espaço antes de testar.', 'Choose a gate for every slot before testing.'))); return; }
-    testando = true; testar.disabled = true;
+    const travar = sim => { testando = sim; [testar, ...chaves, ...Object.values(seletores)].forEach(e => { e.disabled = sim; }); };
+    travar(true);
     const r = M.testarCircuito(def, escolhas, def.alvo);
     resultado = { linhas: [] };
     const devagar = !document.documentElement.classList.contains('sem-movimento');
@@ -377,7 +379,7 @@ function circuito(def, ctx) {
       (r.linhas[i].ok ? som.clique : som.desligar)();
       if (devagar) await new Promise(ok => setTimeout(ok, 260));
     }
-    testando = false; testar.disabled = false;
+    travar(false);
     if (r.ok) {
       limpar(ret).append(h('p', { class: 'ok' }, L(`As ${linhas.length} linhas batem com a tabela.`, `All ${linhas.length} rows match the table.`)));
       if (!feita) { feita = true; som.meta(); ctx.aoMeta(); }
