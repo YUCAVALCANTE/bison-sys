@@ -1,6 +1,7 @@
 // Bison.sys: a missão em tela focada, como no Coral.py e no Silk.web: um passo por vez, barra de progresso no topo
 // e botão fixo embaixo. Passos: abertura → a ideia → exemplo resolvido → confira → etapas (previsão, bancada,
 // resposta) → caso novo → resultado. Quem já viu a lição volta direto para as etapas.
+import { oiDaTela } from './espera.js';
 import { t, tx, L } from './i18n.js';
 import { h, anunciar, limpar, fala, retorno, escolha, rico, retrato } from './ui.js';
 import * as E from './estado.js';
@@ -151,6 +152,7 @@ export function abrirMissao(C, id, raiz, { aoSair, aoProxima, numero, total: tot
       h('button', { class: 'botao-icone caderno-btn', type: 'button', onclick: () => abrirCaderno(def) }, h('span', { 'aria-hidden': 'true' }, '▤ '), t('caderno'))),
     h('div', { class: 'missao-corpo', id: 'missao-corpo', tabindex: '-1' }, palco, cena.el),
     h('footer', { class: 'missao-pe' }, h('div', { class: 'missao-pe-in' }, statusPe, botaoPe))));
+  oiDaTela(raiz.firstChild, () => [cena.el.querySelector('.cenario-bison'), palco.querySelector('.retrato-bison')], () => {});
 
   const seguir = () => { if (atual + 1 < telas.length) mostrar(atual + 1); };
   const titulo = (txt, extra) => h('h1', { tabindex: '-1', class: 'missao-titulo' }, txt, extra);
