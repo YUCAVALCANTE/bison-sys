@@ -10,6 +10,7 @@ import { ev } from './metricas.js';
 import { idsGanhas, novasDesde, avisoNovas } from './conquistas.js';
 import { conferirNumero, conferirTexto, nivel, notaProjeto, xp } from './logica.js';
 import { som } from './som.js';
+import { vozDoBicho } from './voz.js';
 import { festa } from './festa.js';
 import { cenario } from './cenario.js';
 import { ordemNaTela } from './ordem.js';
@@ -330,6 +331,7 @@ export function abrirMissao(C, id, raiz, { aoSair, aoProxima, numero, total: tot
     const novas = novasDesde(C, E.estado(), conquistasAntes);
     som.missao();
     if (novas.length) setTimeout(() => som.conquista(), 900);
+    setTimeout(() => { if (palco.querySelector('.resultado')) vozDoBicho(); }, 2000); // depois da música, o bicho comemora
     limpar(palco).append(h('div', { class: 'resultado' },
       h('svg', { class: 'resultado-bison', viewBox: '0 0 32 22', 'aria-hidden': 'true' }),
       h('p', { class: 'sobre' }, t('resultadoTitulo')),
