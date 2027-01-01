@@ -14,6 +14,8 @@ import { iniciarConta, botaoConta, usuario, telaDeConsulta } from './conta.js';
 import { iniciarMetricas } from './metricas.js';
 import { telaCertificado, cursoCompleto } from './certificado.js';
 import { som, configurarSom, tocarAmbiente } from './som.js';
+import { vozDoBicho, ligarVoz, vozLigada } from './voz.js';
+import { andarNoMapa } from './caminho.js';
 
 const raiz = document.getElementById('app');
 const CHAVE_IDIOMA = 'code-fauna-idioma'; // a mesma da ementa e do hub: o idioma acompanha a pessoa
@@ -27,9 +29,12 @@ async function carregarConteudo() {
   return { mundos: j.mundos, missoes, ordem: ids };
 }
 
+// clicar no bicho, em qualquer tela, faz ele falar
+document.addEventListener('click', e => { if (e.target.closest?.('.retrato-bison, .resultado-bison, .cena')) vozDoBicho(); });
 function aplicarAjustes() {
   const a = E.estado().ajustes;
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  ligarVoz(a.somBicho ?? a.som !== false); // quem já jogava sem som continua sem som
   document.documentElement.classList.toggle('texto-maior', !!a.textoMaior);
   document.documentElement.classList.toggle('alto-contraste', !!a.contraste);
   document.documentElement.classList.toggle('sem-movimento', a.animacoes === false || (a.animacoes == null && reduz));
@@ -87,12 +92,13 @@ function montarTopo() {
         ['pt', 'en'].map(l => h('button', { type: 'button', 'aria-pressed': String(getLang() === l), onclick: () => trocarIdioma(l) }, l.toUpperCase()))))));
 }
 function botaoSom() {
-  const ligado = E.estado().ajustes.som !== false;
+  const algum = () => E.estado().ajustes.som !== false || vozLigada(); // este botão cala tudo; na roda dentada cada som tem o seu
+  const ligado = algum();
   const b = h('button', { class: 'botao-icone som-btn', type: 'button', 'aria-pressed': String(ligado), 'aria-label': t('sons'), title: ligado ? t('somLigado') : t('somDesligado') },
     h('span', { 'aria-hidden': 'true', class: `ico-som ${ligado ? '' : 'mudo'}` }));
   b.addEventListener('click', () => {
-    const novo = E.estado().ajustes.som === false;
-    E.ajustar('som', novo);
+    const novo = !algum();
+    E.ajustar('som', novo); E.ajustar('somBicho', novo);
     aplicarAjustes();
     if (novo) som.acerto();
     tocarAmbiente(novo && E.estado().ajustes.ambiente);
@@ -119,7 +125,8 @@ function abrirAjustes() {
     caixa(t('textoMaior'), !!a.textoMaior, v => E.ajustar('textoMaior', v)),
     caixa(t('contraste'), !!a.contraste, v => E.ajustar('contraste', v)),
     caixa(t('animacoes'), !document.documentElement.classList.contains('sem-movimento'), v => E.ajustar('animacoes', v)),
-    caixa(t('sons'), a.som !== false, v => { E.ajustar('som', v); configurarSom({ ativo: v }); montarTopo(); }),
+    caixa(L('Sons do jogo', 'Game sounds'), a.som !== false, v => { E.ajustar('somBicho', vozLigada()); E.ajustar('som', v); configurarSom({ ativo: v }); montarTopo(); }),
+    caixa(L('Som do bicho', 'Animal sounds'), vozLigada(), v => { E.ajustar('somBicho', v); ligarVoz(v); vozDoBicho(); montarTopo(); }),
     caixa(t('ambiente'), !!a.ambiente, v => { E.ajustar('ambiente', v); tocarAmbiente(v && a.som !== false); }),
     caixa(L('Métricas anônimas', 'Anonymous metrics'), a.metricas !== false, v => E.ajustar('metricas', v)),
     h('p', { class: 'small aj-nota' }, L('Contam, sem nome nem conta, em que etapa as pessoas param e que erro mais confunde, para melhorar as missões. Nada do que você digita é enviado. Com “Não rastrear” ligado no navegador, nada sai.', 'They count, with no name or account, where people stop and which mistake confuses most, to improve the missions. Nothing you type is sent. With “Do Not Track” on in your browser, nothing is sent.')),
@@ -268,6 +275,8 @@ function telaInicio() {
         h('a', { href: '/code-fauna/privacidade/' + L('', '#en') }, L('Privacidade', 'Privacy')), ' · ',
         h('a', { href: '/code-fauna/termos/' + L('', '#en') }, L('Termos de uso', 'Terms of use')), ' · ',
         h('a', { href: 'https://github.com/YUCAVALCANTE/bison-sys' }, L('Código no GitHub', 'Code on GitHub'))))))));
+  const vez = proximaMissao();
+  andarNoMapa(raiz.querySelector('.marco-anda'), [...raiz.querySelectorAll('.modulo-placa[id]')].map(el => ({ id: el.id.slice(6), el })), C.mundos.find(m => m.missoes.includes(vez))?.numero);
 }
 
 // Trilha: a Sílex-8 por dentro. Cada mundo pronto é um módulo parafusado no rack, com as missões como chips ligados
@@ -289,7 +298,7 @@ function trilha() {
       const aqui = id === alvo;
       const conteudo = [h('span', { class: 'degrau-no chip', 'aria-hidden': 'true' }, sm.classe === 'concluida' ? '★' : sm.classe === 'trancada' ? '' : n),
         h('span', { class: 'degrau-txt' }, h('b', {}, tx(C.missoes[id].titulo)), h('span', {}, sm.texto)),
-        aqui ? h('span', { class: 'degrau-aqui', 'aria-hidden': 'true' }, retrato('bison')) : null];
+        aqui ? h('span', { class: 'degrau-aqui marco-anda', 'aria-hidden': 'true' }, h('img', { src: 'img/bisao.png', alt: '', width: 124, height: 92 })) : null]; // quem anda pela trilha até a missão da vez
       return h('li', { class: `degrau slot ${sm.classe} ${aqui ? 'aqui' : ''}` }, sm.classe === 'trancada'
         ? h('span', { class: 'degrau-link', 'aria-disabled': 'true' }, ...conteudo, h('span', { class: 'visualmente-oculto' }, L(' (trancada)', ' (locked)')))
         : h('a', { class: 'degrau-link', href: `#/missao/${id}`, 'aria-current': aqui ? 'step' : null }, ...conteudo));

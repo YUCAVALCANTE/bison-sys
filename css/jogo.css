@@ -1022,3 +1022,11 @@ html.alto-contraste .missao-cenario { opacity: .45; }
 .sem-movimento .oi { display: none; }
 .tela-missao.acena .cenario-bison, .tela-missao.acena .retrato-bison { animation: bison-oi .9s steps(6) 2; }
 @keyframes bison-oi { 0%, 100% { transform: none; } 30% { transform: translateY(-6px) rotate(-2deg); } 60% { transform: translateY(0) rotate(2deg); } }
+
+/* o Bison vai de um mundo para o outro no mapa; clicar nele faz ele falar */
+.modulo-placa:has(.marco-anda) { z-index: 3; }
+.slot .marco-anda { z-index: 5; width: 62px; pointer-events: none; }
+.marco-anda img { display: block; width: 100%; height: auto; image-rendering: pixelated; filter: brightness(1.45) drop-shadow(0 0 1px #ffc64a); }
+.slot .marco-anda { top: -30px; }
+.retrato-bison { cursor: pointer; }
+@media (max-width: 760px) { .slot .marco-anda { top: 50%; width: 46px; margin-top: -17px; right: 4px; } }
