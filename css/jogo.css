@@ -242,6 +242,7 @@ a.degrau-link:hover b { text-decoration: underline; text-underline-offset: .2em;
 .conq-prog progress, progress.barra { width: 80px; height: 10px; accent-color: var(--led); }
 .conq-nova { padding: 14px 16px; border: var(--borda) solid var(--led); background: rgba(242, 181, 68, .08); margin: 16px 0; }
 .conq-nova-item { display: flex; gap: 10px; align-items: center; }
+.conq-nova-item .selo-svg { width: 60px; height: 60px; flex: none; }
 .rodape-jogo { margin-top: 30px; padding-top: 16px; border-top: 2px dashed var(--madeira); color: var(--creme-2); font-size: .92rem; }
 .rodape-jogo a { display: inline-block; padding: 6px 0; }
 
@@ -1030,3 +1031,11 @@ html.alto-contraste .missao-cenario { opacity: .45; }
 .slot .marco-anda { top: -30px; }
 .retrato-bison { cursor: pointer; }
 @media (max-width: 760px) { .slot .marco-anda { top: 50%; width: 46px; margin-top: -17px; right: 4px; } }
+
+/* conquista nova: o selo chega pesado: cai, o chão treme e ele firma; uma vez só */
+.conq-nova-item > :first-child { animation: selo-pesa 0.85s cubic-bezier(.5, 0, .7, 1) 0.35s both; transform-origin: 50% 100%; }
+.conq-nova-item:nth-child(2) > :first-child { animation-delay: 0.8s; }
+.conq-nova-item:nth-child(3) > :first-child { animation-delay: 1.25s; }
+@keyframes selo-pesa { 0% { opacity: 0; transform: translateY(-58px); } 36% { opacity: 1; transform: translateY(0) scale(1.08, .88); } 46% { transform: translateX(-3px) scale(1.04, .95); } 56% { transform: translateX(3px); } 66% { transform: translateX(-2px); } 78% { transform: translateX(1px); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .conq-nova-item > :first-child { animation: none; } }
+.sem-movimento .conq-nova-item > :first-child { animation: none; }
