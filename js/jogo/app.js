@@ -1,6 +1,7 @@
 // Bison.sys: entrada do jogo (a raiz do site abre aqui; a ementa fica em /ementa/).
 // Telas pelo endereço: #/ (oficina: cena do Bison, placar e trilha), #/missao/<id>, #/diagnostico,
 // #/diario, #/revisao, #/certificado.
+import './cuidados.js';
 import { pintarEntrada } from './cenario.js';
 import { t, tx, L, setLang, getLang } from './i18n.js';
 import { h, s, anunciar, limpar, retrato, rico, cliqueSeparado } from './ui.js';
